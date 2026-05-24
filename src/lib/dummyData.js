@@ -1,0 +1,154 @@
+// ─── Dummy data for development ──────────────────────────────────
+// Replace with Sanity CMS data in production
+
+export const dummyData = {
+  hero: {
+    headline: "Stories That Stay\nBrand That Speaks",
+    tagline:
+      "A premium production & digital marketing agency crafting powerful brand experiences through film, design, and strategy.",
+    ctaText: "View Our Work",
+    ctaLink: "#production",
+  },
+
+  about: {
+    title: "We Are Bros Productions",
+    subtitle: "Storytellers. Strategists. Creators.",
+    description:
+      "A dynamic marketing and branding company dedicated to transforming ideas into impactful brand experiences. We specialize in building strong brand identities, creative marketing campaigns, and powerful digital strategies that connect businesses with their audience in meaningful ways.",
+    founderName: "Lakshith Anand",
+    founderRole: "Founder & CEO",
+    founderBio:
+      "With a vision to bridge creativity and commerce, Lakshith built Bros Productions to be a one-stop destination for brands seeking authentic storytelling and measurable results.",
+    stats: [
+      { value: "50+", label: "Projects Delivered" },
+      { value: "30+", label: "Happy Clients" },
+      { value: "5+", label: "Short Films" },
+      { value: "3", label: "Years of Excellence" },
+    ],
+  },
+
+  services: [
+    {
+      _id: "1",
+      title: "Brand Identity",
+      icon: "◈",
+      description:
+        "Logo design, visual identity systems, brand guidelines — everything that makes your brand unforgettable.",
+    },
+    {
+      _id: "2",
+      title: "Social Media Management",
+      icon: "◎",
+      description:
+        "Strategic content creation, scheduling, and community management across all major platforms.",
+    },
+    {
+      _id: "3",
+      title: "Video Production",
+      icon: "▶",
+      description:
+        "From concept to final cut — ads, reels, corporate films, and cinematic short films.",
+    },
+    {
+      _id: "4",
+      title: "Digital Marketing",
+      icon: "◆",
+      description:
+        "Data-driven paid campaigns, SEO, and growth strategies that deliver measurable ROI.",
+    },
+    {
+      _id: "5",
+      title: "Event Promotion",
+      icon: "◉",
+      description:
+        "Full-scale event marketing, coverage, and digital amplification for maximum reach.",
+    },
+    {
+      _id: "6",
+      title: "Poster & Graphic Design",
+      icon: "▣",
+      description:
+        "Print and digital design that captures attention and communicates your message with impact.",
+    },
+  ],
+
+  productions: [
+    {
+      _id: "p1",
+      title: "அன்பில் முடிக்கிறேன்",
+      category: "Short Film",
+      description:
+        "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
+      tags: ["Short Film", "Drama", "Tamil"],
+      thumbnail: null,
+      videoUrl: "https://www.youtube.com/watch?v=example1",
+    },
+    {
+      _id: "p2",
+      title: "Brand Reveal — Client A",
+      category: "Ad Film",
+      description:
+        "A 60-second cinematic brand reveal commercial crafted for maximum impact.",
+      tags: ["Commercial", "Ad Film"],
+      thumbnail: null,
+      videoUrl: "",
+    },
+    {
+      _id: "p3",
+      title: "Product Launch Campaign",
+      category: "YouTube",
+      description:
+        "Full-scale YouTube content strategy and video production for product launch.",
+      tags: ["YouTube", "Campaign"],
+      thumbnail: null,
+      videoUrl: "",
+    },
+    {
+      _id: "p4",
+      title: "Motion Poster Series",
+      category: "Poster",
+      description:
+        "A series of cinematic motion posters designed for digital release.",
+      tags: ["Poster", "Design"],
+      thumbnail: null,
+      videoUrl: "",
+    },
+  ],
+
+  testimonials: [
+    {
+      _id: "t1",
+      name: "Arjun Mehta",
+      role: "Founder",
+      company: "Spark Retail Co.",
+      quote:
+        "Bros Productions completely transformed our brand. The team understood our vision from day one and delivered something truly cinematic.",
+      rating: 5,
+    },
+    {
+      _id: "t2",
+      name: "Priya Krishnan",
+      role: "Marketing Head",
+      company: "NovaTech Solutions",
+      quote:
+        "The social media strategy they built for us tripled our engagement in just two months. Exceptional creativity and professionalism.",
+      rating: 5,
+    },
+    {
+      _id: "t3",
+      name: "Santhosh Raj",
+      role: "Director",
+      company: "Chennai Tales",
+      quote:
+        "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
+      rating: 5,
+    },
+  ],
+
+  marketingResults: [
+    { metric: "3×", label: "Average Engagement Increase" },
+    { metric: "85%", label: "Client Retention Rate" },
+    { metric: "200%", label: "Avg. ROI on Ad Campaigns" },
+    { metric: "50+", label: "Brands Transformed" },
+  ],
+};

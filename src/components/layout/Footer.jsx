@@ -1,0 +1,102 @@
+import { motion } from 'framer-motion'
+import { FaInstagram, FaYoutube, FaWhatsapp, FaLinkedin } from 'react-icons/fa'
+
+const SOCIAL_LINKS = [
+  { Icon: FaInstagram, href: 'https://instagram.com/brosproductions', label: 'Instagram' },
+  { Icon: FaYoutube, href: 'https://youtube.com/@brosproductions', label: 'YouTube' },
+  { Icon: FaWhatsapp, href: 'https://wa.me/919999999999', label: 'WhatsApp' },
+  { Icon: FaLinkedin, href: 'https://linkedin.com/company/brosproductions', label: 'LinkedIn' },
+]
+
+const FOOTER_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Marketing', href: '#marketing' },
+  { label: 'Production', href: '#production' },
+  { label: 'Contact', href: '#contact' },
+]
+
+export default function Footer() {
+  const handleNavClick = (e, href) => {
+    e.preventDefault()
+    const el = document.querySelector(href)
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <footer className="bg-cinema-black border-t border-cinema-border">
+      {/* Top Strip */}
+      <div className="border-b border-cinema-border/50">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Brand */}
+            <div>
+              <div className="flex items-center gap-2 mb-4">
+                <span className="font-accent text-3xl text-cinema-cream">BROS</span>
+                <div className="w-px h-6 bg-cinema-gold/50" />
+                <span className="font-mono text-[10px] text-cinema-muted tracking-cinematic uppercase">Productions</span>
+              </div>
+              <p className="text-cinema-muted text-sm leading-relaxed max-w-xs">
+                A premium production & digital marketing agency. Connecting vision to reality.
+              </p>
+            </div>
+
+            {/* Navigation */}
+            <div>
+              <p className="section-label mb-4">Navigate</p>
+              <div className="flex flex-col gap-2">
+                {FOOTER_LINKS.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="text-cinema-muted hover:text-cinema-gold transition-colors duration-200 text-sm font-body"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact Info */}
+            <div>
+              <p className="section-label mb-4">Get In Touch</p>
+              <div className="flex flex-col gap-2 text-cinema-muted text-sm">
+                <a href="tel:+919999999999" className="hover:text-cinema-gold transition-colors duration-200">
+                  +91 99999 99999
+                </a>
+                <a href="mailto:hello@brosproductions.in" className="hover:text-cinema-gold transition-colors duration-200">
+                  hello@brosproductions.in
+                </a>
+                <p className="mt-1">Chennai, Tamil Nadu, India</p>
+              </div>
+              <div className="flex gap-4 mt-5">
+                {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="w-9 h-9 flex items-center justify-center border border-cinema-border text-cinema-muted hover:text-cinema-gold hover:border-cinema-gold transition-all duration-300"
+                  >
+                    <Icon size={14} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p className="font-mono text-[11px] text-cinema-border tracking-wider">
+          © {new Date().getFullYear()} BROS PRODUCTIONS — ALL RIGHTS RESERVED
+        </p>
+        <p className="font-mono text-[11px] text-cinema-border tracking-wider">
+          CRAFTED WITH PASSION
+        </p>
+      </div>
+    </footer>
+  )
+}
