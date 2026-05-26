@@ -15,7 +15,7 @@ export default function About({ data }) {
   const subtitle = data?.subtitle || "Storytellers. Strategists. Creators.";
   const description =
     data?.description ||
-    "A dynamic marketing and branding company dedicated to transforming ideas into impactful brand experiences.";
+    "A dynamic marketing and branding company dedicated to transforming ideas into impactful brand experiences. We specialize in building strong brand identities, creative marketing campaigns, and powerful digital strategies that connect businesses with their audience in meaningful ways.";
   const founderName = data?.founderName || "Lakshith Anand";
   const founderRole = data?.founderRole || "Founder & CEO";
   const founderBio =

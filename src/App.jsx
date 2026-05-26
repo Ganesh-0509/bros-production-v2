@@ -1,43 +1,129 @@
-import { Helmet } from 'react-helmet-async'
-import Navbar from './components/layout/Navbar'
-import Footer from './components/layout/Footer'
-import Hero from './components/sections/Hero'
-import About from './components/sections/About'
-import Marketing from './components/sections/Marketing'
-import Production from './components/sections/Production'
-import Contact from './components/sections/Contact'
+import { Helmet } from "react-helmet-async";
+import { useEffect, useState } from "react";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import Hero from "./components/sections/Hero";
+import About from "./components/sections/About";
+import Marketing from "./components/sections/Marketing";
+import Production from "./components/sections/Production";
+import Contact from "./components/sections/Contact";
+import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
+import { dummyData } from "./lib/dummyData";
 
-// ─── For Production: replace with Sanity CMS fetch ──────────────
-// import { sanityClient, QUERIES } from './lib/sanity'
-// import { useState, useEffect } from 'react'
-// Then do: const [data, setData] = useState(null)
-// useEffect(() => { sanityClient.fetch(QUERIES.hero).then(setData) }, [])
+const buildImageUrl = (source) => (source ? urlFor(source).url() : null);
 
-import { dummyData } from './lib/dummyData'
+const mapHero = (hero) =>
+  hero
+    ? { ...hero, backgroundImage: buildImageUrl(hero.backgroundImage) }
+    : null;
+
+const mapAbout = (about) =>
+  about ? { ...about, founderImage: buildImageUrl(about.founderImage) } : null;
+
+const mapProduction = (item) =>
+  item ? { ...item, thumbnail: buildImageUrl(item.thumbnail) } : item;
+
+const mapMarketingResults = (items) =>
+  Array.isArray(items) ? items.flatMap((item) => item?.results || []) : [];
 
 export default function App() {
-  // Using dummy data during development
-  // In production, replace with actual Sanity CMS data fetched via useSanity hooks
-  const {
-    hero,
-    about,
-    services,
-    productions,
-    testimonials,
-    marketingResults,
-  } = dummyData
+  const [content, setContent] = useState(dummyData);
+
+  useEffect(() => {
+    async function loadSanity() {
+      const [
+        heroRes,
+        aboutRes,
+        servicesRes,
+        testimonialsRes,
+        productionsRes,
+        marketingRes,
+      ] = await Promise.allSettled([
+        sanityClient.fetch(QUERIES.hero),
+        sanityClient.fetch(QUERIES.about),
+        sanityClient.fetch(QUERIES.services),
+        sanityClient.fetch(QUERIES.testimonials),
+        sanityClient.fetch(QUERIES.productions),
+        sanityClient.fetch(QUERIES.marketingShowcases),
+      ]);
+
+      const hero =
+        heroRes.status === "fulfilled" && heroRes.value
+          ? mapHero(heroRes.value)
+          : null;
+      const about =
+        aboutRes.status === "fulfilled" && aboutRes.value
+          ? mapAbout(aboutRes.value)
+          : null;
+      const services =
+        servicesRes.status === "fulfilled" &&
+        Array.isArray(servicesRes.value) &&
+        servicesRes.value.length
+          ? servicesRes.value
+          : null;
+      const testimonials =
+        testimonialsRes.status === "fulfilled" &&
+        Array.isArray(testimonialsRes.value) &&
+        testimonialsRes.value.length
+          ? testimonialsRes.value
+          : null;
+      const productions =
+        productionsRes.status === "fulfilled" &&
+        Array.isArray(productionsRes.value) &&
+        productionsRes.value.length
+          ? productionsRes.value.map(mapProduction)
+          : null;
+      const marketingResults = (() => {
+        if (
+          marketingRes.status !== "fulfilled" ||
+          !Array.isArray(marketingRes.value) ||
+          marketingRes.value.length === 0
+        ) {
+          return null;
+        }
+
+        const results = mapMarketingResults(marketingRes.value);
+        return results.length > 0 ? results : null;
+      })();
+
+      setContent({
+        hero: hero ?? dummyData.hero,
+        about: about ?? dummyData.about,
+        services: services ?? dummyData.services,
+        testimonials: testimonials ?? dummyData.testimonials,
+        productions: productions ?? dummyData.productions,
+        marketingResults: marketingResults ?? dummyData.marketingResults,
+      });
+    }
+
+    loadSanity().catch((error) => {
+      console.warn("Sanity fetch failed:", error);
+    });
+  }, []);
+
+  const { hero, about, services, productions, testimonials, marketingResults } =
+    content;
 
   // Optional: set this to your video file path, e.g. '/assets/showreel.mp4'
   // Place the video in /public/assets/ folder
-  const videoSrc = null // '/assets/showreel.mp4'
+  const videoSrc = null; // '/assets/showreel.mp4'
 
   return (
     <div className="relative grain">
       <Helmet>
         <title>Bros Productions | Cinematic Brand Storytelling</title>
-        <meta name="description" content="Bros Productions — A premium production and digital marketing agency in Chennai. Short films, ad films, brand identity, social media marketing." />
-        <meta property="og:title" content="Bros Productions | Cinematic Brand Storytelling" />
-        <meta property="og:description" content="Where stories become cinema. Premium production & digital marketing." />
+        <meta
+          name="description"
+          content="Bros Productions — A premium production and digital marketing agency in Chennai. Short films, ad films, brand identity, social media marketing."
+        />
+        <meta
+          property="og:title"
+          content="Bros Productions | Cinematic Brand Storytelling"
+        />
+        <meta
+          property="og:description"
+          content="Where stories become cinema. Premium production & digital marketing."
+        />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://brosproductions.in" />
       </Helmet>
@@ -52,14 +138,11 @@ export default function App() {
           results={marketingResults}
           testimonials={testimonials}
         />
-        <Production
-          productions={productions}
-          videoSrc={videoSrc}
-        />
+        <Production productions={productions} videoSrc={videoSrc} />
         <Contact />
       </main>
 
       <Footer />
     </div>
-  )
+  );
 }
