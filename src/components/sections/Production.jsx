@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, forwardRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlay, FaExpand, FaTimes } from "react-icons/fa";
 import {
@@ -295,7 +295,10 @@ export default function Production({ productions, videoSrc }) {
   );
 }
 
-function ProductionCard({ item, index, onExpand }) {
+const ProductionCard = forwardRef(function ProductionCard(
+  { item, index, onExpand },
+  ref,
+) {
   return (
     <motion.div
       layout
@@ -367,4 +370,4 @@ function ProductionCard({ item, index, onExpand }) {
       <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-cinema-gold group-hover:w-full transition-all duration-500" />
     </motion.div>
   );
-}
+});

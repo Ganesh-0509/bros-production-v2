@@ -121,3 +121,27 @@
   80% { transform: translate(3%, -1%); }
   90% { transform: translate(-1%, 2%); }
 }
+
+/* ─── Light Theme Overrides (applied when html has .theme-light) ───────────────────────────────── */
+.theme-light body {
+  background-color: #f7f3ec !important; /* warm beige */
+  color: #3b2f2b !important; /* coffee text */
+}
+.theme-light .bg-cinema-dark { background-color: #fffaf5 !important; }
+.theme-light .bg-cinema-card { background-color: #fffaf5 !important; }
+.theme-light .text-cinema-cream { color: #3b2f2b !important; }
+.theme-light .text-cinema-gold { color: #c8a96e !important; }
+.theme-light .text-cinema-muted { color: #6b584f !important; }
+.theme-light .border-cinema-border { border-color: #e6ded3 !important; }
+.theme-light .gold-line { background-color: #c8a96e !important; }
+.theme-light .cinema-btn { border-color: #c8a96e !important; color: #c8a96e !important; }
+.theme-light .cinema-btn-solid { background-color: #c8a96e !important; color: #3b2f2b !important; }
+.theme-light .noise-overlay { opacity: 0.03 !important; }
+
+/* Ensure nav background in light theme is softer */
+.theme-light .bg-cinema-black\/95 { background-color: rgba(255,255,255,0.9) !important; }
+.theme-light .bg-cinema-black\/98 { background-color: rgba(255,255,255,0.98) !important; }
+
+/* Glass/overlay tweaks for light */
+.theme-light .backdrop-blur-lg { backdrop-filter: blur(8px) saturate(85%); }
+

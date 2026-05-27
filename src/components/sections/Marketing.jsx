@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/useReveal'
+import img1 from '../../assets/images/sudhas_DM1.png'
+import img2 from '../../assets/images/sudhas_DM2.png'
+import img3 from '../../assets/images/sudhas_DM3.png'
+import img4 from '../../assets/images/sudhas_DM4.png'
 
 const SERVICE_ICONS = {
   'Brand Identity': '◈',
@@ -38,6 +42,37 @@ export default function Marketing({ services, results, testimonials }) {
 
   const t = displayTestimonials[activeTestimonial]
 
+  const displayImages = [
+    {
+      _id: "img1",
+      src: img1,
+      title: "Client: Kaviyin Kural",
+      description:
+        "We delivered a comprehensive branding and compliance suite for Kaviyin Kural, merging mission-driven content with robust legal safeguards. Our team crafted a brand narrative centered on 'Motivation and Devotion,' while simultaneously providing specialized legal advising to protect intellectual property and ensure regulatory compliance within the digital space. By integrating sophisticated feminine iconography with a secure legal framework, we established an authoritative platform designed to inspire and empower with total peace of mind.",
+    },
+    {
+      _id: "img2",
+      src: img2,
+      title: "Client: Sudha's Beauty Buzz",
+      description:
+        "We provided an integrated solution for Sudha’s Beauty Buzz Academy, blending high-level account strategy with creative content production. By centering the narrative on the brand’s core pillars—Precision, Artistry, and Professional Certification—we developed a cohesive digital voice that bridges the gap between aspiring stylists and industry leadership. Our dual-stream approach focused on scaling the Professional Hair Dressing Course, ensuring seamless stakeholder communication and the delivery of a premium brand story. We highlighted technical mastery through visual demonstrations of haircutting styles, scalp health, and chemical treatments, positioning the academy as a premier destination for careerfocused education.",
+    },
+    {
+      _id: "img3",
+      src: img3,
+      title: "Client: Dinerz Zen",
+      description:
+        "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it’s architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
+    },
+    {
+      _id: "img4",
+      src: img4,
+      title: "Client: Life Fitness Studio",
+      description:
+        "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a ful-scale growth strategy to elevate the brand's market presence. Our role involved orchestrating highimpact digital campaigns while managing the client’s long-term brand equity and community engagement. By aligning 'Start Living' messaging with targeted performance marketing, we successfuly bridged the gap between fitness lifestyle storyteling and lead generation, ensuring a consistent and highenergy digital identity that drives studio footfa l.",
+    },
+  ];
+
   return (
     <section id="marketing" className="relative bg-cinema-dark py-24 lg:py-36 overflow-hidden">
       <div className="noise-overlay" />
@@ -73,30 +108,34 @@ export default function Marketing({ services, results, testimonials }) {
           </div>
         </motion.div>
 
-        {/* Services Grid */}
+        {/* Services Grid (Images) */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-cinema-border mb-20"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20"
         >
-          {displayServices.map((service) => (
+          {displayImages.map((item) => (
             <motion.div
-              key={service._id}
+              key={item._id}
               variants={scaleUpVariant}
-              className="bg-cinema-dark p-8 group hover:bg-cinema-card transition-colors duration-300 cursor-default"
+              className="relative group rounded-lg overflow-hidden"
             >
-              <div className="text-2xl text-cinema-gold mb-5 group-hover:scale-110 transition-transform duration-300">
-                {service.icon || SERVICE_ICONS[service.title] || '◆'}
+              <div className="w-full aspect-square">
+                <img src={item.src} alt={item.title} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" />
               </div>
-              <h3 className="font-display text-xl text-cinema-cream mb-3 font-light">
-                {service.title}
-              </h3>
-              <p className="text-cinema-muted text-sm leading-relaxed">
-                {service.description}
-              </p>
-              <div className="mt-6 w-0 h-px bg-cinema-gold group-hover:w-full transition-all duration-500" />
+
+              {/* subtle dark overlay */}
+              <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+              {/* Glassmorphism detail card (theme-matched) */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-cinema-card/60 border border-cinema-gold/30 backdrop-blur-lg rounded-lg p-4 max-w-xs text-center pointer-events-auto">
+                  <h4 className="text-cinema-gold font-medium text-lg mb-2">{item.title}</h4>
+                  <p className="text-cinema-cream text-sm">{item.description}</p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </motion.div>

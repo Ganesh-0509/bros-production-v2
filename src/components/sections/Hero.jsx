@@ -90,7 +90,7 @@ export default function Hero({ data }) {
           className="flex items-center gap-3 mb-8"
         >
           <div className="gold-line" />
-          <span className="section-label">A Chennai Tales Partner</span>
+          <span className="section-label">Bro's Productions Group</span>
           <div className="gold-line" />
         </motion.div>
 
