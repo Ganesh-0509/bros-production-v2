@@ -1,37 +1,83 @@
-import { useState, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FaPlay, FaExpand, FaTimes } from 'react-icons/fa'
-import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/useReveal'
+import { useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaPlay, FaExpand, FaTimes } from "react-icons/fa";
+import {
+  staggerContainer,
+  fadeUpVariant,
+  scaleUpVariant,
+} from "../../hooks/useReveal";
+import shortFilm1 from "../../assets/images/shortFilm1.jpg";
+import shortFilm2 from "../../assets/images/shortFilm2.jpg";
+import shortFilm3 from "../../assets/images/shortFilm3.jpg";
 
-const CATEGORIES = ['All', 'Short Film', 'Ad Film', 'YouTube', 'Poster']
+const CATEGORIES = ["All", "Short Film", "Ads"];
 
 const CATEGORY_COLORS = {
-  'Short Film': 'text-red-400 border-red-400/30',
-  'Ad Film': 'text-blue-400 border-blue-400/30',
-  'YouTube': 'text-cinema-gold border-cinema-gold/30',
-  'Poster': 'text-green-400 border-green-400/30',
-}
+  "Short Film": "text-red-400 border-red-400/30",
+  "Ad Film": "text-blue-400 border-blue-400/30",
+  // 'YouTube': 'text-cinema-gold border-cinema-gold/30',
+  // 'Poster': 'text-green-400 border-green-400/30',
+};
 
 export default function Production({ productions, videoSrc }) {
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [lightboxItem, setLightboxItem] = useState(null)
-  const videoRef = useRef(null)
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [lightboxItem, setLightboxItem] = useState(null);
+  const videoRef = useRef(null);
 
   const displayProductions = productions || [
-    { _id: 'p1', title: 'அன்பில் முடிக்கிறேன்', category: 'Short Film', description: 'A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.', tags: ['Short Film', 'Drama', 'Tamil'] },
-    { _id: 'p2', title: 'Brand Reveal Commercial', category: 'Ad Film', description: 'A 60-second cinematic brand reveal commercial crafted for maximum impact.', tags: ['Commercial'] },
-    { _id: 'p3', title: 'Product Launch Campaign', category: 'YouTube', description: 'Full-scale YouTube content strategy and video production.', tags: ['YouTube', 'Campaign'] },
-    { _id: 'p4', title: 'Short Film Poster Series', category: 'Poster', description: 'Cinematic motion posters designed for digital release.', tags: ['Poster', 'Design'] },
-    { _id: 'p5', title: 'Brand Story — Client Reel', category: 'Ad Film', description: 'Emotional brand storytelling reel for a lifestyle brand launch.', tags: ['Commercial', 'Reel'] },
-    { _id: 'p6', title: 'Social Media Content Pack', category: 'YouTube', description: 'Monthly YouTube Shorts and Reels production for a tech startup.', tags: ['YouTube', 'Reels'] },
-  ]
+    {
+      _id: "p1",
+      title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
+      category: "Short Film",
+      description:
+        "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
+      tags: ["Short Film", "Drama", "Tamil"],
+      thumbnail: shortFilm1,
+      link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
+    },
+    {
+      _id: "p2",
+      title:
+        "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
+      category: "Short Film",
+      description:
+        "A 60-second cinematic brand reveal commercial crafted for maximum impact.",
+      tags: ["Commercial"],
+      thumbnail: shortFilm2,
+      link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
+    },
+    {
+      _id: "p3",
+      title:
+        "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
+      category: "YouTube",
+      thumbnail: shortFilm3,
+      description: "Full-scale YouTube content strategy and video production.",
+      tags: ["YouTube", "Campaign"],
+      link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
+    },
+    {
+      _id: "p4",
+      title:
+        "Project #1 Glimpse | Lakshith | Aarit Bala | Ft Akash, Krisha | Esemor Productions",
+      category: "Poster",
+      description: "Cinematic motion posters designed for digital release.",
+      tags: ["Poster", "Design"],
+      thumbnail: shortFilm1,
+      link: "https://youtu.be/dqjzzPG46FU?si=GpMzZajBhgvrCGP2",
+    },
+  ];
 
-  const filtered = activeCategory === 'All'
-    ? displayProductions
-    : displayProductions.filter(p => p.category === activeCategory)
+  const filtered =
+    activeCategory === "All"
+      ? displayProductions
+      : displayProductions.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="production" className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden">
+    <section
+      id="production"
+      className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden"
+    >
       <div className="noise-overlay" />
 
       {/* ── Optional: Video Background Strip ── */}
@@ -64,21 +110,28 @@ export default function Production({ productions, videoSrc }) {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
+          viewport={{ once: true, margin: "-80px" }}
           className="mb-16"
         >
-          <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={fadeUpVariant}
+            className="flex items-center gap-3 mb-5"
+          >
             <div className="gold-line" />
             <span className="section-label">Production</span>
           </motion.div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             <motion.h2 variants={fadeUpVariant} className="section-title">
-              Our{' '}
-              <em className="text-gradient-gold not-italic">Cinematic</em>{' '}
+              Our <em className="text-gradient-gold not-italic">Cinematic</em>{" "}
               Work
             </motion.h2>
-            <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed self-end lg:text-lg">
-              From short films to viral ad campaigns — every project is a testament to our commitment to cinematic excellence and storytelling craft.
+            <motion.p
+              variants={fadeUpVariant}
+              className="text-cinema-muted text-base leading-relaxed self-end lg:text-lg"
+            >
+              From short films to viral ad campaigns — every project is a
+              testament to our commitment to cinematic excellence and
+              storytelling craft.
             </motion.p>
           </div>
         </motion.div>
@@ -97,8 +150,8 @@ export default function Production({ productions, videoSrc }) {
               onClick={() => setActiveCategory(cat)}
               className={`font-mono text-[11px] tracking-cinematic uppercase px-5 py-2 border transition-all duration-300 ${
                 activeCategory === cat
-                  ? 'border-cinema-gold bg-cinema-gold text-cinema-black'
-                  : 'border-cinema-border text-cinema-muted hover:border-cinema-gold/50 hover:text-cinema-gold'
+                  ? "border-cinema-gold bg-cinema-gold text-cinema-black"
+                  : "border-cinema-border text-cinema-muted hover:border-cinema-gold/50 hover:text-cinema-gold"
               }`}
             >
               {cat}
@@ -132,17 +185,40 @@ export default function Production({ productions, videoSrc }) {
           className="mt-24 grid grid-cols-1 md:grid-cols-4 gap-px bg-cinema-border border border-cinema-border"
         >
           {[
-            { step: '01', title: 'Concept', desc: 'Deep-dive into your vision and craft a compelling creative concept.' },
-            { step: '02', title: 'Pre-Production', desc: 'Scriptwriting, storyboarding, casting, and location scouting.' },
-            { step: '03', title: 'Production', desc: 'Cinematic shooting with professional crew and equipment.' },
-            { step: '04', title: 'Post & Deliver', desc: 'Expert editing, color grading, sound design, and delivery.' },
+            {
+              step: "01",
+              title: "Concept",
+              desc: "Deep-dive into your vision and craft a compelling creative concept.",
+            },
+            {
+              step: "02",
+              title: "Pre-Production",
+              desc: "Scriptwriting, storyboarding, casting, and location scouting.",
+            },
+            {
+              step: "03",
+              title: "Production",
+              desc: "Cinematic shooting with professional crew and equipment.",
+            },
+            {
+              step: "04",
+              title: "Post & Deliver",
+              desc: "Expert editing, color grading, sound design, and delivery.",
+            },
           ].map((phase) => (
-            <div key={phase.step} className="bg-cinema-black p-8 group hover:bg-cinema-card transition-colors duration-300">
+            <div
+              key={phase.step}
+              className="bg-cinema-black p-8 group hover:bg-cinema-card transition-colors duration-300"
+            >
               <p className="font-mono text-4xl text-cinema-gold/20 mb-4 group-hover:text-cinema-gold/40 transition-colors duration-300">
                 {phase.step}
               </p>
-              <p className="font-display text-xl text-cinema-cream font-light mb-2">{phase.title}</p>
-              <p className="text-cinema-muted text-sm leading-relaxed">{phase.desc}</p>
+              <p className="font-display text-xl text-cinema-cream font-light mb-2">
+                {phase.title}
+              </p>
+              <p className="text-cinema-muted text-sm leading-relaxed">
+                {phase.desc}
+              </p>
             </div>
           ))}
         </motion.div>
@@ -174,24 +250,36 @@ export default function Production({ productions, videoSrc }) {
               </button>
               <div className="aspect-video bg-cinema-dark flex items-center justify-center mb-6 border border-cinema-border">
                 {lightboxItem.thumbnail ? (
-                  <img src={lightboxItem.thumbnail} alt={lightboxItem.title} className="w-full h-full object-cover" />
+                  <img
+                    src={lightboxItem.thumbnail}
+                    alt={lightboxItem.title}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <div className="text-center">
                     <FaPlay className="text-cinema-gold/40 text-3xl mb-2 mx-auto" />
-                    <p className="font-mono text-[11px] text-cinema-border">PREVIEW NOT AVAILABLE</p>
+                    <p className="font-mono text-[11px] text-cinema-border">
+                      PREVIEW NOT AVAILABLE
+                    </p>
                   </div>
                 )}
               </div>
               <div className="mb-2 flex items-center gap-2">
-                <span className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[lightboxItem.category] || 'text-cinema-gold border-cinema-gold/30'}`}>
+                <span
+                  className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[lightboxItem.category] || "text-cinema-gold border-cinema-gold/30"}`}
+                >
                   {lightboxItem.category}
                 </span>
               </div>
-              <h3 className="font-display text-2xl text-cinema-cream mb-3">{lightboxItem.title}</h3>
-              <p className="text-cinema-muted text-sm leading-relaxed mb-6">{lightboxItem.description}</p>
-              {lightboxItem.videoUrl && (
+              <h3 className="font-display text-2xl text-cinema-cream mb-3">
+                {lightboxItem.title}
+              </h3>
+              <p className="text-cinema-muted text-sm leading-relaxed mb-6">
+                {lightboxItem.description}
+              </p>
+              {lightboxItem.link && (
                 <a
-                  href={lightboxItem.videoUrl}
+                  href={lightboxItem.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="cinema-btn"
@@ -204,7 +292,7 @@ export default function Production({ productions, videoSrc }) {
         )}
       </AnimatePresence>
     </section>
-  )
+  );
 }
 
 function ProductionCard({ item, index, onExpand }) {
@@ -221,12 +309,18 @@ function ProductionCard({ item, index, onExpand }) {
       {/* Thumbnail */}
       <div className="aspect-video bg-cinema-dark flex items-center justify-center relative overflow-hidden">
         {item.thumbnail ? (
-          <img src={item.thumbnail} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img
+            src={item.thumbnail}
+            alt={item.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cinema-card to-cinema-dark">
             <div className="text-center">
               <FaPlay className="text-cinema-gold/30 text-2xl mb-2 mx-auto group-hover:text-cinema-gold/60 transition-colors duration-300" />
-              <p className="font-mono text-[10px] text-cinema-border tracking-cinematic">ADD THUMBNAIL</p>
+              <p className="font-mono text-[10px] text-cinema-border tracking-cinematic">
+                ADD THUMBNAIL
+              </p>
             </div>
           </div>
         )}
@@ -241,20 +335,27 @@ function ProductionCard({ item, index, onExpand }) {
       {/* Content */}
       <div className="p-5">
         <div className="flex items-center gap-2 mb-2">
-          <span className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[item.category] || 'text-cinema-gold border-cinema-gold/30'}`}>
+          <span
+            className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[item.category] || "text-cinema-gold border-cinema-gold/30"}`}
+          >
             {item.category}
           </span>
         </div>
         <h3 className="font-display text-lg text-cinema-cream font-light mb-2 group-hover:text-cinema-gold transition-colors duration-300">
           {item.title}
         </h3>
-        <p className="text-cinema-muted text-sm leading-relaxed line-clamp-2">{item.description}</p>
+        <p className="text-cinema-muted text-sm leading-relaxed line-clamp-2">
+          {item.description}
+        </p>
 
         {/* Tags */}
         {item.tags && (
           <div className="flex flex-wrap gap-1 mt-3">
-            {item.tags.map(tag => (
-              <span key={tag} className="font-mono text-[10px] text-cinema-border px-2 py-0.5 bg-cinema-dark">
+            {item.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono text-[10px] text-cinema-border px-2 py-0.5 bg-cinema-dark"
+              >
                 {tag}
               </span>
             ))}
@@ -265,5 +366,5 @@ function ProductionCard({ item, index, onExpand }) {
       {/* Bottom Gold Line Reveal */}
       <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-cinema-gold group-hover:w-full transition-all duration-500" />
     </motion.div>
-  )
+  );
 }

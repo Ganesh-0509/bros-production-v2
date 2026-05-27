@@ -1,6 +1,10 @@
 // ─── Dummy data for development ──────────────────────────────────
 // Replace with Sanity CMS data in production
 
+import shortFilm1 from "../assets/images/shortFilm1.jpg";
+import shortFilm2 from "../assets/images/shortFilm2.jpg";
+import shortFilm3 from "../assets/images/shortFilm3.jpg";
+
 export const dummyData = {
   hero: {
     headline: "Stories That Stay\nBrand That Speaks",
@@ -75,43 +79,44 @@ export const dummyData = {
   productions: [
     {
       _id: "p1",
-      title: "அன்பில் முடிக்கிறேன்",
+      title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
       category: "Short Film",
       description:
         "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
       tags: ["Short Film", "Drama", "Tamil"],
-      thumbnail: null,
-      videoUrl: "https://www.youtube.com/watch?v=example1",
+      thumbnail: shortFilm1,
+      link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
     },
     {
       _id: "p2",
-      title: "Brand Reveal — Client A",
-      category: "Ad Film",
+      title:
+        "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
+      category: "Short Film",
       description:
         "A 60-second cinematic brand reveal commercial crafted for maximum impact.",
-      tags: ["Commercial", "Ad Film"],
-      thumbnail: null,
-      videoUrl: "",
+      tags: ["Commercial"],
+      thumbnail: shortFilm2,
+      link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
     },
     {
       _id: "p3",
-      title: "Product Launch Campaign",
+      title:
+        "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
       category: "YouTube",
-      description:
-        "Full-scale YouTube content strategy and video production for product launch.",
+      description: "Full-scale YouTube content strategy and video production.",
       tags: ["YouTube", "Campaign"],
-      thumbnail: null,
-      videoUrl: "",
+      thumbnail: shortFilm3,
+      link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
     },
     {
       _id: "p4",
-      title: "Motion Poster Series",
+      title:
+        "Project #1 Glimpse | Lakshith | Aarit Bala | Ft Akash, Krisha | Esemor Productions",
       category: "Poster",
-      description:
-        "A series of cinematic motion posters designed for digital release.",
+      description: "Cinematic motion posters designed for digital release.",
       tags: ["Poster", "Design"],
-      thumbnail: null,
-      videoUrl: "",
+      thumbnail: shortFilm1,
+      link: "https://youtu.be/dqjzzPG46FU?si=GpMzZajBhgvrCGP2",
     },
   ],
 

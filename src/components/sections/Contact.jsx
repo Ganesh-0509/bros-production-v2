@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { staggerContainer, fadeUpVariant } from '../../hooks/useReveal'
 
-const WHATSAPP_NUMBER = '919999999999' // Replace with actual number
+const WHATSAPP_NUMBER = import.meta.env // Replace with actual number
 const WHATSAPP_MESSAGE = 'Hello Bros Productions! I would like to discuss a project with you.'
 
 const SOCIAL_LINKS = [
