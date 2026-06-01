@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
@@ -7,6 +8,8 @@ import About from "./components/sections/About";
 import Marketing from "./components/sections/Marketing";
 import Production from "./components/sections/Production";
 import Contact from "./components/sections/Contact";
+import OtherServices from "./components/sections/OtherServices";
+import ServicePage from "./pages/ServicePage";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
 
@@ -25,6 +28,28 @@ const mapProduction = (item) =>
 
 const mapMarketingResults = (items) =>
   Array.isArray(items) ? items.flatMap((item) => item?.results || []) : [];
+
+function Home({ content }) {
+  const { hero, about, services, productions, testimonials, marketingResults } =
+    content;
+
+  const videoSrc = null;
+
+  return (
+    <main>
+      <Hero data={hero} />
+      <About data={about} />
+      <Marketing
+        services={services}
+        results={marketingResults}
+        testimonials={testimonials}
+      />
+      <Production productions={productions} videoSrc={videoSrc} />
+      <OtherServices />
+      <Contact />
+    </main>
+  );
+}
 
 export default function App() {
   const [content, setContent] = useState(dummyData);
@@ -101,13 +126,6 @@ export default function App() {
     });
   }, []);
 
-  const { hero, about, services, productions, testimonials, marketingResults } =
-    content;
-
-  // Optional: set this to your video file path, e.g. '/assets/showreel.mp4'
-  // Place the video in /public/assets/ folder
-  const videoSrc = null; // '/assets/showreel.mp4'
-
   return (
     <div className="relative grain">
       <Helmet>
@@ -130,17 +148,10 @@ export default function App() {
 
       <Navbar />
 
-      <main>
-        <Hero data={hero} />
-        <About data={about} />
-        <Marketing
-          services={services}
-          results={marketingResults}
-          testimonials={testimonials}
-        />
-        <Production productions={productions} videoSrc={videoSrc} />
-        <Contact />
-      </main>
+      <Routes>
+        <Route path="/" element={<Home content={content} />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+      </Routes>
 
       <Footer />
     </div>
