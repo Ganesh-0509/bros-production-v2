@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { FaInstagram, FaYoutube, FaWhatsapp, FaLinkedin } from 'react-icons/fa'
+import { useLocation } from 'react-router-dom'
 
 const SOCIAL_LINKS = [
   { Icon: FaInstagram, href: 'https://instagram.com/brosproductions', label: 'Instagram' },
@@ -16,10 +17,16 @@ const FOOTER_LINKS = [
 ]
 
 export default function Footer() {
+  const location = useLocation()
+
   const handleNavClick = (e, href) => {
     e.preventDefault()
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    
+    // Only scroll to hash if on home page
+    if (location.pathname === '/') {
+      const el = document.querySelector(href)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (

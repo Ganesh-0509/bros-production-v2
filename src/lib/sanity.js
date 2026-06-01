@@ -45,7 +45,8 @@ export const QUERIES = {
     description,
     thumbnail,
     videoUrl,
-    tags
+   backgroundVideo,
+   tags
   }`,
 
   services: `*[_type == "service"] | order(order asc){

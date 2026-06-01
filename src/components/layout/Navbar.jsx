@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useLocation } from 'react-router-dom'
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -11,6 +12,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
     return localStorage.getItem('theme') || 'dark'
@@ -35,8 +37,12 @@ export default function Navbar() {
   const handleNavClick = (e, href) => {
     e.preventDefault()
     setMenuOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    
+    // Only scroll to hash if on home page
+    if (location.pathname === '/') {
+      const el = document.querySelector(href)
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   return (

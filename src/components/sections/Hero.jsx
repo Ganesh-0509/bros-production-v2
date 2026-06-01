@@ -1,21 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { FaPlay } from 'react-icons/fa'
 
 const MARQUEE_TEXT = 'PRODUCTION · STORYTELLING · DIGITAL MARKETING · BRAND IDENTITY · SHORT FILMS · AD FILMS · DESIGN · '
 
 export default function Hero({ data }) {
-  const videoRef = useRef(null)
-  const [videoLoaded, setVideoLoaded] = useState(false)
-
   const headline = data?.headline || 'Stories That Stay\nBrand That Speaks'
   const tagline = data?.tagline || 'A premium production & digital marketing agency crafting powerful brand experiences.'
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.onloadeddata = () => setVideoLoaded(true)
-    }
-  }, [])
 
   const scrollToWork = () => {
     document.querySelector('#production')?.scrollIntoView({ behavior: 'smooth' })

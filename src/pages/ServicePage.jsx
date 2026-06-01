@@ -1,7 +1,14 @@
 import { useParams } from 'react-router-dom'
+import { useState, useEffect } from 'react'
 import Contact from '../components/sections/Contact'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { staggerContainer, fadeUpVariant } from '../hooks/useReveal'
+import { sanityClient, urlFor } from '../lib/sanity'
+import { FaPlay, FaExpand } from 'react-icons/fa'
+import prodVideoHardcoded from '../assets/videos/bros_prod_landing_animation.mp4'
+import shortFilm1 from '../assets/images/shortFilm1.jpg'
+import shortFilm2 from '../assets/images/shortFilm2.jpg'
+import shortFilm3 from '../assets/images/shortFilm3.jpg'
 
 const TITLE_MAP = {
   'bros-production': 'Bros Production',
@@ -10,46 +17,308 @@ const TITLE_MAP = {
   'bros-printos': 'Bros Printos',
 }
 
+// Helper to build Sanity file URL
+const getSanityFileUrl = (file) => {
+  if (!file?.asset?._ref) return null
+  const ref = file.asset._ref
+  const [, , filename] = ref.split('-')
+  return `https://cdn.sanity.io/files/${sanityClient.config().projectId}/${sanityClient.config().dataset}/${filename}`
+}
+
+// Default production data with fallback thumbnails
+const DEFAULT_PRODUCTIONS = [
+  {
+    _id: 'p1',
+    title: 'Anbil Mudikiren | Short film | Chennai tales | Bros Production',
+    category: 'Short Film',
+    description: 'A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.',
+    tags: ['Short Film', 'Drama', 'Tamil'],
+    thumbnail: shortFilm1,
+    link: 'https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH',
+  },
+  {
+    _id: 'p2',
+    title: 'Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales',
+    category: 'Short Film',
+    description: 'A 60-second cinematic brand reveal commercial crafted for maximum impact.',
+    tags: ['Commercial'],
+    thumbnail: shortFilm2,
+    link: 'https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_',
+  },
+  {
+    _id: 'p3',
+    title: 'Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions',
+    category: 'Short Film',
+    description: 'Full-scale YouTube content strategy and video production.',
+    tags: ['YouTube', 'Campaign'],
+    thumbnail: shortFilm3,
+    link: 'https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc',
+  },
+  {
+    _id: 'p4',
+    title: 'Project #1 Glimpse | Lakshith | Aarit Bala | Ft Akash, Krisha | Esemor Productions',
+    category: 'Short Film',
+    description: 'Cinematic motion posters designed for digital release.',
+    tags: ['Poster', 'Design'],
+    thumbnail: shortFilm1,
+    link: 'https://youtu.be/dqjzzPG46FU?si=GpMzZajBhgvrCGP2',
+  },
+]
+
+const CATEGORY_COLORS = {
+  'Short Film': 'text-red-400 border-red-400/30',
+  'Ad Film': 'text-blue-400 border-blue-400/30',
+}
+
 export default function ServicePage() {
   const { slug } = useParams()
   const title = TITLE_MAP[slug] || 'Our Service'
+  const [videoUrl, setVideoUrl] = useState(null)
+  const [productions, setProductions] = useState(slug === 'bros-production' ? DEFAULT_PRODUCTIONS : [])
+
+  // Fetch video background for Bros Production page
+  useEffect(() => {
+    if (slug === 'bros-production') {
+      // Fetch first production with background video from Sanity
+      sanityClient
+        .fetch(
+          `*[_type == "production" && backgroundVideo != null][0]{
+            backgroundVideo
+          }`
+        )
+        .then((data) => {
+          const sanityUrl = getSanityFileUrl(data?.backgroundVideo)
+          setVideoUrl(sanityUrl || prodVideoHardcoded)
+        })
+        .catch(() => {
+          // If Sanity fetch fails, use hardcoded video
+          setVideoUrl(prodVideoHardcoded)
+        })
+
+      // Fetch all productions from Sanity
+      sanityClient
+        .fetch(
+          `*[_type == "production"] | order(publishedAt desc){
+            _id,
+            title,
+            category,
+            description,
+            thumbnail,
+            videoUrl,
+            tags
+          }`
+        )
+        .then((data) => {
+          // Map thumbnail images and use provided link
+          const mapped = data.map(item => ({
+            ...item,
+            thumbnail: item.thumbnail ? urlFor(item.thumbnail).url() : null,
+            link: item.videoUrl
+          }))
+          setProductions(mapped.length > 0 ? mapped : DEFAULT_PRODUCTIONS)
+        })
+        .catch(() => setProductions(DEFAULT_PRODUCTIONS))
+    }
+  }, [slug])
 
   return (
     <main>
-      <section className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden">
-        <div className="noise-overlay" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-80px' }}
-            className="mb-16 text-center"
-          >
-            <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
-              <div className="gold-line" />
-              <span className="section-label">{title}</span>
-              <div className="gold-line" />
-            </motion.div>
-            <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
-              {title}
-            </motion.h2>
-            <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-xl mx-auto">
-              A focused showcase of our work in {title}. Explore selected projects and reach out to collaborate.
-            </motion.p>
-          </motion.div>
+      {/* Hero Section with Video Background - Full Screen */}
+      {slug === 'bros-production' ? (
+        <>
+          <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cinema-black">
+            <div className="noise-overlay" />
+            
+            {/* Video Background */}
+            {videoUrl && (
+              <video
+                src={videoUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover opacity-30"
+              />
+            )}
 
-          {/* Placeholder for works - keep simple per brief */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-cinema-card border border-cinema-border p-6">Work 1</div>
-            <div className="bg-cinema-card border border-cinema-border p-6">Work 2</div>
-            <div className="bg-cinema-card border border-cinema-border p-6">Work 3</div>
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
+
+            {/* Content */}
+            <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                className="mb-16"
+              >
+                <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
+                  <div className="gold-line" />
+                  <span className="section-label">{title}</span>
+                  <div className="gold-line" />
+                </motion.div>
+                <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
+                  {title}
+                </motion.h2>
+                <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-2xl mx-auto">
+                  Our cinematic work in production. Explore selected projects and reach out to collaborate.
+                </motion.p>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Productions Grid Section */}
+          <section className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden">
+            <div className="noise-overlay" />
+            <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+              {/* Section Header */}
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: '-80px' }}
+                className="mb-16"
+              >
+                <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
+                  <div className="gold-line" />
+                  <span className="section-label">Our Work</span>
+                </motion.div>
+                <motion.h3 variants={fadeUpVariant} className="section-title">
+                  Featured <em className="text-gradient-gold not-italic">Productions</em>
+                </motion.h3>
+              </motion.div>
+
+              {/* Productions Grid */}
+              <motion.div
+                layout
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
+                <AnimatePresence mode="popLayout">
+                  {productions.map((item, i) => (
+                    <ProductionCard
+                      key={item._id}
+                      item={item}
+                      index={i}
+                    />
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+          </section>
+        </>
+      ) : (
+        <section className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden">
+          <div className="noise-overlay" />
+          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-80px' }}
+              className="mb-16 text-center"
+            >
+              <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
+                <div className="gold-line" />
+                <span className="section-label">{title}</span>
+                <div className="gold-line" />
+              </motion.div>
+              <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
+                {title}
+              </motion.h2>
+              <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-xl mx-auto">
+                A focused showcase of our work in {title}. Explore selected projects and reach out to collaborate.
+              </motion.p>
+            </motion.div>
+
+            {/* Placeholder for works - keep simple per brief */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-cinema-card border border-cinema-border p-6">Work 1</div>
+              <div className="bg-cinema-card border border-cinema-border p-6">Work 2</div>
+              <div className="bg-cinema-card border border-cinema-border p-6">Work 3</div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Reuse existing Contact section */}
       <Contact />
     </main>
+  )
+}
+
+// Production Card Component
+function ProductionCard({ item, index }) {
+  return (
+    <motion.a
+      href={item.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      layout
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.4, delay: index * 0.05 }}
+      className="group relative bg-cinema-card border border-cinema-border hover:border-cinema-gold/40 transition-all duration-400 overflow-hidden cursor-pointer block"
+    >
+      {/* Thumbnail */}
+      <div className="aspect-video bg-cinema-dark flex items-center justify-center relative overflow-hidden">
+        {item.thumbnail ? (
+          <img
+            src={item.thumbnail}
+            alt={item.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cinema-card to-cinema-dark">
+            <div className="text-center">
+              <FaPlay className="text-cinema-gold/30 text-2xl mb-2 mx-auto group-hover:text-cinema-gold/60 transition-colors duration-300" />
+              <p className="font-mono text-[10px] text-cinema-border tracking-cinematic">
+                ADD THUMBNAIL
+              </p>
+            </div>
+          </div>
+        )}
+        {/* Hover Overlay */}
+        <div className="absolute inset-0 bg-cinema-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-full border border-cinema-gold flex items-center justify-center">
+            <FaPlay size={12} className="text-cinema-gold" />
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="p-5">
+        <div className="flex items-center gap-2 mb-2">
+          <span
+            className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[item.category] || 'text-cinema-gold border-cinema-gold/30'}`}
+          >
+            {item.category}
+          </span>
+        </div>
+        <h3 className="font-display text-lg text-cinema-cream font-light mb-2 group-hover:text-cinema-gold transition-colors duration-300">
+          {item.title}
+        </h3>
+        <p className="text-cinema-muted text-sm leading-relaxed line-clamp-2">
+          {item.description}
+        </p>
+
+        {/* Tags */}
+        {item.tags && (
+          <div className="flex flex-wrap gap-1 mt-3">
+            {item.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono text-[10px] text-cinema-border px-2 py-0.5 bg-cinema-dark"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Gold Line Reveal */}
+      <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-cinema-gold group-hover:w-full transition-all duration-500" />
+    </motion.a>
   )
 }

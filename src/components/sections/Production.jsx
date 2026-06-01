@@ -1,10 +1,9 @@
-import { useState, useRef, forwardRef } from "react";
+import { useState, forwardRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlay, FaExpand, FaTimes } from "react-icons/fa";
 import {
   staggerContainer,
   fadeUpVariant,
-  scaleUpVariant,
 } from "../../hooks/useReveal";
 import shortFilm1 from "../../assets/images/shortFilm1.jpg";
 import shortFilm2 from "../../assets/images/shortFilm2.jpg";
@@ -19,10 +18,9 @@ const CATEGORY_COLORS = {
   // 'Poster': 'text-green-400 border-green-400/30',
 };
 
-export default function Production({ productions, videoSrc }) {
+export default function Production({ productions }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxItem, setLightboxItem] = useState(null);
-  const videoRef = useRef(null);
 
   const displayProductions = productions || [
     {
@@ -79,30 +77,6 @@ export default function Production({ productions, videoSrc }) {
       className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden"
     >
       <div className="noise-overlay" />
-
-      {/* ── Optional: Video Background Strip ── */}
-      {videoSrc && (
-        <div className="relative w-full h-[40vh] md:h-[50vh] mb-20 overflow-hidden">
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full h-full object-cover opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-cinema-black via-transparent to-cinema-black" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center">
-              <p className="section-label mb-3">Behind The Lens</p>
-              <p className="font-display text-3xl md:text-5xl text-cinema-cream font-light">
-                Every Frame, A Story
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}

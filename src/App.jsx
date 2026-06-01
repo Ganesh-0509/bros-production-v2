@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Marketing from "./components/sections/Marketing";
@@ -33,8 +34,6 @@ function Home({ content }) {
   const { hero, about, services, productions, testimonials, marketingResults } =
     content;
 
-  const videoSrc = null;
-
   return (
     <main>
       <Hero data={hero} />
@@ -44,7 +43,7 @@ function Home({ content }) {
         results={marketingResults}
         testimonials={testimonials}
       />
-      <Production productions={productions} videoSrc={videoSrc} />
+      <Production productions={productions} />
       <OtherServices />
       <Contact />
     </main>
@@ -146,6 +145,7 @@ export default function App() {
         <link rel="canonical" href="https://brosproductions.in" />
       </Helmet>
 
+      <ScrollToTop />
       <Navbar />
 
       <Routes>
