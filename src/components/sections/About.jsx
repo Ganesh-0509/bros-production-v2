@@ -11,7 +11,7 @@ export default function About({ data }) {
   const { ref: sectionRef, inView: sectionInView } = useReveal();
   const { ref: statsRef, inView: statsInView } = useReveal();
 
-  const title = data?.title || "We Are Bros Productions";
+  const title = data?.title || "We Are Bros Companies";
   const subtitle = data?.subtitle || "Storytellers. Strategists. Creators.";
   const description =
     data?.description ||
@@ -20,7 +20,7 @@ export default function About({ data }) {
   const founderRole = data?.founderRole || "Founder & CEO";
   const founderBio =
     data?.founderBio ||
-    "With a vision to bridge creativity and commerce, Lakshith built Bros Productions to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
+    "With a vision to bridge creativity and commerce, Lakshith built Bros Compaines to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
   const stats = data?.stats || [
     { value: "50+", label: "Projects Delivered" },
     { value: "30+", label: "Happy Clients" },

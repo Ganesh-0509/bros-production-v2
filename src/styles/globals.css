@@ -123,25 +123,81 @@
 }
 
 /* ─── Light Theme Overrides (applied when html has .theme-light) ───────────────────────────────── */
+.theme-light {
+  background-color: #f7f3ec !important; /* warm beige */
+  color: #3b2f2b !important; /* coffee text */
+}
+
 .theme-light body {
   background-color: #f7f3ec !important; /* warm beige */
   color: #3b2f2b !important; /* coffee text */
 }
+
+.theme-light main {
+  background-color: #f7f3ec !important;
+}
+
+/* Background colors */
 .theme-light .bg-cinema-dark { background-color: #fffaf5 !important; }
+.theme-light .bg-cinema-black { background-color: #fffaf5 !important; }
 .theme-light .bg-cinema-card { background-color: #fffaf5 !important; }
+.theme-light .bg-black { background-color: #fffaf5 !important; }
+.theme-light section { background-color: #f7f3ec !important; }
+.theme-light div[style*="bg-cinema"] { background-color: #fffaf5 !important; }
+
+/* Text colors */
 .theme-light .text-cinema-cream { color: #3b2f2b !important; }
 .theme-light .text-cinema-gold { color: #c8a96e !important; }
 .theme-light .text-cinema-muted { color: #6b584f !important; }
+
+/* Border colors */
 .theme-light .border-cinema-border { border-color: #e6ded3 !important; }
+
+/* UI elements */
 .theme-light .gold-line { background-color: #c8a96e !important; }
 .theme-light .cinema-btn { border-color: #c8a96e !important; color: #c8a96e !important; }
 .theme-light .cinema-btn-solid { background-color: #c8a96e !important; color: #3b2f2b !important; }
 .theme-light .noise-overlay { opacity: 0.03 !important; }
 
-/* Ensure nav background in light theme is softer */
+/* Form elements */
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  background-color: #fffaf5 !important;
+  color: #3b2f2b !important;
+  border-color: #e6ded3 !important;
+}
+
+.theme-light input::placeholder,
+.theme-light textarea::placeholder {
+  color: #9a8d82 !important;
+}
+
+.theme-light input:focus,
+.theme-light select:focus,
+.theme-light textarea:focus {
+  border-color: #c8a96e !important;
+}
+
+/* Nav background in light theme */
 .theme-light .bg-cinema-black\/95 { background-color: rgba(255,255,255,0.9) !important; }
 .theme-light .bg-cinema-black\/98 { background-color: rgba(255,255,255,0.98) !important; }
 
+/* Additional opacity variants */
+.theme-light .bg-cinema-card\/60 { background-color: rgba(255,250,245,0.6) !important; }
+.theme-light .bg-black\/25 { background-color: rgba(0,0,0,0.05) !important; }
+
 /* Glass/overlay tweaks for light */
 .theme-light .backdrop-blur-lg { backdrop-filter: blur(8px) saturate(85%); }
+
+/* Section-specific */
+.theme-light .bg-cinema-dark.py-24 { background-color: #f7f3ec !important; }
+.theme-light .relative.bg-cinema-dark { background-color: #f7f3ec !important; }
+
+/* Remove or lighten dark gradients in light mode */
+.theme-light [style*="radial-gradient"] { opacity: 0.3 !important; }
+.theme-light [style*="linear-gradient"] { opacity: 0.3 !important; }
+.theme-light .from-cinema-gold { --tw-gradient-from: rgba(200,169,110,0.15) !important; }
+.theme-light .to-transparent { --tw-gradient-to: transparent !important; }
+
 

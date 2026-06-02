@@ -1,0 +1,127 @@
+import { motion } from 'framer-motion'
+import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/useReveal'
+import teamImage1 from '../../assets/images/lakshit_profile.png'
+import teamImage2 from '../../assets/images/sudhas_DM1.png'
+import teamImage3 from '../../assets/images/sudhas_DM2.png'
+import teamImage4 from '../../assets/images/sudhas_DM4.png'
+import teamImage5 from '../../assets/images/bros_clothing.png'
+import teamImage6 from '../../assets/images/Bros_Printora_Logo.png'
+import teamImage7 from '../../assets/images/Bros_digital_marketing_2.png'
+import teamImage8 from '../../assets/images/shirts_collection_1.jpg'
+import teamImage9 from '../../assets/images/nike_shoe_1.jpg'
+import teamImage10 from '../../assets/images/watch_collection_3.jpg'
+
+const TEAM_MEMBERS = [
+  { name: 'Lakshit Sharma', role: 'Creative Director', image: teamImage1 },
+  { name: 'Sudha Prakash', role: 'Digital Strategist', image: teamImage2 },
+  { name: 'Arjun Verma', role: 'Cinematographer', image: teamImage3 },
+  { name: 'Priya Desai', role: 'Editor & Visual Effects', image: teamImage4 },
+  { name: 'Rohan Kapoor', role: 'Brand Manager', image: teamImage5 },
+  { name: 'Neha Singh', role: 'Social Media Manager', image: teamImage6 },
+  { name: 'Vikram Malhotra', role: 'Content Strategist', image: teamImage7 },
+  { name: 'Ayesha Khan', role: 'Graphic Designer', image: teamImage8 },
+  { name: 'Nikhil Patel', role: 'Production Manager', image: teamImage9 },
+  { name: 'Divya Sharma', role: 'Marketing Coordinator', image: teamImage10 },
+]
+
+export default function Team() {
+  return (
+    <section id="team" className="relative bg-cinema-dark py-24 lg:py-36 overflow-hidden">
+      <div className="noise-overlay" />
+
+      {/* BG Accent */}
+      <div
+        className="absolute inset-0 opacity-5"
+        style={{ background: 'radial-gradient(ellipse at center top, rgba(200,169,110,0.6) 0%, transparent 60%)' }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+        {/* Header */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          className="mb-16 text-center"
+        >
+          <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
+            <div className="gold-line" />
+            <span className="section-label">Our Team</span>
+            <div className="gold-line" />
+          </motion.div>
+          <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
+            Meet The{' '}
+            <em className="text-gradient-gold not-italic">Creative Minds</em>{' '}
+            Behind Bros
+          </motion.h2>
+          <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-2xl mx-auto">
+            A talented team of storytellers, designers, and strategists dedicated to bringing your vision to life with innovation and passion.
+          </motion.p>
+        </motion.div>
+
+        {/* Team Grid */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-50px' }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"
+        >
+          {TEAM_MEMBERS.map((member, index) => (
+            <motion.div
+              key={index}
+              variants={scaleUpVariant}
+              className="group relative"
+            >
+              {/* Card Container */}
+              <div className="relative h-full overflow-hidden">
+                {/* Image Container */}
+                <div className="relative h-64 overflow-hidden border border-cinema-border bg-cinema-card">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  {/* Overlay on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-cinema-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+
+                {/* Info Section */}
+                <div className="relative bg-cinema-card border border-t-0 border-cinema-border p-6 transition-all duration-300 group-hover:bg-cinema-dark group-hover:border-cinema-gold/40">
+                  <h3 className="text-cinema-cream font-display text-lg mb-1 line-clamp-2">
+                    {member.name}
+                  </h3>
+                  <p className="text-cinema-gold text-sm font-mono tracking-cinematic mb-4 line-clamp-1">
+                    {member.role}
+                  </p>
+
+                  {/* Animated Line */}
+                  <div className="h-px bg-gradient-to-r from-cinema-gold/0 via-cinema-gold/60 to-cinema-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+
+                {/* Accent border on hover */}
+                <div className="absolute inset-0 border-2 border-cinema-gold/0 group-hover:border-cinema-gold/30 pointer-events-none transition-colors duration-300" />
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-20 text-center"
+        >
+          <p className="text-cinema-muted text-base mb-6">
+            Want to collaborate with our talented team?
+          </p>
+          <a href="#contact" className="cinema-btn-solid">
+            Get In Touch
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  )
+}

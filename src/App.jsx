@@ -8,9 +8,11 @@ import Hero from "./components/sections/Hero";
 import About from "./components/sections/About";
 import Marketing from "./components/sections/Marketing";
 import Production from "./components/sections/Production";
+import Team from "./components/sections/Team";
 import Contact from "./components/sections/Contact";
 import OtherServices from "./components/sections/OtherServices";
 import ServicePage from "./pages/ServicePage";
+import ClothingPage from "./pages/ClothingPage";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
 
@@ -38,13 +40,14 @@ function Home({ content }) {
     <main>
       <Hero data={hero} />
       <About data={about} />
+      <OtherServices />
       <Marketing
         services={services}
         results={marketingResults}
         testimonials={testimonials}
       />
       <Production productions={productions} />
-      <OtherServices />
+      <Team />
       <Contact />
     </main>
   );
@@ -151,6 +154,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home content={content} />} />
         <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/clothing" element={<ClothingPage />} />
       </Routes>
 
       <Footer />

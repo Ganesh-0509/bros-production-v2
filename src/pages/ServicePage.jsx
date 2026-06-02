@@ -6,6 +6,7 @@ import { staggerContainer, fadeUpVariant } from '../hooks/useReveal'
 import { sanityClient, urlFor } from '../lib/sanity'
 import { FaPlay, FaExpand } from 'react-icons/fa'
 import prodVideoHardcoded from '../assets/videos/bros_prod_landing_animation.mp4'
+import ClothingPage from './ClothingPage'
 import shortFilm1 from '../assets/images/shortFilm1.jpg'
 import shortFilm2 from '../assets/images/shortFilm2.jpg'
 import shortFilm3 from '../assets/images/shortFilm3.jpg'
@@ -72,6 +73,12 @@ const CATEGORY_COLORS = {
 
 export default function ServicePage() {
   const { slug } = useParams()
+
+  // Special-case: delegate bros-clothings to the ClothingPage component
+  if (slug === 'bros-clothings') {
+    return <ClothingPage />
+  }
+
   const title = TITLE_MAP[slug] || 'Our Service'
   const [videoUrl, setVideoUrl] = useState(null)
   const [productions, setProductions] = useState(slug === 'bros-production' ? DEFAULT_PRODUCTIONS : [])
@@ -124,11 +131,11 @@ export default function ServicePage() {
   return (
     <main>
       {/* Hero Section with Video Background - Full Screen */}
-      {slug === 'bros-production' ? (
+      {slug === "bros-production" ? (
         <>
-          <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cinema-black">
+          <section className="relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
             <div className="noise-overlay" />
-            
+
             {/* Video Background */}
             {videoUrl && (
               <video
@@ -137,7 +144,7 @@ export default function ServicePage() {
                 muted
                 loop
                 playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-30"
+                className="absolute inset-0 w-full h-full object-cover opacity-40 "
               />
             )}
 
@@ -152,16 +159,26 @@ export default function ServicePage() {
                 animate="visible"
                 className="mb-16"
               >
-                <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
+                <motion.div
+                  variants={fadeUpVariant}
+                  className="flex items-center justify-center gap-3 mb-5"
+                >
                   <div className="gold-line" />
                   <span className="section-label">{title}</span>
                   <div className="gold-line" />
                 </motion.div>
-                <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
+                <motion.h2
+                  variants={fadeUpVariant}
+                  className="section-title mb-4"
+                >
                   {title}
                 </motion.h2>
-                <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-2xl mx-auto">
-                  Our cinematic work in production. Explore selected projects and reach out to collaborate.
+                <motion.p
+                  variants={fadeUpVariant}
+                  className="text-cinema-muted text-base leading-relaxed max-w-2xl mx-auto"
+                >
+                  Our cinematic work in production. Explore selected projects
+                  and reach out to collaborate.
                 </motion.p>
               </motion.div>
             </div>
@@ -176,15 +193,19 @@ export default function ServicePage() {
                 variants={staggerContainer}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: '-80px' }}
+                viewport={{ once: true, margin: "-80px" }}
                 className="mb-16"
               >
-                <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
+                <motion.div
+                  variants={fadeUpVariant}
+                  className="flex items-center gap-3 mb-5"
+                >
                   <div className="gold-line" />
                   <span className="section-label">Our Work</span>
                 </motion.div>
                 <motion.h3 variants={fadeUpVariant} className="section-title">
-                  Featured <em className="text-gradient-gold not-italic">Productions</em>
+                  Featured{" "}
+                  <em className="text-gradient-gold not-italic">Productions</em>
                 </motion.h3>
               </motion.div>
 
@@ -195,11 +216,7 @@ export default function ServicePage() {
               >
                 <AnimatePresence mode="popLayout">
                   {productions.map((item, i) => (
-                    <ProductionCard
-                      key={item._id}
-                      item={item}
-                      index={i}
-                    />
+                    <ProductionCard key={item._id} item={item} index={i} />
                   ))}
                 </AnimatePresence>
               </motion.div>
@@ -214,27 +231,43 @@ export default function ServicePage() {
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: '-80px' }}
+              viewport={{ once: true, margin: "-80px" }}
               className="mb-16 text-center"
             >
-              <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
+              <motion.div
+                variants={fadeUpVariant}
+                className="flex items-center justify-center gap-3 mb-5"
+              >
                 <div className="gold-line" />
                 <span className="section-label">{title}</span>
                 <div className="gold-line" />
               </motion.div>
-              <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
+              <motion.h2
+                variants={fadeUpVariant}
+                className="section-title mb-4"
+              >
                 {title}
               </motion.h2>
-              <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-xl mx-auto">
-                A focused showcase of our work in {title}. Explore selected projects and reach out to collaborate.
+              <motion.p
+                variants={fadeUpVariant}
+                className="text-cinema-muted text-base leading-relaxed max-w-xl mx-auto"
+              >
+                A focused showcase of our work in {title}. Explore selected
+                projects and reach out to collaborate.
               </motion.p>
             </motion.div>
 
             {/* Placeholder for works - keep simple per brief */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-cinema-card border border-cinema-border p-6">Work 1</div>
-              <div className="bg-cinema-card border border-cinema-border p-6">Work 2</div>
-              <div className="bg-cinema-card border border-cinema-border p-6">Work 3</div>
+              <div className="bg-cinema-card border border-cinema-border p-6">
+                Work 1
+              </div>
+              <div className="bg-cinema-card border border-cinema-border p-6">
+                Work 2
+              </div>
+              <div className="bg-cinema-card border border-cinema-border p-6">
+                Work 3
+              </div>
             </div>
           </div>
         </section>
@@ -243,7 +276,7 @@ export default function ServicePage() {
       {/* Reuse existing Contact section */}
       <Contact />
     </main>
-  )
+  );
 }
 
 // Production Card Component

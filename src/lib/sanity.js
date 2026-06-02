@@ -73,4 +73,15 @@ export const QUERIES = {
     results[],
     image
   }`,
+
+  // Clothing page: optional document that can supply a background video/image and categorized image arrays
+  clothing: `*[_type == "clothing"][0]{
+    title,
+    backgroundVideo,
+    backgroundImage,
+    categories[]{
+      title,
+      images[]
+    }
+  }`,
 };

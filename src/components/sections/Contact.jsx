@@ -3,7 +3,8 @@ import { motion } from 'framer-motion'
 import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { staggerContainer, fadeUpVariant } from '../../hooks/useReveal'
 
-const WHATSAPP_NUMBER = import.meta.env // Replace with actual number
+const WHATSAPP_NUMBER = '7041268955' // REPLACE WITH YOUR WHATSAPP NUMBER (e.g., '919876543210')
+const EMAIL = 'hello@brosproductions.in' // REPLACE WITH YOUR EMAIL
 const WHATSAPP_MESSAGE = 'Hello Bros Productions! I would like to discuss a project with you.'
 
 const SOCIAL_LINKS = [
@@ -14,23 +15,25 @@ const SOCIAL_LINKS = [
 ]
 
 const SERVICE_OPTIONS = [
+  'Bros Clothing',
+  'Bros Printora',
   'Brand Identity',
-  'Social Media Management',
-  'Video Production',
   'Digital Marketing',
-  'Short Film Production',
   'Event Promotion',
   'Poster & Graphic Design',
+  'Social Media Management',
+  'Short Film Production',
+  'Video Production',
   'Other',
 ]
 
-const BUDGET_OPTIONS = [
-  'Under ₹10,000',
-  '₹10,000 – ₹50,000',
-  '₹50,000 – ₹1,00,000',
-  '₹1,00,000 – ₹5,00,000',
-  '₹5,00,000+',
-]
+// const BUDGET_OPTIONS = [
+//   'Under ₹10,000',
+//   '₹10,000 – ₹50,000',
+//   '₹50,000 – ₹1,00,000',
+//   '₹1,00,000 – ₹5,00,000',
+//   '₹5,00,000+',
+// ]
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -47,18 +50,21 @@ export default function Contact() {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const handleWhatsApp = () => {
-    const msg = form.message
-      ? `Hello Bros Productions!%0A%0AName: ${form.name}%0AService: ${form.service}%0AMessage: ${form.message}`
-      : encodeURIComponent(WHATSAPP_MESSAGE)
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank')
-  }
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
-    setStatus('sending')
-    // Simulate form submission (replace with actual API call or EmailJS)
-    await new Promise(r => setTimeout(r, 1500))
+    
+    // Build message from form data
+    let msg = `Hello Bros Productions!%0A%0A`
+    if (form.name) msg += `*Name:* ${form.name}%0A`
+    if (form.email) msg += `*Email:* ${form.email}%0A`
+    if (form.phone) msg += `*Phone:* ${form.phone}%0A`
+    if (form.service) msg += `*Service:* ${form.service}%0A`
+    if (form.message) msg += `*Message:* ${form.message}`
+    
+    // Open WhatsApp
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank')
+    
+    // Show success message
     setStatus('success')
     setForm({ name: '', email: '', phone: '', service: '', budget: '', message: '' })
     setTimeout(() => setStatus(null), 4000)
@@ -169,7 +175,7 @@ export default function Contact() {
                     ))}
                   </select>
                 </div>
-                <div>
+                {/* <div>
                   <label className="block section-label mb-2">Budget</label>
                   <select
                     name="budget"
@@ -183,7 +189,7 @@ export default function Contact() {
                       <option key={opt} value={opt}>{opt}</option>
                     ))}
                   </select>
-                </div>
+                </div> */}
               </div>
 
               <div>
@@ -201,22 +207,14 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <div className="pt-2">
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="cinema-btn-solid flex-1 justify-center disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {status === 'sending' ? 'Sending...' : 'Send Message'}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleWhatsApp}
-                  className="flex items-center justify-center gap-3 bg-green-600 hover:bg-green-500 text-white px-7 py-3
-                             font-mono text-xs tracking-cinematic uppercase transition-colors duration-300"
+                  className="w-full flex items-center justify-center gap-3 cinema-btn-solid disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <FaWhatsapp size={16} />
-                  WhatsApp
+                  {status === 'sending' ? 'Sending...' : 'Send Message on WhatsApp'}
                 </button>
               </div>
 
@@ -251,18 +249,18 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-cinema-cream text-sm">WhatsApp</p>
-                    <p className="text-cinema-muted text-xs">+91 99999 99999</p>
+                    <p className="text-cinema-muted text-xs">+91 {WHATSAPP_NUMBER.slice(2)}</p>
                   </div>
                 </a>
-                <a href="mailto:hello@brosproductions.in"
-                  className="flex items-center gap-4 group">
-                  <div className="w-10 h-10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold group-hover:bg-cinema-gold/10 transition-colors duration-300">
-                    <FaEnvelope size={14} />
-                  </div>
-                  <div>
-                    <p className="text-cinema-cream text-sm">Email</p>
-                    <p className="text-cinema-muted text-xs">hello@brosproductions.in</p>
-                  </div>
+                <a href="mailto:{EMAIL}"
+                   className="flex items-center gap-4 group">
+                   <div className="w-10 h-10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold group-hover:bg-cinema-gold/10 transition-colors duration-300">
+                     <FaEnvelope size={14} />
+                   </div>
+                   <div>
+                     <p className="text-cinema-cream text-sm">Email</p>
+                     <p className="text-cinema-muted text-xs">{EMAIL}</p>
+                   </div>
                 </a>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 border border-cinema-border flex items-center justify-center text-cinema-muted">

@@ -69,8 +69,8 @@ export default function Navbar() {
                 BROS
               </span>
               <div className="w-px h-5 bg-cinema-gold/50" />
-              <span className="font-mono text-[10px] text-cinema-muted tracking-cinematic uppercase">
-                Productions
+              <span className="font-mono text-l text-cinema-muted tracking-cinematic uppercase">
+                Companies
               </span>
             </a>
 

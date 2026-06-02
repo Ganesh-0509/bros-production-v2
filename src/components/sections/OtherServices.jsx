@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import brosClothing from "../../assets/images/bros_clothing.png";
+import brosClothing from "../../assets/images/bros_clothing_logo.jpeg";
 import brosDigitalMarketting from "../../assets/images/Bros_digital_marketing_2.png";
-import brosProductions_lens from "../../assets/images/bros_production_lens.png";
-import brosPrintos from "../../assets/images/printos.png";
+import brosProductions_lens from "../../assets/images/bros_production_logo.jpeg";
+import brosPrintora from "../../assets/images/Bros_Printora_Logo.png";
 
 export default function OtherServices() {
   const cards = [
@@ -17,7 +17,7 @@ export default function OtherServices() {
       img: brosDigitalMarketting,
     },
     { id: "bros-clothings", title: "Bros Clothings", img: brosClothing },
-    { id: "bros-printos", title: "Bros Printos", img: brosPrintos },
+    { id: "bros-printos", title: "Bros Printora", img: brosPrintora },
   ];
 
   return (
