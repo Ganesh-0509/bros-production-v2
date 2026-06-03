@@ -133,21 +133,29 @@ export default function App() {
   return (
     <div className="relative grain">
       <Helmet>
-        <title>Bros Productions | Cinematic Brand Storytelling</title>
+        <title>
+          Bros Companies | Production, Digital Marketing, Clothing & Print
+          Solutions
+        </title>
+
         <meta
           name="description"
-          content="Bros Productions — A premium production and digital marketing agency in Chennai. Short films, ad films, brand identity, social media marketing."
+          content="Bros Companies is a creative collective offering film production, digital marketing, clothing, and print solutions. Everything your brand needs to be seen, remembered, and celebrated."
         />
+
         <meta
           property="og:title"
-          content="Bros Productions | Cinematic Brand Storytelling"
+          content="Bros Companies | One Vision. Multiple Creations."
         />
+
         <meta
           property="og:description"
-          content="Where stories become cinema. Premium production & digital marketing."
+          content="Production. Marketing. Clothing. Print. A creative collective helping brands create, grow, and stand out."
         />
+
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://brosproductions.in" />
+
+        <link rel="canonical" href="https://broscompanies.com" />
       </Helmet>
 
       <ScrollToTop />
