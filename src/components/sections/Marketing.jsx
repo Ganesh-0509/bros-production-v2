@@ -3,8 +3,7 @@ import { motion } from 'framer-motion'
 import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/useReveal'
 import img1 from '../../assets/images/sudhas_DM1.png'
 import img2 from '../../assets/images/sudhas_DM2.png'
-import img3 from '../../assets/images/sudhas_DM3.png'
-import img4 from '../../assets/images/sudhas_DM4.png'
+import img4 from '../../assets/images/sudhas_DM6.png'
 
 const SERVICE_ICONS = {
   'Brand Identity': '◈',
@@ -56,13 +55,6 @@ export default function Marketing({ services, results, testimonials }) {
       title: "Client: Sudha's Beauty Buzz",
       description:
         "We provided an integrated solution for Sudha’s Beauty Buzz Academy, blending high-level account strategy with creative content production. By centering the narrative on the brand’s core pillars—Precision, Artistry, and Professional Certification—we developed a cohesive digital voice that bridges the gap between aspiring stylists and industry leadership. Our dual-stream approach focused on scaling the Professional Hair Dressing Course, ensuring seamless stakeholder communication and the delivery of a premium brand story. We highlighted technical mastery through visual demonstrations of haircutting styles, scalp health, and chemical treatments, positioning the academy as a premier destination for careerfocused education.",
-    },
-    {
-      _id: "img3",
-      src: img3,
-      title: "Client: Dinerz Zen",
-      description:
-        "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it’s architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
     },
     {
       _id: "img4",
@@ -237,15 +229,13 @@ export default function Marketing({ services, results, testimonials }) {
                 <button
                   key={testimonial._id}
                   onClick={() => setActiveTestimonial(i)}
-                  className={`flex-1 p-6 text-left border-b border-cinema-border last:border-b-0 transition-all duration-300 ${
-                    i === activeTestimonial
-                      ? 'bg-cinema-card border-l-2 border-l-cinema-gold'
-                      : 'hover:bg-cinema-card/50'
-                  }`}
+                  className={`flex-1 p-6 text-left border-b border-cinema-border last:border-b-0 transition-all duration-300 ${i === activeTestimonial
+                    ? 'bg-cinema-card border-l-2 border-l-cinema-gold'
+                    : 'hover:bg-cinema-card/50'
+                    }`}
                 >
-                  <p className={`font-medium text-sm mb-1 transition-colors duration-300 ${
-                    i === activeTestimonial ? 'text-cinema-cream' : 'text-cinema-muted'
-                  }`}>
+                  <p className={`font-medium text-sm mb-1 transition-colors duration-300 ${i === activeTestimonial ? 'text-cinema-cream' : 'text-cinema-muted'
+                    }`}>
                     {testimonial.name}
                   </p>
                   <p className="font-mono text-[10px] text-cinema-gold/60 tracking-cinematic uppercase">

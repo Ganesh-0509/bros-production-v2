@@ -1,0 +1,230 @@
+import React, { useEffect, useState } from "react";
+import Contact from "../components/sections/Contact";
+
+import dm1 from "../assets/images/sudhas_DM1.png";
+import dm2 from "../assets/images/sudhas_DM2.png";
+import dm4 from "../assets/images/sudhas_DM4.png";
+import dm6 from "../assets/images/sudhas_DM6.png";
+
+import localBgVideo from "../assets/videos/bros_digital_marketing_anim.mp4";
+
+const DEFAULT_PALETTE_STYLE = {
+  background: "linear-gradient(180deg,#111827,#0f172a)",
+};
+
+/* ─── Service labels to display on cards ─── */
+const SERVICE_LABELS = [
+  "Social Media Management",
+  "Brand Identity & Strategy",
+  "Content Creation",
+  "Performance Marketing",
+];
+
+function ImageGrid({ images }) {
+  const scrollToContact = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  return (
+    <section className="mb-20">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="gold-line" />
+        <span className="section-label">Our Work</span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {images.map((item, idx) => (
+          <div
+            key={idx}
+            onClick={scrollToContact}
+            className="group relative overflow-hidden border border-cinema-border hover:border-cinema-gold/40 transition-all duration-500 cursor-pointer bg-cinema-card hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)]"
+          >
+            {/* Image */}
+            <div className="aspect-square overflow-hidden flex items-center justify-center p-4 bg-cinema-dark">
+              <img
+                src={item.src}
+                alt={item.label}
+                className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
+              />
+            </div>
+
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
+
+            {/* Category Badge */}
+            <div className="absolute top-4 left-4">
+              <span className="font-mono text-[10px] tracking-cinematic uppercase border border-cinema-gold/30 bg-black/40 backdrop-blur-sm px-2 py-1 text-cinema-gold">
+                Digital Marketing
+              </span>
+            </div>
+
+            {/* Bottom Content */}
+            <div className="absolute bottom-4 left-4 right-4">
+              <h4 className="text-lg text-cinema-cream font-light mb-1 group-hover:text-cinema-gold transition-colors duration-300">
+                {item.label}
+              </h4>
+              <p className="text-sm text-cinema-muted">Click to Get Started</p>
+            </div>
+
+            {/* Hover Arrow */}
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+              <div className="w-12 h-12 rounded-full border border-cinema-gold bg-black/40 backdrop-blur-sm flex items-center justify-center text-cinema-gold text-xl">
+                →
+              </div>
+            </div>
+
+            {/* Gold Reveal Line */}
+            <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-cinema-gold group-hover:w-full transition-all duration-500" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function DigitalMarketing() {
+  const [videoLoaded, setVideoLoaded] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  const images = [
+    { src: dm1, label: SERVICE_LABELS[0] },
+    { src: dm2, label: SERVICE_LABELS[1] },
+    { src: dm4, label: SERVICE_LABELS[2] },
+    { src: dm6, label: SERVICE_LABELS[3] },
+  ];
+
+  return (
+    <>
+      {/* ── Hero Section ── */}
+      <section className="relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
+        <div className="noise-overlay" />
+
+        <video
+          src={localBgVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+          onCanPlay={() => setVideoLoaded(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+            videoLoaded ? "opacity-50" : "opacity-0"
+          }`}
+        />
+
+        {/* Fallback background if video hasn't loaded */}
+        {!videoLoaded && (
+          <div className="absolute inset-0" style={DEFAULT_PALETTE_STYLE} />
+        )}
+
+        {/* Overlay */}
+        <div className="hero-overlay absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
+
+        {/* Hero Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <div className="gold-line" />
+            <span className="section-label">Bros Digital Marketing</span>
+            <div className="gold-line" />
+          </div>
+
+          <h1 className="section-title mb-4">Bros Digital Marketing</h1>
+
+          <p className="text-cinema-muted max-w-2xl mx-auto">
+            Elevating brands through strategic social media, compelling content,
+            and data-driven performance marketing that delivers real results.
+          </p>
+
+          {/* CTA */}
+          <button
+            onClick={() => {
+              document
+                .getElementById("contact")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3 border border-cinema-gold text-cinema-gold font-mono text-sm uppercase tracking-cinematic hover:bg-cinema-gold hover:text-cinema-black transition-all duration-300"
+          >
+            Get in Touch <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      {/* ── Services Overview ── */}
+      <section className="relative bg-cinema-black py-16 overflow-hidden">
+        <div className="noise-overlay" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: "📱",
+                title: "Social Media",
+                desc: "Strategic content calendars and community management across all major platforms.",
+              },
+              {
+                icon: "🎯",
+                title: "Performance Ads",
+                desc: "Data-driven paid campaigns on Meta, Google & YouTube that maximise ROI.",
+              },
+              {
+                icon: "✍️",
+                title: "Content Creation",
+                desc: "High-quality visuals, reels, and copy tailored to your brand voice.",
+              },
+              {
+                icon: "📊",
+                title: "Analytics & SEO",
+                desc: "In-depth reporting, insights and search optimisation to grow your reach.",
+              },
+            ].map((s, i) => (
+              <div
+                key={i}
+                className="bg-cinema-card border border-cinema-border p-6 hover:border-cinema-gold/40 transition-all duration-300 group"
+              >
+                <div className="text-3xl mb-3">{s.icon}</div>
+                <h3 className="text-cinema-cream font-display text-lg mb-2 group-hover:text-cinema-gold transition-colors duration-300">
+                  {s.title}
+                </h3>
+                <p className="text-cinema-muted text-sm leading-relaxed">
+                  {s.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Portfolio / Gallery Section ── */}
+      <section className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden">
+        <div className="noise-overlay" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="mb-16">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="gold-line" />
+              <span className="section-label">Portfolio</span>
+            </div>
+
+            <h2 className="section-title">
+              Featured{" "}
+              <em className="text-gradient-gold not-italic">Work</em>
+            </h2>
+
+            <p className="text-cinema-muted mt-4 max-w-xl">
+              Click any card to discuss how we can craft a similar strategy for your brand.
+            </p>
+          </div>
+
+          <ImageGrid images={images} />
+        </div>
+      </section>
+
+      {/* ── Contact ── */}
+      <Contact />
+    </>
+  );
+}

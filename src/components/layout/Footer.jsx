@@ -3,10 +3,10 @@ import { FaInstagram, FaYoutube, FaWhatsapp, FaLinkedin } from 'react-icons/fa'
 import { useLocation } from 'react-router-dom'
 
 const SOCIAL_LINKS = [
-  { Icon: FaInstagram, href: 'https://instagram.com/brosproductions', label: 'Instagram' },
-  { Icon: FaYoutube, href: 'https://youtube.com/@brosproductions', label: 'YouTube' },
-  { Icon: FaWhatsapp, href: 'https://wa.me/919999999999', label: 'WhatsApp' },
-  { Icon: FaLinkedin, href: 'https://linkedin.com/company/brosproductions', label: 'LinkedIn' },
+  { Icon: FaInstagram, href: 'https://www.instagram.com/_bros_production', label: 'Instagram' },
+  { Icon: FaYoutube, href: 'https://www.youtube.com/@brosproductionn', label: 'YouTube' },
+  { Icon: FaWhatsapp, href: 'https://wa.me/919962947115', label: 'WhatsApp' },
+  { Icon: FaLinkedin, href: 'https://www.linkedin.com/in/bros-production-310aa93b3?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn' },
 ]
 
 const FOOTER_LINKS = [
@@ -68,11 +68,11 @@ export default function Footer() {
             <div>
               <p className="section-label mb-4">Get In Touch</p>
               <div className="flex flex-col gap-2 text-cinema-muted text-sm">
-                <a href="tel:+919999999999" className="hover:text-cinema-gold transition-colors duration-200">
-                  +91 99999 99999
+                <a href="tel:+919962947115" className="hover:text-cinema-gold transition-colors duration-200">
+                  +91 99629 47115
                 </a>
-                <a href="mailto:hello@brosproductions.in" className="hover:text-cinema-gold transition-colors duration-200">
-                  hello@brosproductions.in
+                <a href="mailto:brosproductionn@gmail.com" className="hover:text-cinema-gold transition-colors duration-200">
+                  brosproductionn@gmail.com
                 </a>
                 <p className="mt-1">Chennai, Tamil Nadu, India</p>
               </div>

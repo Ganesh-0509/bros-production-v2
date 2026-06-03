@@ -75,9 +75,9 @@ export default function Team() {
               className="group relative"
             >
               {/* Card Container */}
-              <div className="relative h-full overflow-hidden">
+              <div className="relative h-full flex flex-col overflow-hidden">
                 {/* Image Container */}
-                <div className="relative h-64 overflow-hidden border border-cinema-border bg-cinema-card">
+                <div className="relative shrink-0 h-64 overflow-hidden border border-cinema-border bg-cinema-card">
                   <img
                     src={member.image}
                     alt={member.name}
@@ -88,16 +88,16 @@ export default function Team() {
                 </div>
 
                 {/* Info Section */}
-                <div className="relative bg-cinema-card border border-t-0 border-cinema-border p-6 transition-all duration-300 group-hover:bg-cinema-dark group-hover:border-cinema-gold/40">
-                  <h3 className="text-cinema-cream font-display text-lg mb-1 line-clamp-2">
+                <div className="relative flex-1 flex flex-col bg-cinema-card border border-t-0 border-cinema-border p-6 transition-all duration-300 group-hover:bg-cinema-dark group-hover:border-cinema-gold/40">
+                  <h3 className="text-cinema-cream font-bold text-lg mb-1">
                     {member.name}
                   </h3>
-                  <p className="text-cinema-gold text-sm font-mono tracking-cinematic mb-4 line-clamp-1">
+                  <p className="text-cinema-gold text-sm font-mono tracking-cinematic mb-4">
                     {member.role}
                   </p>
 
                   {/* Animated Line */}
-                  <div className="h-px bg-gradient-to-r from-cinema-gold/0 via-cinema-gold/60 to-cinema-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="mt-auto h-px w-full bg-gradient-to-r from-cinema-gold/0 via-cinema-gold/60 to-cinema-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
 
                 {/* Accent border on hover */}

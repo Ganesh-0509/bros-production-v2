@@ -55,15 +55,6 @@ const DEFAULT_PRODUCTIONS = [
     thumbnail: shortFilm3,
     link: 'https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc',
   },
-  {
-    _id: 'p4',
-    title: 'Project #1 Glimpse | Lakshith | Aarit Bala | Ft Akash, Krisha | Esemor Productions',
-    category: 'Short Film',
-    description: 'Cinematic motion posters designed for digital release.',
-    tags: ['Poster', 'Design'],
-    thumbnail: shortFilm1,
-    link: 'https://youtu.be/dqjzzPG46FU?si=GpMzZajBhgvrCGP2',
-  },
 ]
 
 const CATEGORY_COLORS = {
@@ -149,7 +140,7 @@ export default function ServicePage() {
             )}
 
             {/* Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
+            <div className="hero-overlay absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
 
             {/* Content */}
             <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">

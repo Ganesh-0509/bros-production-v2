@@ -107,17 +107,7 @@ export const dummyData = {
       tags: ["YouTube", "Campaign"],
       thumbnail: shortFilm3,
       link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
-    },
-    {
-      _id: "p4",
-      title:
-        "Project #1 Glimpse | Lakshith | Aarit Bala | Ft Akash, Krisha | Esemor Productions",
-      category: "Poster",
-      description: "Cinematic motion posters designed for digital release.",
-      tags: ["Poster", "Design"],
-      thumbnail: shortFilm1,
-      link: "https://youtu.be/dqjzzPG46FU?si=GpMzZajBhgvrCGP2",
-    },
+    }
   ],
 
   testimonials: [

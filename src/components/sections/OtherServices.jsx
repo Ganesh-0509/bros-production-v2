@@ -45,7 +45,15 @@ export default function OtherServices() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {cards.map((c) => (
             <Link
-              to={`/services/${c.id}`}
+              to={
+                c.id === "bros-printos"
+                  ? "/printora"
+                  : c.id === "bros-digital-marketing"
+                  ? "/digital-marketing"
+                  : c.id === "bros-clothings"
+                  ? "/clothing"
+                  : `/services/${c.id}`
+              }
               key={c.id}
               className="group block bg-cinema-card border border-cinema-border hover:border-cinema-gold/40 transition-all duration-300 overflow-hidden"
             >

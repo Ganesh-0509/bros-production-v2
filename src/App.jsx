@@ -13,6 +13,8 @@ import Contact from "./components/sections/Contact";
 import OtherServices from "./components/sections/OtherServices";
 import ServicePage from "./pages/ServicePage";
 import ClothingPage from "./pages/ClothingPage";
+import PrintoraPage from "./pages/PrintoraPage";
+import DigitalMarketing from "./pages/DigitalMarketing";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
 
@@ -154,7 +156,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home content={content} />} />
         <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/printora" element={<PrintoraPage />} />
         <Route path="/clothing" element={<ClothingPage />} />
+        <Route path="/digital-marketing" element={<DigitalMarketing />} />
       </Routes>
 
       <Footer />

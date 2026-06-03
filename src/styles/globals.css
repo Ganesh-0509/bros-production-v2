@@ -145,8 +145,32 @@
 .theme-light section { background-color: #f7f3ec !important; }
 .theme-light footer { background-color: #ece6de !important; }
 
-/* ── Hero: hide the dark cinematic overlay completely in light mode ── */
+/* ── Hero: hide gradient overlay + boost text in light mode ── */
 .theme-light .hero-cinematic-bg { opacity: 0 !important; pointer-events: none; }
+
+/* Dedicated class added to every dark hero gradient overlay div */
+.theme-light .hero-overlay { opacity: 0 !important; }
+
+/* Ensure hero text is always dark + fully opaque in light mode */
+.theme-light section h1,
+.theme-light section h2 { color: #3b2f2b !important; opacity: 1 !important; }
+.theme-light section p  { color: #6b584f !important; opacity: 1 !important; }
+.theme-light section span.section-label { color: #a07830 !important; opacity: 1 !important; }
+
+/* CTA button inside hero */
+.theme-light .hero-cta {
+  border-color: #a07830 !important;
+  color: #a07830 !important;
+}
+.theme-light .hero-cta:hover {
+  background-color: #a07830 !important;
+  color: #fffaf5 !important;
+}
+
+/* Card absolute-position text inside image grids — keep readable */
+.theme-light .group h4 { color: #3b2f2b !important; }
+.theme-light .group p  { color: #6b584f !important; }
+
 
 /* Text colors — literal Tailwind classes */
 .theme-light .text-cinema-cream  { color: #3b2f2b !important; }

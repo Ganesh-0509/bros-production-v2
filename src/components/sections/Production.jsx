@@ -54,16 +54,6 @@ export default function Production({ productions }) {
       tags: ["YouTube", "Campaign"],
       link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
     },
-    {
-      _id: "p4",
-      title:
-        "Project #1 Glimpse | Lakshith | Aarit Bala | Ft Akash, Krisha | Esemor Productions",
-      category: "Poster",
-      description: "Cinematic motion posters designed for digital release.",
-      tags: ["Poster", "Design"],
-      thumbnail: shortFilm1,
-      link: "https://youtu.be/dqjzzPG46FU?si=GpMzZajBhgvrCGP2",
-    },
   ];
 
   const filtered =
@@ -122,11 +112,10 @@ export default function Production({ productions }) {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`font-mono text-[11px] tracking-cinematic uppercase px-5 py-2 border transition-all duration-300 ${
-                activeCategory === cat
+              className={`font-mono text-[11px] tracking-cinematic uppercase px-5 py-2 border transition-all duration-300 ${activeCategory === cat
                   ? "border-cinema-gold bg-cinema-gold text-cinema-black"
                   : "border-cinema-border text-cinema-muted hover:border-cinema-gold/50 hover:text-cinema-gold"
-              }`}
+                }`}
             >
               {cat}
             </button>

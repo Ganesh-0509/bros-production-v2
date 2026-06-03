@@ -24,16 +24,57 @@ const DEFAULT_PALETTE_STYLE = {
   background: "linear-gradient(180deg,#111827,#0f172a)",
 };
 
+/* ─── Style highlights ─── */
+const STYLE_FEATURES = [
+  {
+    icon: "👕",
+    title: "Jerseys & Activewear",
+    desc: "Performance-grade fabrics built for movement — sublimation-printed with your team colours and custom numbering.",
+    tags: ["Dry-fit", "Anti-odour", "Custom Print"],
+  },
+  {
+    icon: "👔",
+    title: "Premium Shirts",
+    desc: "From crisp formal whites to relaxed linens, our shirts are stitched with 100% cotton or premium blends.",
+    tags: ["100% Cotton", "Slim & Regular fit", "Sizes XS–5XL"],
+  },
+  {
+    icon: "👟",
+    title: "Footwear",
+    desc: "Curated sneakers, loafers and sport shoes for every lifestyle — comfort-engineered for all-day wear.",
+    tags: ["Ergonomic Sole", "Breathable Mesh", "Limited Drops"],
+  },
+  {
+    icon: "⌚",
+    title: "Watches & Accessories",
+    desc: "Timepieces that make a statement. From minimalist dials to bold chronographs, styled for the modern individual.",
+    tags: ["Sapphire Glass", "Water Resistant", "Leather & Metal"],
+  },
+];
+
+/* ─── Why choose us ─── */
+const WHY_US = [
+  { stat: "500+",     label: "Satisfied Customers" },
+  { stat: "50+",      label: "Brand Collaborations" },
+  { stat: "100%",     label: "Quality Checked" },
+  { stat: "48 hrs",   label: "Avg. Delivery Time" },
+];
+
+/* ─── Fabric guide ─── */
+const FABRIC_GUIDE = [
+  { fabric: "100% Cotton",       feel: "Soft & Breathable",      best: "Casual Shirts · T-shirts" },
+  { fabric: "Cotton-Polyester",  feel: "Durable & Wrinkle-free", best: "Formal Wear · Uniforms" },
+  { fabric: "Dry-fit Polyester", feel: "Moisture-wicking",       best: "Jerseys · Activewear" },
+  { fabric: "Linen",             feel: "Cool & Lightweight",     best: "Summer Shirts · Resort Wear" },
+  { fabric: "Denim (12 oz)",     feel: "Sturdy & Structured",    best: "Jeans · Jackets" },
+  { fabric: "Fleece",            feel: "Warm & Plush",           best: "Hoodies · Sweatshirts" },
+];
+
 function ImageGrid({ title, images }) {
   const scrollToContact = () => {
-    const contactSection = document.getElementById("contact");
-
-    if (contactSection) {
-      contactSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
+    document
+      .getElementById("contact")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -74,8 +115,7 @@ function ImageGrid({ title, images }) {
               <h4 className="text-lg text-cinema-cream font-light mb-1 group-hover:text-cinema-gold transition-colors duration-300">
                 {title} #{idx + 1}
               </h4>
-
-              <p className="text-sm text-cinema-muted">Premium Collection</p>
+              <p className="text-sm text-cinema-muted">Click to Enquire</p>
             </div>
 
             {/* Hover Arrow */}
@@ -97,8 +137,10 @@ function ImageGrid({ title, images }) {
 export default function ClothingPage() {
   const [clothing, setClothing] = useState(null);
   const [bgVideoUrl, setBgVideoUrl] = useState(null);
+  const [videoLoaded, setVideoLoaded] = useState(false);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     let mounted = true;
 
     async function load() {
@@ -107,15 +149,13 @@ export default function ClothingPage() {
         if (!mounted) return;
         setClothing(res || null);
 
-        // Resolve background video if provided as a string or object
         const videoField = res?.backgroundVideo;
         let resolvedVideo = null;
         if (typeof videoField === "string" && videoField.length) {
           resolvedVideo = videoField;
-        } else if (videoField && videoField.asset && videoField.asset.url) {
+        } else if (videoField?.asset?.url) {
           resolvedVideo = videoField.asset.url;
         }
-
         setBgVideoUrl(resolvedVideo);
       } catch (err) {
         console.warn("Clothing fetch failed:", err);
@@ -126,42 +166,38 @@ export default function ClothingPage() {
     return () => (mounted = false);
   }, []);
 
-  // Determine images per category: prefer Sanity-provided images, then local fallbacks
-  const jerseys = (Array.isArray(clothing?.categories)
-    ? clothing.categories.find((c) => /jersey/i.test(c.title))?.images || null
-    : null) || [jersey1, jersey2, jersey3];
+  const jerseys =
+    (Array.isArray(clothing?.categories)
+      ? clothing.categories.find((c) => /jersey/i.test(c.title))?.images || null
+      : null) || [jersey1, jersey2, jersey3];
 
-  const shirts = (Array.isArray(clothing?.categories)
-    ? clothing.categories.find((c) => /shirt/i.test(c.title))?.images || null
-    : null) || [shirt1, shirt2, shirt3];
+  const shirts =
+    (Array.isArray(clothing?.categories)
+      ? clothing.categories.find((c) => /shirt/i.test(c.title))?.images || null
+      : null) || [shirt1, shirt2, shirt3];
 
-  const shoes = (Array.isArray(clothing?.categories)
-    ? clothing.categories.find((c) => /shoe|sneaker|boot/i.test(c.title))
-        ?.images || null
-    : null) || [shoe1, shoe2, shoe3];
+  const shoes =
+    (Array.isArray(clothing?.categories)
+      ? clothing.categories.find((c) => /shoe|sneaker|boot/i.test(c.title))?.images || null
+      : null) || [shoe1, shoe2, shoe3];
 
-  const watches = (Array.isArray(clothing?.categories)
-    ? clothing.categories.find((c) => /watch/i.test(c.title))?.images || null
-    : null) || [watch1, watch2, watch3];
+  const watches =
+    (Array.isArray(clothing?.categories)
+      ? clothing.categories.find((c) => /watch/i.test(c.title))?.images || null
+      : null) || [watch1, watch2, watch3];
 
-  const jeans = (Array.isArray(clothing?.categories)
-    ? clothing.categories.find((c) => /jean|denim/i.test(c.title))?.images ||
-      null
-    : null) || [jeans1, jeans2, jeans3];
+  const jeans =
+    (Array.isArray(clothing?.categories)
+      ? clothing.categories.find((c) => /jean|denim/i.test(c.title))?.images || null
+      : null) || [jeans1, jeans2, jeans3];
 
-  // If sanity returns image objects, map them to URLs
   const resolveIfAsset = (arr) => {
     if (!Array.isArray(arr)) return arr;
     return arr
       .map((it) => {
         if (typeof it === "string") return it;
-        if (it && it.asset && it.asset._ref) {
-          // Best-effort: if Sanity image object, use urlFor
-          try {
-            return urlFor(it).url();
-          } catch (e) {
-            return null;
-          }
+        if (it?.asset?._ref) {
+          try { return urlFor(it).url(); } catch { return null; }
         }
         return it?.url || null;
       })
@@ -169,36 +205,32 @@ export default function ClothingPage() {
   };
 
   const jerseysResolved = resolveIfAsset(jerseys);
-  const shirtsResolved = resolveIfAsset(shirts);
-  const jeansResolved = resolveIfAsset(jeans);
-  const shoesResolved = resolveIfAsset(shoes);
+  const shirtsResolved  = resolveIfAsset(shirts);
+  const jeansResolved   = resolveIfAsset(jeans);
+  const shoesResolved   = resolveIfAsset(shoes);
   const watchesResolved = resolveIfAsset(watches);
 
   const finalBgVideo = bgVideoUrl || localBgVideo || null;
 
   return (
     <>
-      {/* Hero Section */}
+      {/* ── Hero ── */}
       <section className="relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
         <div className="noise-overlay" />
 
-        {finalBgVideo ? (
+        {finalBgVideo && (
           <video
             src={finalBgVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-50"
+            autoPlay muted loop playsInline
+            onCanPlay={() => setVideoLoaded(true)}
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${videoLoaded ? "opacity-50" : "opacity-0"}`}
           />
-        ) : (
-          <div className="absolute inset-0" style={DEFAULT_PALETTE_STYLE} />
         )}
+        {!videoLoaded && <div className="absolute inset-0" style={DEFAULT_PALETTE_STYLE} />}
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
+        {/* Dark gradient overlay */}
+        <div className="hero-overlay absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
 
-        {/* Hero Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
           <div className="flex items-center justify-center gap-3 mb-5">
             <div className="gold-line" />
@@ -209,13 +241,138 @@ export default function ClothingPage() {
           <h1 className="section-title mb-4">Bros Clothings</h1>
 
           <p className="text-cinema-muted max-w-2xl mx-auto">
-            Premium jerseys, shirts, shoes and watches curated for style and
-            comfort.
+            Premium jerseys, shirts, jeans, shoes and watches — curated for
+            individuals and teams who live by the standard of excellence.
           </p>
+
+          <button
+            onClick={() =>
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+            className="mt-8 inline-flex items-center gap-2 px-6 py-3 border border-cinema-gold text-cinema-gold font-mono text-sm uppercase tracking-cinematic hover:bg-cinema-gold hover:text-cinema-black transition-all duration-300"
+          >
+            Shop Now <span>→</span>
+          </button>
         </div>
       </section>
 
-      {/* Products Section */}
+      {/* ── Stats Strip ── */}
+      <section className="relative bg-cinema-black border-y border-cinema-border py-12 overflow-hidden">
+        <div className="noise-overlay" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            {WHY_US.map((w, i) => (
+              <div key={i} className="group">
+                <div className="font-display text-4xl lg:text-5xl text-cinema-gold font-light mb-2 group-hover:scale-105 transition-transform duration-300">
+                  {w.stat}
+                </div>
+                <div className="font-mono text-xs tracking-cinematic uppercase text-cinema-muted">
+                  {w.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Category Overview ── */}
+      <section className="relative bg-cinema-black py-20 overflow-hidden">
+        <div className="noise-overlay" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="gold-line" />
+              <span className="section-label">What We Offer</span>
+            </div>
+            <h2 className="section-title">
+              Our{" "}
+              <em className="text-gradient-gold not-italic">Categories</em>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {STYLE_FEATURES.map((s, i) => (
+              <div
+                key={i}
+                className="bg-cinema-card border border-cinema-border p-7 hover:border-cinema-gold/40 transition-all duration-300 group flex gap-5"
+              >
+                <div className="text-4xl shrink-0 mt-1">{s.icon}</div>
+                <div>
+                  <h3 className="text-cinema-cream font-display text-xl mb-2 group-hover:text-cinema-gold transition-colors duration-300">
+                    {s.title}
+                  </h3>
+                  <p className="text-cinema-muted text-sm leading-relaxed mb-4">{s.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {s.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="font-mono text-[10px] tracking-cinematic uppercase border border-cinema-gold/30 px-2 py-1 text-cinema-gold"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Fabric Guide ── */}
+      <section className="relative bg-cinema-black py-24 overflow-hidden">
+        <div className="noise-overlay" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="mb-12">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="gold-line" />
+              <span className="section-label">Material Guide</span>
+            </div>
+            <h2 className="section-title">
+              Fabric{" "}
+              <em className="text-gradient-gold not-italic">Quality</em>
+            </h2>
+            <p className="text-cinema-muted mt-4 max-w-xl">
+              Every piece we stock is chosen for its fabric integrity. Here's
+              what each material means for your comfort and durability.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto border border-cinema-border">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-cinema-border bg-cinema-card">
+                  <th className="text-left px-6 py-4 text-cinema-gold font-mono text-xs tracking-cinematic uppercase">Fabric</th>
+                  <th className="text-left px-6 py-4 text-cinema-gold font-mono text-xs tracking-cinematic uppercase">Feel</th>
+                  <th className="text-left px-6 py-4 text-cinema-gold font-mono text-xs tracking-cinematic uppercase hidden md:table-cell">Best For</th>
+                </tr>
+              </thead>
+              <tbody>
+                {FABRIC_GUIDE.map((row, i) => (
+                  <tr
+                    key={i}
+                    className="border-b border-cinema-border/50 hover:bg-cinema-card/60 transition-colors duration-200"
+                  >
+                    <td className="px-6 py-4 text-cinema-cream font-light">{row.fabric}</td>
+                    <td className="px-6 py-4 text-cinema-gold font-mono text-xs">{row.feel}</td>
+                    <td className="px-6 py-4 text-cinema-muted hidden md:table-cell">{row.best}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-8 border-l-2 border-cinema-gold pl-6 py-2">
+            <p className="text-cinema-cream font-display text-lg italic">
+              "All custom jerseys are crafted in{" "}
+              <span className="text-cinema-gold not-italic font-mono">dry-fit polyester</span>{" "}
+              with sublimation printing — colours that never fade, wash after wash."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Products Section ── */}
       <section className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden">
         <div className="noise-overlay" />
 
@@ -230,16 +387,20 @@ export default function ClothingPage() {
               Featured{" "}
               <em className="text-gradient-gold not-italic">Products</em>
             </h2>
+            <p className="text-cinema-muted mt-4 max-w-xl">
+              Click any item to enquire or place a custom order.
+            </p>
           </div>
 
           <ImageGrid title="Jerseys" images={jerseysResolved} />
-          <ImageGrid title="Shirts" images={shirtsResolved} />
-          <ImageGrid title="Jeans" images={jeansResolved} />
-          <ImageGrid title="Shoes" images={shoesResolved} />
+          <ImageGrid title="Shirts"  images={shirtsResolved} />
+          <ImageGrid title="Jeans"   images={jeansResolved} />
+          <ImageGrid title="Shoes"   images={shoesResolved} />
           <ImageGrid title="Watches" images={watchesResolved} />
         </div>
       </section>
-      <Contact/>
+
+      <Contact />
     </>
   );
 }

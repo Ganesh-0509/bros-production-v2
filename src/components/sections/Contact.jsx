@@ -3,15 +3,15 @@ import { motion } from 'framer-motion'
 import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { staggerContainer, fadeUpVariant } from '../../hooks/useReveal'
 
-const WHATSAPP_NUMBER = '9999999999' // REPLACE WITH YOUR WHATSAPP NUMBER (e.g., '919876543210')
-const EMAIL = 'hello@brosproductions.in' // REPLACE WITH YOUR EMAIL
+const WHATSAPP_NUMBER = '919962947115' // country code 91 required for wa.me
+const EMAIL = 'brosproductionn@gmail.com'
 const WHATSAPP_MESSAGE = 'Hello Bros Productions! I would like to discuss a project with you.'
 
 const SOCIAL_LINKS = [
-  { Icon: FaInstagram, href: 'https://instagram.com/brosproductions', label: 'Instagram', color: 'hover:text-pink-400' },
-  { Icon: FaYoutube, href: 'https://youtube.com/@brosproductions', label: 'YouTube', color: 'hover:text-red-500' },
+  { Icon: FaInstagram, href: 'https://www.instagram.com/_bros_production', label: 'Instagram', color: 'hover:text-pink-400' },
+  { Icon: FaYoutube, href: 'https://www.youtube.com/@brosproductionn', label: 'YouTube', color: 'hover:text-red-500' },
   { Icon: FaWhatsapp, href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', color: 'hover:text-green-400' },
-  { Icon: FaLinkedin, href: 'https://linkedin.com/company/brosproductions', label: 'LinkedIn', color: 'hover:text-blue-400' },
+  { Icon: FaLinkedin, href: 'https://www.linkedin.com/in/bros-production-310aa93b3?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn', color: 'hover:text-blue-400' },
 ]
 
 const SERVICE_OPTIONS = [
@@ -27,13 +27,6 @@ const SERVICE_OPTIONS = [
   'Other',
 ]
 
-// const BUDGET_OPTIONS = [
-//   'Under ₹10,000',
-//   '₹10,000 – ₹50,000',
-//   '₹50,000 – ₹1,00,000',
-//   '₹1,00,000 – ₹5,00,000',
-//   '₹5,00,000+',
-// ]
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -52,7 +45,7 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    
+
     // Build message from form data
     let msg = `Hello Bros Productions!%0A%0A`
     if (form.name) msg += `*Name:* ${form.name}%0A`
@@ -60,10 +53,10 @@ export default function Contact() {
     if (form.phone) msg += `*Phone:* ${form.phone}%0A`
     if (form.service) msg += `*Service:* ${form.service}%0A`
     if (form.message) msg += `*Message:* ${form.message}`
-    
+
     // Open WhatsApp
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank')
-    
+
     // Show success message
     setStatus('success')
     setForm({ name: '', email: '', phone: '', service: '', budget: '', message: '' })
@@ -175,21 +168,6 @@ export default function Contact() {
                     ))}
                   </select>
                 </div>
-                {/* <div>
-                  <label className="block section-label mb-2">Budget</label>
-                  <select
-                    name="budget"
-                    value={form.budget}
-                    onChange={handleChange}
-                    className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                               focus:outline-none focus:border-cinema-gold transition-colors duration-300 font-body"
-                  >
-                    <option value="" disabled>Select budget</option>
-                    {BUDGET_OPTIONS.map(opt => (
-                      <option key={opt} value={opt}>{opt}</option>
-                    ))}
-                  </select>
-                </div> */}
               </div>
 
               <div>
@@ -252,15 +230,15 @@ export default function Contact() {
                     <p className="text-cinema-muted text-xs">+91 {WHATSAPP_NUMBER.slice(2)}</p>
                   </div>
                 </a>
-                <a href="mailto:{EMAIL}"
-                   className="flex items-center gap-4 group">
-                   <div className="w-10 h-10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold group-hover:bg-cinema-gold/10 transition-colors duration-300">
-                     <FaEnvelope size={14} />
-                   </div>
-                   <div>
-                     <p className="text-cinema-cream text-sm">Email</p>
-                     <p className="text-cinema-muted text-xs">{EMAIL}</p>
-                   </div>
+                <a href={`mailto:${EMAIL}`}
+                  className="flex items-center gap-4 group">
+                  <div className="w-10 h-10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold group-hover:bg-cinema-gold/10 transition-colors duration-300">
+                    <FaEnvelope size={14} />
+                  </div>
+                  <div>
+                    <p className="text-cinema-cream text-sm">Email</p>
+                    <p className="text-cinema-muted text-xs">{EMAIL}</p>
+                  </div>
                 </a>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 border border-cinema-border flex items-center justify-center text-cinema-muted">

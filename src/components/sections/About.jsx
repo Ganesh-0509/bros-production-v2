@@ -99,30 +99,11 @@ export default function About({ data }) {
             <div className="relative">
               {/* Founder image placeholder */}
               <div className="relative aspect-[3/4] bg-cinema-card border border-cinema-border overflow-hidden">
-                {data?.founderImage ? (
-                  <img
-                    src={data?.founderImage || lakshitProfile}
-                    alt={founderName}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-cinema-card to-cinema-dark">
-                    {/* Placeholder silhouette */}
-                    <div className="w-24 h-24 rounded-full border border-cinema-gold/30 flex items-center justify-center">
-                      <span className="font-display text-3xl text-cinema-gold/40">
-                        LA
-                      </span>
-                    </div>
-                    <div className="text-center">
-                      <p className="font-mono text-[10px] text-cinema-muted tracking-cinematic">
-                        FOUNDER PHOTO
-                      </p>
-                      <p className="font-mono text-[10px] text-cinema-border tracking-cinematic">
-                        REPLACE VIA CMS
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <img
+                  src={data?.founderImage || lakshitProfile}
+                  alt={founderName}
+                  className="w-full h-full object-cover"
+                />
                 {/* Gold corner accent */}
                 <div className="absolute top-0 right-0 w-12 h-12 border-t border-r border-cinema-gold/60" />
                 <div className="absolute bottom-0 left-0 w-12 h-12 border-b border-l border-cinema-gold/60" />
