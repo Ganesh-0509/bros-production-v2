@@ -14,7 +14,7 @@ import userIconImg from "../../assets/images/unknown_user_img.png"
 
 const TEAM_MEMBERS = [
   { name: 'LAKSHITH ANAND', role: 'Founder & CEO', image: teamImage1 },
-  { name: 'SL SANTHOSH', role: 'Business Development', image: teamImage8 },
+  { name: 'SL SANTHOSH', role: 'Business Development Executive', image: teamImage8 },
   { name: 'KRITHIKA', role: 'Chief Executive Manager', image: teamImage3 },
   { name: 'JAYAPREETHA', role: 'Social Media Manager', image: teamImage7 },
   { name: 'LOKESH S', role: 'Designer', image: teamImage2 },

@@ -18,7 +18,7 @@ export default function About({ data }) {
   const founderName = "Lakshith Anand";
   const founderRole = "Founder & CEO";
   const founderBio = "With a vision to bridge creativity and commerce, Lakshith built Bros Compaines to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
-  const stats = data?.stats || [
+  const stats = [
     { value: "50+", label: "Projects Delivered" },
     { value: "35+", label: "Happy Clients" },
     { value: "5+", label: "Short Films" },

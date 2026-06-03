@@ -5,6 +5,9 @@ import dm1 from "../assets/images/sudhas_DM1.png";
 import dm2 from "../assets/images/sudhas_DM2.png";
 import dm4 from "../assets/images/sudhas_DM4.png";
 import dm6 from "../assets/images/sudhas_DM6.png";
+import dm7 from "../assets/images/digital_market_page_img_2.jpeg";
+import dm8 from "../assets/images/digital_market_page_img.jpeg";
+import dm9 from "../assets/images/lion_DM.png"
 
 import localBgVideo from "../assets/videos/bros_digital_marketing_anim.mp4";
 
@@ -64,7 +67,7 @@ function ImageGrid({ images }) {
             {/* Bottom Content */}
             <div className="absolute bottom-4 left-4 right-4">
               <h4 className="text-lg text-cinema-cream font-light mb-1 group-hover:text-cinema-gold transition-colors duration-300">
-                {item.label}
+                {/* {item.label} */}
               </h4>
               <p className="text-sm text-cinema-muted">Click to Get Started</p>
             </div>
@@ -93,10 +96,13 @@ export default function DigitalMarketing() {
   }, []);
 
   const images = [
-    { src: dm1, label: SERVICE_LABELS[0] },
-    { src: dm2, label: SERVICE_LABELS[1] },
-    { src: dm4, label: SERVICE_LABELS[2] },
-    { src: dm6, label: SERVICE_LABELS[3] },
+    { src: dm1 },
+    { src: dm2 },
+    { src: dm4 },
+    { src: dm6 },
+    {src: dm9},
+    { src: dm7 },
+    { src: dm8 },
   ];
 
   return (
@@ -210,12 +216,12 @@ export default function DigitalMarketing() {
             </div>
 
             <h2 className="section-title">
-              Featured{" "}
-              <em className="text-gradient-gold not-italic">Work</em>
+              Featured <em className="text-gradient-gold not-italic">Work</em>
             </h2>
 
             <p className="text-cinema-muted mt-4 max-w-xl">
-              Click any card to discuss how we can craft a similar strategy for your brand.
+              Click any card to discuss how we can craft a similar strategy for
+              your brand.
             </p>
           </div>
 

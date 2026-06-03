@@ -1,97 +1,125 @@
-import { useParams } from 'react-router-dom'
-import { useState, useEffect } from 'react'
-import Contact from '../components/sections/Contact'
-import { motion, AnimatePresence } from 'framer-motion'
-import { staggerContainer, fadeUpVariant } from '../hooks/useReveal'
-import { sanityClient, urlFor } from '../lib/sanity'
-import { FaPlay, FaExpand } from 'react-icons/fa'
-import prodVideoHardcoded from '../assets/videos/bros_prod_landing_animation.mp4'
-import ClothingPage from './ClothingPage'
-import shortFilm1 from '../assets/images/shortFilm1.jpg'
-import shortFilm2 from '../assets/images/shortFilm2.jpg'
-import shortFilm3 from '../assets/images/shortFilm3.jpg'
+import { useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Contact from "../components/sections/Contact";
+import { motion, AnimatePresence } from "framer-motion";
+import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
+import { sanityClient, urlFor } from "../lib/sanity";
+import { FaPlay, FaExpand } from "react-icons/fa";
+import prodVideoHardcoded from "../assets/videos/bros_prod_landing_animation.mp4";
+import ClothingPage from "./ClothingPage";
+import shortFilm1 from "../assets/images/shortFilm1.jpg";
+import shortFilm2 from "../assets/images/shortFilm2.jpg";
+import shortFilm3 from "../assets/images/shortFilm3.jpg";
+import poster1 from "../assets/images/production_page_poster_1.jpeg";
+import poster3 from "../assets/images/production_page_poster_3.jpeg";
+import poster4 from "../assets/images/production_page_poster_4.jpeg";
 
 const TITLE_MAP = {
-  'bros-production': 'Bros Production',
-  'bros-digital-marketing': 'Bros Digital Marketing',
-  'bros-clothings': 'Bros Clothings',
-  'bros-printos': 'Bros Printos',
-}
+  "bros-production": "Bros Production",
+  "bros-digital-marketing": "Bros Digital Marketing",
+  "bros-clothings": "Bros Clothings",
+  "bros-printos": "Bros Printos",
+};
 
 // Helper to build Sanity file URL
 const getSanityFileUrl = (file) => {
-  if (!file?.asset?._ref) return null
-  const ref = file.asset._ref
-  const [, , filename] = ref.split('-')
-  return `https://cdn.sanity.io/files/${sanityClient.config().projectId}/${sanityClient.config().dataset}/${filename}`
-}
+  if (!file?.asset?._ref) return null;
+  const ref = file.asset._ref;
+  const [, , filename] = ref.split("-");
+  return `https://cdn.sanity.io/files/${sanityClient.config().projectId}/${sanityClient.config().dataset}/${filename}`;
+};
 
 // Default production data with fallback thumbnails
 const DEFAULT_PRODUCTIONS = [
   {
-    _id: 'p1',
-    title: 'Anbil Mudikiren | Short film | Chennai tales | Bros Production',
-    category: 'Short Film',
-    description: 'A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.',
-    tags: ['Short Film', 'Drama', 'Tamil'],
+    _id: "p1",
+    title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
+    category: "Short Film",
+    description:
+      "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
+    tags: ["Short Film", "Drama", "Tamil"],
     thumbnail: shortFilm1,
-    link: 'https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH',
+    link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
   },
   {
-    _id: 'p2',
-    title: 'Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales',
-    category: 'Short Film',
-    description: 'A 60-second cinematic brand reveal commercial crafted for maximum impact.',
-    tags: ['Commercial'],
+    _id: "p2",
+    title:
+      "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
+    category: "Short Film",
+    description:
+      " A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
+    tags: ["Commercial"],
     thumbnail: shortFilm2,
-    link: 'https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_',
+    link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
   },
   {
-    _id: 'p3',
-    title: 'Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions',
-    category: 'Short Film',
-    description: 'Full-scale YouTube content strategy and video production.',
-    tags: ['YouTube', 'Campaign'],
+    _id: "p3",
+    title:
+      "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
+    category: "Short Film",
+    description:
+      "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
+    tags: ["YouTube", "Campaign"],
     thumbnail: shortFilm3,
-    link: 'https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc',
+    link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
   },
-]
+];
+
+const PRODUCTION_POSTERS = [
+  {
+    id: "poster-1",
+    image: poster1,
+    title: "Production Poster 01",
+  },
+  {
+    id: "poster-2",
+    image: poster3,
+    title: "Production Poster 02",
+  },
+  {
+    id: "poster-3",
+    image: poster4,
+    title: "Production Poster 03",
+  },
+];
 
 const CATEGORY_COLORS = {
-  'Short Film': 'text-red-400 border-red-400/30',
-  'Ad Film': 'text-blue-400 border-blue-400/30',
-}
+  "Short Film": "text-red-400 border-red-400/30",
+  "Ad Film": "text-blue-400 border-blue-400/30",
+};
 
 export default function ServicePage() {
-  const { slug } = useParams()
+  const { slug } = useParams();
 
   // Special-case: delegate bros-clothings to the ClothingPage component
-  if (slug === 'bros-clothings') {
-    return <ClothingPage />
+  if (slug === "bros-clothings") {
+    return <ClothingPage />;
   }
 
-  const title = TITLE_MAP[slug] || 'Our Service'
-  const [videoUrl, setVideoUrl] = useState(null)
-  const [productions, setProductions] = useState(slug === 'bros-production' ? DEFAULT_PRODUCTIONS : [])
+  const title = TITLE_MAP[slug] || "Our Service";
+  const [videoUrl, setVideoUrl] = useState(null);
+  const [productions, setProductions] = useState(
+    slug === "bros-production" ? DEFAULT_PRODUCTIONS : [],
+  );
 
   // Fetch video background for Bros Production page
   useEffect(() => {
-    if (slug === 'bros-production') {
+    if (slug === "bros-production") {
       // Fetch first production with background video from Sanity
       sanityClient
         .fetch(
           `*[_type == "production" && backgroundVideo != null][0]{
             backgroundVideo
-          }`
+          }`,
         )
         .then((data) => {
-          const sanityUrl = getSanityFileUrl(data?.backgroundVideo)
-          setVideoUrl(sanityUrl || prodVideoHardcoded)
+          const sanityUrl = getSanityFileUrl(data?.backgroundVideo);
+          setVideoUrl(sanityUrl || prodVideoHardcoded);
         })
         .catch(() => {
           // If Sanity fetch fails, use hardcoded video
-          setVideoUrl(prodVideoHardcoded)
-        })
+          setVideoUrl(prodVideoHardcoded);
+        });
 
       // Fetch all productions from Sanity
       sanityClient
@@ -104,20 +132,20 @@ export default function ServicePage() {
             thumbnail,
             videoUrl,
             tags
-          }`
+          }`,
         )
         .then((data) => {
           // Map thumbnail images and use provided link
-          const mapped = data.map(item => ({
+          const mapped = data.map((item) => ({
             ...item,
             thumbnail: item.thumbnail ? urlFor(item.thumbnail).url() : null,
-            link: item.videoUrl
-          }))
-          setProductions(mapped.length > 0 ? mapped : DEFAULT_PRODUCTIONS)
+            link: item.videoUrl,
+          }));
+          setProductions(mapped.length > 0 ? mapped : DEFAULT_PRODUCTIONS);
         })
-        .catch(() => setProductions(DEFAULT_PRODUCTIONS))
+        .catch(() => setProductions(DEFAULT_PRODUCTIONS));
     }
-  }, [slug])
+  }, [slug]);
 
   return (
     <main>
@@ -210,6 +238,37 @@ export default function ServicePage() {
                     <ProductionCard key={item._id} item={item} index={i} />
                   ))}
                 </AnimatePresence>
+              </motion.div>
+
+              {/* Production Posters */}
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="mt-24"
+              >
+                <motion.div
+                  variants={fadeUpVariant}
+                  className="flex items-center gap-3 mb-5"
+                >
+                  <div className="gold-line" />
+                  <span className="section-label">Posters</span>
+                </motion.div>
+
+                <motion.h3
+                  variants={fadeUpVariant}
+                  className="section-title mb-10"
+                >
+                  Production{" "}
+                  <em className="text-gradient-gold not-italic">Posters</em>
+                </motion.h3>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {PRODUCTION_POSTERS.map((poster, index) => (
+                    <PosterCard key={poster.id} poster={poster} index={index} />
+                  ))}
+                </div>
               </motion.div>
             </div>
           </section>
@@ -314,7 +373,7 @@ function ProductionCard({ item, index }) {
       <div className="p-5">
         <div className="flex items-center gap-2 mb-2">
           <span
-            className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[item.category] || 'text-cinema-gold border-cinema-gold/30'}`}
+            className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[item.category] || "text-cinema-gold border-cinema-gold/30"}`}
           >
             {item.category}
           </span>
@@ -344,5 +403,35 @@ function ProductionCard({ item, index }) {
       {/* Bottom Gold Line Reveal */}
       <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-cinema-gold group-hover:w-full transition-all duration-500" />
     </motion.a>
-  )
+  );
+}
+
+function PosterCard({ poster, index }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      className="group relative overflow-hidden border border-cinema-border hover:border-cinema-gold/40 transition-all duration-500 bg-cinema-card"
+    >
+      <div className="overflow-hidden">
+        <img
+          src={poster.image}
+          // alt={poster.title}
+          className="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+      </div>
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+
+      <div className="absolute bottom-5 left-5">
+        <h4 className="font-display text-xl text-cinema-cream group-hover:text-cinema-gold transition-colors duration-300">
+          {/* {poster.title} */}
+        </h4>
+      </div>
+
+      <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-cinema-gold group-hover:w-full transition-all duration-500" />
+    </motion.div>
+  );
 }
