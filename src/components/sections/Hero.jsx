@@ -20,36 +20,10 @@ export default function Hero({ data }) {
       {/* Film Grain Overlay */}
       <div className="noise-overlay" />
 
-      {/* Background: cinematic gradient with cross-pattern */}
-      <div className="absolute inset-0 z-0">
+      {/* Background: cinematic gradient */}
+      <div className="hero-cinematic-bg absolute inset-0 z-0">
         {/* Radial vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1a1408_0%,_#080808_70%)]" />
-        
-        {/* Diagonal accent lines */}
-        <div className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: `repeating-linear-gradient(
-              -45deg,
-              transparent,
-              transparent 40px,
-              rgba(200,169,110,0.8) 40px,
-              rgba(200,169,110,0.8) 41px
-            )`,
-          }}
-        />
-
-        {/* Horizontal scan lines */}
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `repeating-linear-gradient(
-              0deg,
-              transparent,
-              transparent 3px,
-              rgba(255,255,255,0.3) 3px,
-              rgba(255,255,255,0.3) 4px
-            )`,
-          }}
-        />
 
         {/* Center golden glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10"

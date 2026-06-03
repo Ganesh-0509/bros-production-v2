@@ -10,18 +10,19 @@ import teamImage7 from '../../assets/images/Bros_digital_marketing_2.png'
 import teamImage8 from '../../assets/images/shirts_collection_1.jpg'
 import teamImage9 from '../../assets/images/nike_shoe_1.jpg'
 import teamImage10 from '../../assets/images/watch_collection_3.jpg'
+import userIconImg from "../../assets/images/unknown_user_img.png"
 
 const TEAM_MEMBERS = [
-  { name: 'Lakshit Sharma', role: 'Creative Director', image: teamImage1 },
-  { name: 'Sudha Prakash', role: 'Digital Strategist', image: teamImage2 },
-  { name: 'Arjun Verma', role: 'Cinematographer', image: teamImage3 },
-  { name: 'Priya Desai', role: 'Editor & Visual Effects', image: teamImage4 },
-  { name: 'Rohan Kapoor', role: 'Brand Manager', image: teamImage5 },
-  { name: 'Neha Singh', role: 'Social Media Manager', image: teamImage6 },
-  { name: 'Vikram Malhotra', role: 'Content Strategist', image: teamImage7 },
-  { name: 'Ayesha Khan', role: 'Graphic Designer', image: teamImage8 },
-  { name: 'Nikhil Patel', role: 'Production Manager', image: teamImage9 },
-  { name: 'Divya Sharma', role: 'Marketing Coordinator', image: teamImage10 },
+  { name: 'LAKSHITH ANAND', role: 'Founder & CEO', image: teamImage1 },
+  { name: 'LOKESH S', role: 'Designer', image: userIconImg },
+  { name: 'SANTHOSH SH', role: 'Business Development', image: userIconImg },
+  { name: 'KRITHIKA', role: 'Chief Executive Manager', image: userIconImg },
+  { name: 'JOEL JEBAKUMAR P', role: 'Editor', image: userIconImg },
+  { name: 'MATHAN KUMAR', role: 'Editor', image: userIconImg },
+  { name: 'JAYAPREETHA', role: 'Social Media Manager', image: userIconImg },
+  { name: 'RAFIQ ROSHAN', role: 'Camera Man', image: userIconImg },
+  { name: 'ABDUL KANI', role: 'Chief Camera Man', image: userIconImg },
+  { name: 'SELVIN JUSTUS', role: 'Intern', image: userIconImg },
 ]
 
 export default function Team() {

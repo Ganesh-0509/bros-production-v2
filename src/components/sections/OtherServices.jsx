@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import brosClothing from "../../assets/images/bros_clothing_logo.jpeg";
-import brosDigitalMarketting from "../../assets/images/Bros_digital_marketing_2.png";
+import brosDigitalMarketting from "../../assets/images/bros_digital_marketing_logo.png";
 import brosProductions_lens from "../../assets/images/bros_production_logo.jpeg";
 import brosPrintora from "../../assets/images/Bros_Printora_Logo.png";
 
@@ -34,7 +34,7 @@ export default function OtherServices() {
             <div className="gold-line" />
           </div>
           <h2 className="section-title">
-            Our <em className="text-gradient-gold not-italic">Other</em>{" "}
+            Explore <em className="text-gradient-gold not-italic">Our</em>{" "}
             Services
           </h2>
           <p className="text-cinema-muted max-w-2xl mx-auto mt-4">

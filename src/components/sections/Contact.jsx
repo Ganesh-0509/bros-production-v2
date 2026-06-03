@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 import { staggerContainer, fadeUpVariant } from '../../hooks/useReveal'
 
-const WHATSAPP_NUMBER = '7041268955' // REPLACE WITH YOUR WHATSAPP NUMBER (e.g., '919876543210')
+const WHATSAPP_NUMBER = '9999999999' // REPLACE WITH YOUR WHATSAPP NUMBER (e.g., '919876543210')
 const EMAIL = 'hello@brosproductions.in' // REPLACE WITH YOUR EMAIL
 const WHATSAPP_MESSAGE = 'Hello Bros Productions! I would like to discuss a project with you.'
 
@@ -124,7 +124,7 @@ export default function Contact() {
                     required
                     placeholder="Your name"
                     className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                               placeholder:text-cinema-border focus:outline-none focus:border-cinema-gold
+                               placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
                                transition-colors duration-300 font-body"
                   />
                 </div>
@@ -138,7 +138,7 @@ export default function Contact() {
                     required
                     placeholder="your@email.com"
                     className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                               placeholder:text-cinema-border focus:outline-none focus:border-cinema-gold
+                               placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
                                transition-colors duration-300 font-body"
                   />
                 </div>
@@ -153,7 +153,7 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="+91 99999 99999"
                   className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                             placeholder:text-cinema-border focus:outline-none focus:border-cinema-gold
+                             placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
                              transition-colors duration-300 font-body"
                 />
               </div>
@@ -202,7 +202,7 @@ export default function Contact() {
                   rows={5}
                   placeholder="Tell us about your project..."
                   className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                             placeholder:text-cinema-border focus:outline-none focus:border-cinema-gold
+                             placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
                              transition-colors duration-300 font-body resize-none"
                 />
               </div>
