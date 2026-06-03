@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/useReveal'
 import img1 from '../../assets/images/sudhas_DM1.png'
 import img2 from '../../assets/images/sudhas_DM2.png'
-import img4 from '../../assets/images/sudhas_DM6.png'
+import img4 from '../../assets/images/sudhas_DM4.png'
 
 const SERVICE_ICONS = {
   'Brand Identity': '◈',
@@ -54,7 +54,7 @@ export default function Marketing({ services, results, testimonials }) {
       src: img2,
       title: "Client: Sudha's Beauty Buzz",
       description:
-        "We provided an integrated solution for Sudha’s Beauty Buzz Academy, blending high-level account strategy with creative content production. By centering the narrative on the brand’s core pillars—Precision, Artistry, and Professional Certification—we developed a cohesive digital voice that bridges the gap between aspiring stylists and industry leadership. Our dual-stream approach focused on scaling the Professional Hair Dressing Course, ensuring seamless stakeholder communication and the delivery of a premium brand story. We highlighted technical mastery through visual demonstrations of haircutting styles, scalp health, and chemical treatments, positioning the academy as a premier destination for careerfocused education.",
+        "We developed and executed a digital content strategy for Sudha’s Beauty Buzz Academy, aligning creative production with the brand’s core values of Precision, Artistry, and Professional Certification. Through premium storytelling and skill-focused content highlighting haircutting, scalp care, and chemical treatments, we strengthened the academy’s online presence and positioned its Professional Hair Dressing Course as a leading choice for aspiring beauty professionals.",
     },
     {
       _id: "img4",
