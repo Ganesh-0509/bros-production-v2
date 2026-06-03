@@ -57,7 +57,7 @@ export default function Navbar() {
             : 'bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 md:h-20">
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <a
@@ -65,11 +65,11 @@ export default function Navbar() {
               onClick={(e) => handleNavClick(e, '#hero')}
               className="flex items-center gap-2 group"
             >
-              <span className="font-accent text-2xl text-cinema-cream tracking-wider group-hover:text-cinema-gold transition-colors duration-300">
+              <span className="font-accent text-[24px] text-cinema-cream tracking-wider group-hover:text-cinema-gold transition-colors duration-300">
                 BROS
               </span>
               <div className="w-px h-5 bg-cinema-gold/50" />
-              <span className="font-mono text-l text-cinema-muted tracking-cinematic uppercase">
+              <span className="font-mono text-[22px] text-cinema-muted tracking-cinematic uppercase">
                 Companies
               </span>
             </a>
@@ -81,7 +81,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="font-mono text-xs tracking-cinematic uppercase text-cinema-muted hover:text-cinema-gold transition-colors duration-300 relative group"
+                  className="font-mono text-[16px] tracking-cinematic uppercase text-cinema-muted hover:text-cinema-gold transition-colors duration-300 relative group"
                 >
                   {link.label}
                   <span className="absolute -bottom-1 left-0 w-0 h-px bg-cinema-gold group-hover:w-full transition-all duration-300" />

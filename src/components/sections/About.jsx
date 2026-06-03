@@ -11,21 +11,18 @@ export default function About({ data }) {
   const { ref: sectionRef, inView: sectionInView } = useReveal();
   const { ref: statsRef, inView: statsInView } = useReveal();
 
-  const title = data?.title || "We Are Bros Companies";
+  const title = "We Are Bros Companies";
   const subtitle = data?.subtitle || "Storytellers. Strategists. Creators.";
-  const description =
-    data?.description ||
-    "A dynamic marketing and branding company dedicated to transforming ideas into impactful brand experiences. We specialize in building strong brand identities, creative marketing campaigns, and powerful digital strategies that connect businesses with their audience in meaningful ways.";
-  const founderName = data?.founderName || "Lakshith Anand";
-  const founderRole = data?.founderRole || "Founder & CEO";
-  const founderBio =
-    data?.founderBio ||
-    "With a vision to bridge creativity and commerce, Lakshith built Bros Compaines to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
+  const description = "Bros Companies is a creative collective bringing together production, digital marketing, clothing, and print solutions under one vision. We build brands, create experiences, and help businesses connect with their audience through creativity, strategy, and execution.";
+
+  const founderName = "Lakshith Anand";
+  const founderRole = "Founder & CEO";
+  const founderBio = "With a vision to bridge creativity and commerce, Lakshith built Bros Compaines to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
   const stats = data?.stats || [
     { value: "50+", label: "Projects Delivered" },
-    { value: "30+", label: "Happy Clients" },
+    { value: "35+", label: "Happy Clients" },
     { value: "5+", label: "Short Films" },
-    { value: "3", label: "Years of Excellence" },
+    { value: "1+", label: "Years of Excellence" },
   ];
 
   return (

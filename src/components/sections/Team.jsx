@@ -3,25 +3,25 @@ import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/use
 import teamImage1 from '../../assets/images/lakshit_profile.png'
 import teamImage2 from '../../assets/images/team_mem_3.jpeg'
 import teamImage3 from '../../assets/images/team_mem_krithika.jpeg'
-import teamImage4 from '../../assets/images/sudhas_DM4.png'
+import teamImage4 from '../../assets/images/team_mem_abdul_kani.jpeg'
 import teamImage5 from '../../assets/images/team_mem_2.jpeg'
 import teamImage6 from '../../assets/images/team_mem_mathan.jpeg'
 import teamImage7 from '../../assets/images/team_mem_jayaP.jpeg'
-import teamImage8 from '../../assets/images/shirts_collection_1.jpg'
+import teamImage8 from '../../assets/images/team_mem_santhosh.jpeg'
 import teamImage9 from '../../assets/images/team_mem_01.png'
 import teamImage10 from '../../assets/images/team_mem_selvin.jpeg'
 import userIconImg from "../../assets/images/unknown_user_img.png"
 
 const TEAM_MEMBERS = [
   { name: 'LAKSHITH ANAND', role: 'Founder & CEO', image: teamImage1 },
-  { name: 'LOKESH S', role: 'Designer', image: teamImage2 },
-  { name: 'SL SANTHOSH', role: 'Business Development', image: userIconImg },
+  { name: 'SL SANTHOSH', role: 'Business Development', image: teamImage8 },
   { name: 'KRITHIKA', role: 'Chief Executive Manager', image: teamImage3 },
+  { name: 'JAYAPREETHA', role: 'Social Media Manager', image: teamImage7 },
+  { name: 'LOKESH S', role: 'Designer', image: teamImage2 },
   { name: 'JOEL JEBAKUMAR P', role: 'Editor', image: teamImage5 },
   { name: 'MATHAN KUMAR', role: 'Editor', image: teamImage6 },
-  { name: 'JAYAPREETHA', role: 'Social Media Manager', image: teamImage7 },
-  { name: 'RAFIQ ROSHAN', role: 'Camera Man', image: userIconImg },
-  { name: 'ABDUL KANI', role: 'Chief Camera Man', image: teamImage9 },
+  { name: 'ABDUL KANI', role: 'Chief Camera Man', image: teamImage4 },
+  { name: 'RAFIQ ROSHAN', role: 'Camera Man', image: teamImage9 },
   { name: 'SELVIN JUSTUS', role: 'Intern', image: teamImage10 },
 ]
 

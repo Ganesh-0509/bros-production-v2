@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import brosClothing from "../../assets/images/bros_clothing_logo.jpeg";
-import brosDigitalMarketting from "../../assets/images/bros_digital_marketing_logo.png";
+import brosDigitalMarketting from "../../assets/images/bros_production_logo.jpeg";
 import brosProductions_lens from "../../assets/images/bros_production_logo.jpeg";
 import brosPrintora from "../../assets/images/Bros_Printora_Logo.png";
 
