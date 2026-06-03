@@ -1,28 +1,28 @@
 import { motion } from 'framer-motion'
 import { staggerContainer, fadeUpVariant, scaleUpVariant } from '../../hooks/useReveal'
 import teamImage1 from '../../assets/images/lakshit_profile.png'
-import teamImage2 from '../../assets/images/sudhas_DM1.png'
-import teamImage3 from '../../assets/images/sudhas_DM2.png'
+import teamImage2 from '../../assets/images/team_mem_3.jpeg'
+import teamImage3 from '../../assets/images/team_mem_krithika.jpeg'
 import teamImage4 from '../../assets/images/sudhas_DM4.png'
-import teamImage5 from '../../assets/images/bros_clothing.png'
-import teamImage6 from '../../assets/images/Bros_Printora_Logo.png'
-import teamImage7 from '../../assets/images/Bros_digital_marketing_2.png'
+import teamImage5 from '../../assets/images/team_mem_2.jpeg'
+import teamImage6 from '../../assets/images/team_mem_mathan.jpeg'
+import teamImage7 from '../../assets/images/team_mem_jayaP.jpeg'
 import teamImage8 from '../../assets/images/shirts_collection_1.jpg'
-import teamImage9 from '../../assets/images/nike_shoe_1.jpg'
-import teamImage10 from '../../assets/images/watch_collection_3.jpg'
+import teamImage9 from '../../assets/images/team_mem_01.png'
+import teamImage10 from '../../assets/images/team_mem_selvin.jpeg'
 import userIconImg from "../../assets/images/unknown_user_img.png"
 
 const TEAM_MEMBERS = [
   { name: 'LAKSHITH ANAND', role: 'Founder & CEO', image: teamImage1 },
-  { name: 'LOKESH S', role: 'Designer', image: userIconImg },
-  { name: 'SANTHOSH SH', role: 'Business Development', image: userIconImg },
-  { name: 'KRITHIKA', role: 'Chief Executive Manager', image: userIconImg },
-  { name: 'JOEL JEBAKUMAR P', role: 'Editor', image: userIconImg },
-  { name: 'MATHAN KUMAR', role: 'Editor', image: userIconImg },
-  { name: 'JAYAPREETHA', role: 'Social Media Manager', image: userIconImg },
+  { name: 'LOKESH S', role: 'Designer', image: teamImage2 },
+  { name: 'SL SANTHOSH', role: 'Business Development', image: userIconImg },
+  { name: 'KRITHIKA', role: 'Chief Executive Manager', image: teamImage3 },
+  { name: 'JOEL JEBAKUMAR P', role: 'Editor', image: teamImage5 },
+  { name: 'MATHAN KUMAR', role: 'Editor', image: teamImage6 },
+  { name: 'JAYAPREETHA', role: 'Social Media Manager', image: teamImage7 },
   { name: 'RAFIQ ROSHAN', role: 'Camera Man', image: userIconImg },
-  { name: 'ABDUL KANI', role: 'Chief Camera Man', image: userIconImg },
-  { name: 'SELVIN JUSTUS', role: 'Intern', image: userIconImg },
+  { name: 'ABDUL KANI', role: 'Chief Camera Man', image: teamImage9 },
+  { name: 'SELVIN JUSTUS', role: 'Intern', image: teamImage10 },
 ]
 
 export default function Team() {
