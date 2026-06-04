@@ -39,7 +39,7 @@ export default function Production({ productions }) {
         "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
       category: "Short Film",
       description:
-        "A 60-second cinematic brand reveal commercial crafted for maximum impact.",
+        " A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
       tags: ["Commercial"],
       thumbnail: shortFilm2,
       link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
@@ -50,7 +50,8 @@ export default function Production({ productions }) {
         "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
       category: "YouTube",
       thumbnail: shortFilm3,
-      description: "Full-scale YouTube content strategy and video production.",
+      description:
+        "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
       tags: ["YouTube", "Campaign"],
       link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
     },

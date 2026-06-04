@@ -7,17 +7,17 @@ import brosPrintora from "../../assets/images/Bros_Printora_Logo.png";
 export default function OtherServices() {
   const cards = [
     {
-      id: "bros-production",
-      title: "Bros Production",
-      img: brosProductions_lens,
-    },
-    {
       id: "bros-digital-marketing",
       title: "Bros Digital Marketing",
       img: brosDigitalMarketting,
     },
     { id: "bros-clothings", title: "Bros Clothings", img: brosClothing },
     { id: "bros-printos", title: "Bros Printora", img: brosPrintora },
+    {
+      id: "bros-production",
+      title: "Bros Production",
+      img: brosProductions_lens,
+    },
   ];
 
   return (
@@ -37,7 +37,7 @@ export default function OtherServices() {
             Explore <em className="text-gradient-gold not-italic">Our</em>{" "}
             Services
           </h2>
-          <p className="text-cinema-muted max-w-2xl mx-auto mt-4">
+          <p className=" max-w-2xl mx-auto mt-4">
             Click any card to know more about that service.
           </p>
         </div>

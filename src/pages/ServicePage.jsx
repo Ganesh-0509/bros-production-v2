@@ -13,6 +13,10 @@ import shortFilm3 from "../assets/images/shortFilm3.jpg";
 import poster1 from "../assets/images/production_page_poster_1.jpeg";
 import poster3 from "../assets/images/production_page_poster_3.jpeg";
 import poster4 from "../assets/images/production_page_poster_4.jpeg";
+import poster5 from "../assets/images/lily_production_poster_2.jpg"
+import poster6 from "../assets/images/lily_production_poster_3.jpg"
+import poster7 from "../assets/images/lily_production_poster_4.jpg"
+import poster8 from "../assets/images/lily_production_poster_5.webp"
 
 const TITLE_MAP = {
   "bros-production": "Bros Production",
@@ -67,11 +71,6 @@ const DEFAULT_PRODUCTIONS = [
 
 const PRODUCTION_POSTERS = [
   {
-    id: "poster-1",
-    image: poster1,
-    title: "Production Poster 01",
-  },
-  {
     id: "poster-2",
     image: poster3,
     title: "Production Poster 02",
@@ -80,6 +79,41 @@ const PRODUCTION_POSTERS = [
     id: "poster-3",
     image: poster4,
     title: "Production Poster 03",
+  },
+  {
+    id: "poster-4",
+    image: poster5,
+    title: "Production Poster 04",
+  },
+  {
+    id: "poster-5",
+    image: poster6,
+    title: "Production Poster 05",
+  },
+  {
+    id: "poster-6",
+    image: poster7,
+    title: "Production Poster 06",
+  },
+  {
+    id: "poster-7",
+    image: poster8,
+    title: "Production Poster 07",
+  },
+  {
+    id: "poster-7",
+    image: shortFilm2,
+    title: "Production Poster 07",
+  },
+  {
+    id: "poster-7",
+    image: shortFilm3,
+    title: "Production Poster 07",
+  },
+  {
+    id: "poster-1",
+    image: poster1,
+    title: "Production Poster 01",
   },
 ];
 
