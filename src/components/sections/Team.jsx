@@ -53,7 +53,7 @@ const TEAM_MEMBERS = [
     name: "ABDUL KANI",
     role: "Chief Camera Man",
     image: teamImage4,
-    insta: "",
+    insta: "https://www.instagram.com/shotby.abdul/",
   },
   {
     name: "RAFIQ ROSHAN",
