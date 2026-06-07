@@ -137,11 +137,22 @@ export default function Team() {
               key={index}
               variants={scaleUpVariant}
               className="group relative"
+              role="link"
+              tabIndex={0}
+              onClick={() =>
+                member.insta &&
+                window.open(member.insta, "_blank", "noopener,noreferrer")
+              }
+              onKeyDown={(e) => {
+                if ((e.key === "Enter" || e.key === " ") && member.insta) {
+                  window.open(member.insta, "_blank", "noopener,noreferrer");
+                }
+              }}
             >
               {/* Card Container */}
               <div className="relative h-full flex flex-col overflow-hidden">
                 {/* Image Container */}
-                <div className="relative shrink-0 h-64 overflow-hidden border border-cinema-border bg-cinema-card">
+                <div className="relative shrink-0 h-64 overflow-hidden border border-cinema-border bg-cinema-card cursor-pointer">
                   <img
                     src={member.image}
                     alt={member.name}
