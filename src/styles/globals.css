@@ -148,16 +148,42 @@
 /* ── Hero: hide gradient overlay + boost text in light mode ── */
 .theme-light .hero-cinematic-bg { opacity: 0 !important; pointer-events: none; }
 
-/* Dedicated class added to every dark hero gradient overlay div */
-.theme-light .hero-overlay { opacity: 0 !important; }
+/* Dedicated class added to every dark hero gradient overlay div.
+   In light mode we DON'T hide the overlay — we keep it dark so text
+   over the video background stays readable. */
+.theme-light .hero-overlay {
+  opacity: 0.85 !important;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.75), rgba(0,0,0,0.92)) !important;
+}
 
-/* Ensure hero text is always dark + fully opaque in light mode */
+/* Hero section: keep text LIGHT (cream/gold) because the dark overlay is preserved.
+   We scope these to .page-hero so normal sections below still get dark text. */
+.theme-light .page-hero h1,
+.theme-light .page-hero h2 { color: #f5f0e8 !important; opacity: 1 !important; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+.theme-light .page-hero p  { color: #d4cfc8 !important; opacity: 1 !important; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+.theme-light .page-hero .section-label { color: #c8a96e !important; opacity: 1 !important; }
+.theme-light .page-hero .section-title { color: #f5f0e8 !important; }
+.theme-light .page-hero .gold-line { background-color: #c8a96e !important; }
+/* Hero CTA button stays gold-outlined on the dark overlay */
+.theme-light .page-hero button,
+.theme-light .page-hero .cinema-btn {
+  border-color: #c8a96e !important;
+  color: #c8a96e !important;
+  background-color: transparent !important;
+}
+.theme-light .page-hero button:hover,
+.theme-light .page-hero .cinema-btn:hover {
+  background-color: #c8a96e !important;
+  color: #080808 !important;
+}
+
+/* Non-hero sections: ensure text is dark for readability */
 .theme-light section h1,
 .theme-light section h2 { color: #3b2f2b !important; opacity: 1 !important; }
 .theme-light section p  { color: #6b584f !important; opacity: 1 !important; }
 .theme-light section span.section-label { color: #a07830 !important; opacity: 1 !important; }
 
-/* CTA button inside hero */
+/* CTA button inside non-hero sections */
 .theme-light .hero-cta {
   border-color: #a07830 !important;
   color: #a07830 !important;

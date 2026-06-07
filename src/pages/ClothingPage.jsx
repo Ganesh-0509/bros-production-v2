@@ -140,7 +140,6 @@ export default function ClothingPage() {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     let mounted = true;
 
     async function load() {
@@ -215,7 +214,7 @@ export default function ClothingPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
+      <section className="page-hero relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
         <div className="noise-overlay" />
 
         {finalBgVideo && (

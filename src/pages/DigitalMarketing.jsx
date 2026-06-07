@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Contact from "../components/sections/Contact";
 
 import dm1 from "../assets/images/sudhas_DM1.png";
@@ -93,9 +93,7 @@ function ImageGrid({ images }) {
 export default function DigitalMarketing() {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+
 
   const images = [
     { src: dm1 },
@@ -115,7 +113,7 @@ export default function DigitalMarketing() {
   return (
     <>
       {/* ── Hero Section ── */}
-      <section className="relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
+      <section className="page-hero relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
         <div className="noise-overlay" />
 
         <video

@@ -186,7 +186,7 @@ export default function ServicePage() {
       {/* Hero Section with Video Background - Full Screen */}
       {slug === "bros-production" ? (
         <>
-          <section className="relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
+          <section className="page-hero relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
             <div className="noise-overlay" />
 
             {/* Video Background */}
