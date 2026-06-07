@@ -5,9 +5,11 @@ import dm1 from "../assets/images/sudhas_DM1.png";
 import dm2 from "../assets/images/sudhas_DM2.png";
 import dm4 from "../assets/images/sudhas_DM4.png";
 import dm6 from "../assets/images/sudhas_DM6.png";
+import dm9 from "../assets/images/lion_DM.png";
 import dm7 from "../assets/images/digital_market_page_img_2.jpeg";
 import dm8 from "../assets/images/digital_market_page_img.jpeg";
-import dm9 from "../assets/images/lion_DM.png"
+import dm10 from "../assets/images/collab_img_DM.jpeg";
+import dm11 from "../assets/images/collab_img_DM2.jpg";
 
 import localBgVideo from "../assets/videos/bros_digital_marketing_anim.mp4";
 
@@ -33,10 +35,10 @@ function ImageGrid({ images }) {
 
   return (
     <section className="mb-20">
-      <div className="flex items-center gap-3 mb-6">
+      {/* <div className="flex items-center gap-3 mb-6">
         <div className="gold-line" />
         <span className="section-label">Our Work</span>
-      </div>
+      </div> */}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {images.map((item, idx) => (
@@ -100,9 +102,14 @@ export default function DigitalMarketing() {
     { src: dm2 },
     { src: dm4 },
     { src: dm6 },
-    {src: dm9},
+    { src: dm9 },
+  ];
+
+  const collaborationImages = [
     { src: dm7 },
     { src: dm8 },
+    { src: dm10 },
+    { src: dm11 },
   ];
 
   return (
@@ -226,6 +233,31 @@ export default function DigitalMarketing() {
           </div>
 
           <ImageGrid images={images} />
+
+          {/* ── Collaborations Section ── */}
+          <div className="mt-24">
+            <div className="mb-16">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="gold-line" />
+                <span className="section-label">Collaborations</span>
+              </div>
+
+              <h2 className="section-title">
+                Brand{" "}
+                <em className="text-gradient-gold not-italic">
+                  Collaborations
+                </em>
+              </h2>
+
+              <p className="text-cinema-muted mt-4 max-w-xl">
+                Strategic partnerships, creative campaigns, and collaborative
+                projects that helped brands reach wider audiences and create
+                lasting impact.
+              </p>
+            </div>
+
+            <ImageGrid images={collaborationImages} />
+          </div>
         </div>
       </section>
 
