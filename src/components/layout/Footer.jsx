@@ -107,3 +107,5 @@ export default function Footer() {
     </footer>
   )
 }
+
+// testing the code after the worng push
