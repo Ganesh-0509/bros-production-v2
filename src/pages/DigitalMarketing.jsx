@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Contact from "../components/sections/Contact";
+import { FaInstagram } from "react-icons/fa";
 
 import dm1 from "../assets/images/sudhas_DM1.png";
 import dm2 from "../assets/images/sudhas_DM2.png";
@@ -25,7 +26,7 @@ const SERVICE_LABELS = [
   "Performance Marketing",
 ];
 
-function ImageGrid({ images }) {
+function ImageGrid({ images, collaboration = false}) {
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
     if (contactSection) {
@@ -44,7 +45,13 @@ function ImageGrid({ images }) {
         {images.map((item, idx) => (
           <div
             key={idx}
-            onClick={scrollToContact}
+            onClick={() => {
+              if (item.insta) {
+                window.open(item.insta, "_blank");
+              } else {
+                scrollToContact();
+              }
+            }}
             className="group relative overflow-hidden border border-cinema-border hover:border-cinema-gold/40 transition-all duration-500 cursor-pointer bg-cinema-card hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)]"
           >
             {/* Image */}
@@ -60,26 +67,34 @@ function ImageGrid({ images }) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80" />
 
             {/* Category Badge */}
-            <div className="absolute top-4 left-4">
-              <span className="font-mono text-[10px] tracking-cinematic uppercase border border-cinema-gold/30 bg-black/40 backdrop-blur-sm px-2 py-1 text-cinema-gold">
-                Digital Marketing
-              </span>
-            </div>
+            {!collaboration && (
+              <div className="absolute top-4 left-4">
+                <span className="font-mono text-[10px] tracking-cinematic uppercase border border-cinema-gold/30 bg-black/40 backdrop-blur-sm px-2 py-1 text-cinema-gold">
+                  Digital Marketing
+                </span>
+              </div>
+            )}
 
             {/* Bottom Content */}
-            <div className="absolute bottom-4 left-4 right-4">
-              <h4 className="text-lg text-cinema-cream font-light mb-1 group-hover:text-cinema-gold transition-colors duration-300">
-                {/* {item.label} */}
-              </h4>
-              <p className="text-sm text-cinema-muted">Click to Get Started</p>
-            </div>
+            {!collaboration && (
+              <div className="absolute bottom-4 left-4 right-4 flex gap-2">
+                <p className="text-sm text-cinema-muted">
+                  Click to view Client's
+                </p>
+                <span className="text-pink-400 text-xl inline">
+                  <FaInstagram />
+                </span>
+              </div>
+            )}
 
             {/* Hover Arrow */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
-              <div className="w-12 h-12 rounded-full border border-cinema-gold bg-black/40 backdrop-blur-sm flex items-center justify-center text-cinema-gold text-xl">
-                →
+            {!collaboration && (
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+                <div className="w-12 h-12 rounded-full border border-cinema-gold bg-black/40 backdrop-blur-sm flex items-center justify-center text-cinema-gold text-xl">
+                  →
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Gold Reveal Line */}
             <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-cinema-gold group-hover:w-full transition-all duration-500" />
@@ -93,14 +108,18 @@ function ImageGrid({ images }) {
 export default function DigitalMarketing() {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
-
-
   const images = [
-    { src: dm1 },
-    { src: dm2 },
-    { src: dm4 },
-    { src: dm6 },
-    { src: dm9 },
+    { src: dm1, insta: "https://www.instagram.com/kaviyin.kural/" },
+    {
+      src: dm2,
+      insta: "https://www.instagram.com/sudhas_beauty_buzz_academy/",
+    },
+    {
+      src: dm4,
+      insta: "https://www.instagram.com/lifefitnessstudio.mogapair/",
+    },
+    { src: dm6, insta: "https://www.instagram.com/rangaramfoods/" },
+    { src: dm9, insta: "https://www.instagram.com/dinerzden/" },
   ];
 
   const collaborationImages = [
@@ -111,7 +130,7 @@ export default function DigitalMarketing() {
   ];
 
   return (
-    <>
+    <div className="video-page">
       {/* ── Hero Section ── */}
       <section className="page-hero relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
         <div className="noise-overlay" />
@@ -254,13 +273,13 @@ export default function DigitalMarketing() {
               </p>
             </div>
 
-            <ImageGrid images={collaborationImages} />
+            <ImageGrid images={collaborationImages} collaboration={true} />
           </div>
         </div>
       </section>
 
       {/* ── Contact ── */}
       <Contact />
-    </>
+    </div>
   );
 }

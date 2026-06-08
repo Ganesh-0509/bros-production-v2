@@ -29,7 +29,7 @@ export default function Production({ productions }) {
       category: "Short Film",
       description:
         "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
-      tags: ["Short Film", "Drama", "Tamil"],
+      // tags: ["Short Film", "Drama", "Tamil"],
       thumbnail: shortFilm1,
       link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
     },
@@ -40,7 +40,7 @@ export default function Production({ productions }) {
       category: "Short Film",
       description:
         " A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
-      tags: ["Commercial"],
+      // tags: ["Commercial"],
       thumbnail: shortFilm2,
       link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
     },
@@ -48,11 +48,11 @@ export default function Production({ productions }) {
       _id: "p3",
       title:
         "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
-      category: "YouTube",
+      category: "Short Film",
       thumbnail: shortFilm3,
       description:
         "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
-      tags: ["YouTube", "Campaign"],
+      // tags: ["YouTube", "Campaign"],
       link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
     },
   ];
@@ -102,7 +102,7 @@ export default function Production({ productions }) {
         </motion.div>
 
         {/* Category Filter */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -121,7 +121,7 @@ export default function Production({ productions }) {
               {cat}
             </button>
           ))}
-        </motion.div>
+        </motion.div> */}
 
         {/* Productions Grid */}
         <motion.div
@@ -141,7 +141,7 @@ export default function Production({ productions }) {
         </motion.div>
 
         {/* Work Process Strip */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -185,7 +185,7 @@ export default function Production({ productions }) {
               </p>
             </div>
           ))}
-        </motion.div>
+        </motion.div> */}
       </div>
 
       {/* Lightbox */}
@@ -228,16 +228,16 @@ export default function Production({ productions }) {
                   </div>
                 )}
               </div>
-              <div className="mb-2 flex items-center gap-2">
+              {/* <div className="mb-2 flex items-center gap-2">
                 <span
                   className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[lightboxItem.category] || "text-cinema-gold border-cinema-gold/30"}`}
                 >
                   {lightboxItem.category}
                 </span>
-              </div>
-              <h3 className="font-display text-2xl text-cinema-cream mb-3">
+              </div> */}
+              {/* <h3 className="font-display text-2xl text-cinema-cream mb-3">
                 {lightboxItem.title}
-              </h3>
+              </h3> */}
               <p className="text-cinema-muted text-sm leading-relaxed mb-6">
                 {lightboxItem.description}
               </p>

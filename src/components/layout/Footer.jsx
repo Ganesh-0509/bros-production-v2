@@ -40,10 +40,10 @@ export default function Footer() {
               <div className="flex items-center gap-2 mb-4">
                 <span className="font-accent text-3xl text-cinema-cream">BROS</span>
                 <div className="w-px h-6 bg-cinema-gold/50" />
-                <span className="font-mono text-[10px] text-cinema-muted tracking-cinematic uppercase">Productions</span>
+                <span className="font-mono text-[16px] text-cinema-muted tracking-cinematic uppercase">Companies</span>
               </div>
               <p className="text-cinema-muted text-sm leading-relaxed max-w-xs">
-                A premium production & digital marketing agency. Connecting vision to reality.
+                A premium Digital marketing, Clothings, Printing and Production agency. Connecting your vision to reality.
               </p>
             </div>
 

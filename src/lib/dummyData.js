@@ -83,7 +83,7 @@ export const dummyData = {
       category: "Short Film",
       description:
         "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
-      tags: ["Short Film", "Drama", "Tamil"],
+      // tags: ["Short Film", "Drama", "Tamil"],
       thumbnail: shortFilm1,
       link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
     },
@@ -94,7 +94,7 @@ export const dummyData = {
       category: "Short Film",
       description:
         " A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
-      tags: ["Commercial"],
+      // tags: ["Commercial"],
       thumbnail: shortFilm2,
       link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
     },
@@ -102,10 +102,10 @@ export const dummyData = {
       _id: "p3",
       title:
         "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
-      category: "YouTube",
+      category: "Short Film",
       description:
         "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
-      tags: ["YouTube", "Campaign"],
+      // tags: ["YouTube", "Campaign"],
       thumbnail: shortFilm3,
       link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
     },

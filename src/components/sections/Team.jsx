@@ -51,7 +51,7 @@ const TEAM_MEMBERS = [
   },
   {
     name: "ABDUL KANI",
-    role: "Chief Camera Man",
+    role: "Chief Camera Man / Designer",
     image: teamImage4,
     insta: "https://www.instagram.com/shotby.abdul/",
   },
@@ -62,7 +62,7 @@ const TEAM_MEMBERS = [
     insta: "https://www.instagram.com/the___rrm/",
   },
   {
-    name: "B Aaritbala",
+    name: "B AARITBALA",
     role: "Music Director",
     image: teamImage11,
     insta: "https://www.instagram.com/aarit.official/",
@@ -79,7 +79,7 @@ export default function Team() {
   return (
     <section
       id="team"
-      className="relative bg-cinema-dark py-24 lg:py-36 overflow-hidden"
+      className="relative bg-black py-24 lg:py-36 overflow-hidden"
     >
       <div className="noise-overlay" />
 

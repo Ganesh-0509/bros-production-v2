@@ -212,7 +212,7 @@ export default function ClothingPage() {
   const finalBgVideo = bgVideoUrl || localBgVideo || null;
 
   return (
-    <>
+    <div className="video-page">
       {/* ── Hero ── */}
       <section className="page-hero relative h-[clamp(500px,75vh,800px)] flex items-center justify-center overflow-hidden">
         <div className="noise-overlay" />
@@ -400,6 +400,6 @@ export default function ClothingPage() {
       </section>
 
       <Contact />
-    </>
+    </div>
   );
 }
