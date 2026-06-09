@@ -7,18 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        cinema: {
-          black: '#080808',
-          dark: '#0f0f0f',
-          card: '#141414',
-          border: '#1e1e1e',
-          gold: '#c8a96e',
-          'gold-light': '#e2c48a',
-          'gold-dark': '#9a7a45',
-          cream: '#f5f0e8',
-          muted: '#888888',
-          red: '#c0392b',
-        }
+        "cinema": {
+        "black": "#080a0f",
+        "dark": "#0d1018",
+        "card": "#131c2e",
+        "border": "#1a2540",
+        "gold": "#3a7bd5",
+        "gold-light": "#85b7eb",
+        "gold-dark": "#185fa5",
+        "cream": "#eaf2fc",
+        "muted": "#7a8a9a",
+        "red": "#c0392b"
+      }
       },
       fontFamily: {
         display: ['Cormorant Garamond', 'Georgia', 'serif'],
