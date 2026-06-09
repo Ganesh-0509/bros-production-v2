@@ -19,13 +19,13 @@
   body {
     background-color: #000000;
     color: #f5f0e8;
-    font-family: 'DM Sans', sans-serif;
+    font-family: "DM Sans", sans-serif;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(200, 169, 110, 0.3);
-    color: #f5f0e8;
+    background: rgba(58, 123, 213, 0.3);
+    color: #eaf2fc;
   }
 
   ::-webkit-scrollbar {
@@ -37,8 +37,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #c8a96e;
-    border-radius: 2px;
+    background: #3a7bd5;
   }
 }
 
@@ -86,9 +85,9 @@
     z-index: 1;
   }
 
+  /* ~Line 70 — dark mode gradient text */
   .text-gradient-gold {
-    /* background: linear-gradient(135deg, #c8a96e, #e2c48a, #9a7a45); */
-    background: #3a7bd5;
+    background: linear-gradient(135deg, #3a7bd5, #85b7eb, #185fa5);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -97,7 +96,7 @@
 
 /* ─── Grain Texture ───────────────────────────────────────────── */
 .grain::after {
-  content: '';
+  content: "";
   position: fixed;
   top: -200%;
   left: -200%;
@@ -111,187 +110,299 @@
 }
 
 @keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-1%, -2%); }
-  20% { transform: translate(2%, 1%); }
-  30% { transform: translate(-1%, 3%); }
-  40% { transform: translate(2%, -2%); }
-  50% { transform: translate(-3%, 1%); }
-  60% { transform: translate(1%, -1%); }
-  70% { transform: translate(-2%, 2%); }
-  80% { transform: translate(3%, -1%); }
-  90% { transform: translate(-1%, 2%); }
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-1%, -2%);
+  }
+  20% {
+    transform: translate(2%, 1%);
+  }
+  30% {
+    transform: translate(-1%, 3%);
+  }
+  40% {
+    transform: translate(2%, -2%);
+  }
+  50% {
+    transform: translate(-3%, 1%);
+  }
+  60% {
+    transform: translate(1%, -1%);
+  }
+  70% {
+    transform: translate(-2%, 2%);
+  }
+  80% {
+    transform: translate(3%, -1%);
+  }
+  90% {
+    transform: translate(-1%, 2%);
+  }
 }
 
 /* ─── Light Theme Overrides (applied when html has .theme-light) ───────────────────────────────── */
 .theme-light {
-  background-color: #f7f3ec !important; /* warm beige */
-  color: #3b2f2b !important; /* coffee text */
+  background-color: #f0f5ff !important;
+  color: #1a2540 !important;
 }
 
 .theme-light body {
-  background-color: #f7f3ec !important;
-  color: #3b2f2b !important;
+  background-color: #f0f5ff !important;
+  color: #1a2540 !important;
 }
 
 .theme-light main {
-  background-color: #f7f3ec !important;
+  background-color: #f0f5ff !important;
 }
 
 /* Background colors */
-.theme-light .bg-cinema-dark { background-color: #fffaf5 !important; }
+/* .theme-light .bg-cinema-dark { background-color: #fffaf5 !important; }
 .theme-light .bg-cinema-black { background-color: #fffaf5 !important; }
 .theme-light .bg-cinema-card { background-color: #f0e8df !important; }
 .theme-light .bg-black { background-color: #fffaf5 !important; }
 .theme-light section { background-color: #f7f3ec !important; }
-.theme-light footer { background-color: #ece6de !important; }
+.theme-light footer { background-color: #ece6de !important; } */
+
+.theme-light .bg-cinema-dark {
+  background-color: #e8f0ff !important;
+}
+.theme-light .bg-cinema-black {
+  background-color: #f0f5ff !important;
+}
+.theme-light .bg-cinema-card {
+  background-color: #dce8ff !important;
+}
+.theme-light .bg-black {
+  background-color: #f0f5ff !important;
+}
+.theme-light section {
+  background-color: #f0f5ff !important;
+}
+.theme-light footer { background-color: #e0ecff !important; }
 
 /* ── Hero: hide gradient overlay + boost text in light mode ── */
-.theme-light .hero-cinematic-bg { opacity: 0 !important; pointer-events: none; }
+.theme-light .hero-cinematic-bg {
+  opacity: 0 !important;
+  pointer-events: none;
+}
 
 /* Dedicated class added to every dark hero gradient overlay div.
    In light mode we DON'T hide the overlay — we keep it dark so text
    over the video background stays readable. */
 .theme-light .hero-overlay {
   opacity: 0.85 !important;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.75), rgba(0,0,0,0.92)) !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.92)
+  ) !important;
 }
 
 /* Hero section: keep text LIGHT (cream/gold) because the dark overlay is preserved.
    We scope these to .page-hero so normal sections below still get dark text. */
 .theme-light .page-hero h1,
-.theme-light .page-hero h2 { color: #f5f0e8 !important; opacity: 1 !important; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
-.theme-light .page-hero p  { color: #d4cfc8 !important; opacity: 1 !important; text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
-.theme-light .page-hero .section-label { color: #c8a96e !important; opacity: 1 !important; }
-.theme-light .page-hero .section-title { color: #f5f0e8 !important; }
-.theme-light .page-hero .gold-line { background-color: #c8a96e !important; }
-/* Hero CTA button stays gold-outlined on the dark overlay */
+.theme-light .page-hero h2 {
+  color: #f5f0e8 !important;
+  opacity: 1 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.theme-light .page-hero p {
+  color: #d4cfc8 !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.theme-light .page-hero .section-label {
+  color: #85b7eb !important;
+}
 .theme-light .page-hero button,
 .theme-light .page-hero .cinema-btn {
-  border-color: #c8a96e !important;
-  color: #c8a96e !important;
-  background-color: transparent !important;
+  border-color: #85b7eb !important;
+  color: #85b7eb !important;
 }
+
 .theme-light .page-hero button:hover,
 .theme-light .page-hero .cinema-btn:hover {
-  background-color: #c8a96e !important;
-  color: #080808 !important;
+  background-color: #85b7eb !important;
+  color: #080a0f !important;
 }
 
 /* Non-hero sections: ensure text is dark for readability */
 .theme-light section h1,
-.theme-light section h2 { color: #3b2f2b !important; opacity: 1 !important; }
-.theme-light section p  { color: #6b584f !important; opacity: 1 !important; }
-.theme-light section span.section-label { color: #a07830 !important; opacity: 1 !important; }
+.theme-light section h2 {
+  color: #1a2540 !important;
+  opacity: 1 !important;
+}
+.theme-light section p {
+  color: #4a6080 !important;
+  opacity: 1 !important;
+}
+.theme-light section span.section-label {
+  color: #185fa5 !important;
+  opacity: 1 !important;
+}
 
 /* CTA button inside non-hero sections */
 .theme-light .hero-cta {
-  border-color: #a07830 !important;
-  color: #a07830 !important;
+  border-color: #185fa5 !important;
+  color: #185fa5 !important;
 }
 .theme-light .hero-cta:hover {
-  background-color: #a07830 !important;
-  color: #fffaf5 !important;
+  background-color: #185fa5 !important;
+  color: #f0f5ff !important;
 }
 
 /* Card absolute-position text inside image grids — keep readable */
-.theme-light .group h4 { color: #3b2f2b !important; }
-.theme-light .group p  { color: #6b584f !important; }
-
+.theme-light .group h4 {
+  color: #1a2540 !important;
+}
+.theme-light .group p {
+  color: #4a6080 !important;
+}
 
 /* Text colors — literal Tailwind classes */
-.theme-light .text-cinema-cream  { color: #3b2f2b !important; }
-.theme-light .text-cinema-gold   { color: #a07830 !important; }
-.theme-light .text-cinema-muted  { color: #6b584f !important; }
-.theme-light .text-cinema-border { color: #9a8d82 !important; }
+.theme-light .text-cinema-cream {
+  color: #1a2540 !important;
+}
+.theme-light .text-cinema-gold {
+  color: #185fa5 !important;
+}
+.theme-light .text-cinema-muted {
+  color: #4a6080 !important;
+}
+
+.theme-light .border-cinema-border {
+  border-color: #b0c8e8 !important;
+}
+.theme-light .border-cinema-gold {
+  border-color: #185fa5 !important;
+}
 
 /* Text colors — @apply-based component classes
    (section-title / section-title-sm bake cream colour via @apply so
     .text-cinema-cream selector alone won't reach them) */
-.theme-light .section-title    { color: #3b2f2b !important; }
-.theme-light .section-title-sm { color: #3b2f2b !important; }
-.theme-light .section-label    { color: #a07830 !important; }
+.theme-light .section-title {
+  color: #1a2540 !important;
+}
+.theme-light .section-title-sm {
+  color: #1a2540 !important;
+}
+.theme-light .section-label {
+  color: #185fa5 !important;
+}
 
 /* Background for elements using bg-cinema-cream (e.g. mobile hamburger lines) */
-.theme-light .bg-cinema-cream  { background-color: #3b2f2b !important; }
+.theme-light .bg-cinema-cream {
+  background-color: #185fa5 !important;
+}
 
 /* Border colors */
-.theme-light .border-cinema-border { border-color: #d5c9be !important; }
-.theme-light .border-cinema-gold   { border-color: #a07830 !important; }
+.theme-light .border-cinema-border {
+  border-color: #b0c8e8 !important;
+}
+.theme-light .border-cinema-gold {
+  border-color: #185fa5 !important;
+}
 
 /* UI decorative elements */
-.theme-light .gold-line { background-color: #a07830 !important; }
+.theme-light .gold-line {
+  background-color: #185fa5 !important;
+}
 
 /* ── Buttons ── */
 .theme-light .cinema-btn {
-  border-color: #a07830 !important;
-  color: #a07830 !important;
+  border-color: #185fa5 !important;
+  color: #185fa5 !important;
   background-color: transparent !important;
 }
 .theme-light .cinema-btn:hover {
-  background-color: #a07830 !important;
-  color: #fffaf5 !important;
+  background-color: #185fa5 !important;
+  color: #f0f5ff !important;
 }
 .theme-light .cinema-btn-solid {
-  background-color: #a07830 !important;
-  color: #fffaf5 !important;
+  background-color: #185fa5 !important;
+  color: #f0f5ff !important;
 }
 .theme-light .cinema-btn-solid:hover {
-  background-color: #c8a96e !important;
-  color: #3b2f2b !important;
+  background-color: #3a7bd5 !important;
+  color: #f0f5ff !important;
 }
-
 /* Cards */
-.theme-light .card-cinema { background-color: #f0e8df !important; border-color: #d5c9be !important; }
-
+.theme-light .card-cinema {
+  background-color: #dce8ff !important;
+  border-color: #b0c8e8 !important;
+}
 /* Noise overlay */
-.theme-light .noise-overlay { opacity: 0.02 !important; }
+.theme-light .noise-overlay {
+  opacity: 0.02 !important;
+}
 
 /* ── Form elements ── */
 .theme-light input,
 .theme-light select,
 .theme-light textarea {
-  background-color: #fffaf5 !important;
-  color: #3b2f2b !important;
-  border-color: #d5c9be !important;
+  background-color: #f0f5ff !important;
+  color: #1a2540 !important;
+  border-color: #b0c8e8 !important;
 }
 .theme-light input::placeholder,
 .theme-light textarea::placeholder {
-  color: #9a8d82 !important;
+  color: #7a9bbf !important;
 }
 .theme-light select option {
-  background-color: #fffaf5 !important;
-  color: #3b2f2b !important;
+  background-color: #f0f5ff !important;
+  color: #1a2540 !important;
 }
 .theme-light input:focus,
 .theme-light select:focus,
 .theme-light textarea:focus {
-  border-color: #a07830 !important;
+  border-color: #3a7bd5 !important;
   outline: none !important;
 }
 
 /* Nav background in light theme */
-.theme-light .bg-cinema-black\/95 { background-color: rgba(247,243,236,0.95) !important; }
-.theme-light .bg-cinema-black\/98 { background-color: rgba(247,243,236,0.98) !important; }
+.theme-light .bg-cinema-black\/95 {
+  background-color: rgba(240, 245, 255, 0.95) !important;
+}
+.theme-light .bg-cinema-black\/98 {
+  background-color: rgba(240, 245, 255, 0.98) !important;
+}
 
 /* Additional opacity/alpha variants */
-.theme-light .bg-cinema-card\/60 { background-color: rgba(240,232,223,0.8) !important; }
-.theme-light .bg-cinema-card\/50 { background-color: rgba(240,232,223,0.6) !important; }
-.theme-light .bg-black\/25       { background-color: rgba(0,0,0,0.04) !important; }
+.theme-light .bg-cinema-card\/60 {
+  background-color: rgba(220, 232, 255, 0.8) !important;
+}
+.theme-light .bg-cinema-card\/50 {
+  background-color: rgba(220, 232, 255, 0.6) !important;
+}
+
+/* .theme-light .bg-black\/25       { background-color: rgba(0,0,0,0.04) !important; } */
 
 /* Glass/overlay tweaks for light */
-.theme-light .backdrop-blur-lg { backdrop-filter: blur(8px) saturate(85%); }
+.theme-light .backdrop-blur-lg {
+  backdrop-filter: blur(8px) saturate(85%);
+}
 
-.theme-light .bg-cinema-dark.py-24 { background-color: #f7f3ec !important; }
-.theme-light .relative.bg-cinema-dark { background-color: #f7f3ec !important; }
+.theme-light .bg-cinema-dark.py-24 {
+  background-color: #e8f0ff !important;
+}
+.theme-light .relative.bg-cinema-dark {
+  background-color: #e8f0ff !important;
+}
 
 /* Lighten purely-decorative bg-accent divs in light mode.
    These are all background-only (no text children), so opacity is safe. */
-.theme-light .opacity-5 { opacity: 0.06 !important; }
+.theme-light .opacity-5 {
+  opacity: 0.06 !important;
+}
 
 /* Gradient text — darker gold tones for readability on light bg */
 .theme-light .text-gradient-gold {
-  background: linear-gradient(135deg, #a07830, #c8a96e, #7a5a20) !important;
+  background: linear-gradient(135deg, #185fa5, #3a7bd5, #0d3f75) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;

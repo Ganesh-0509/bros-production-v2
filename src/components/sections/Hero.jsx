@@ -1,19 +1,23 @@
-import { motion } from 'framer-motion'
-import { FaPlay } from 'react-icons/fa'
+import { motion } from "framer-motion";
+import { FaPlay } from "react-icons/fa";
 
-const MARQUEE_TEXT = 'PRODUCTION · STORYTELLING · DIGITAL MARKETING · CLOTHINGS · SHORT FILMS · AD FILMS · DESIGN · '
+const MARQUEE_TEXT =
+  "PRODUCTION · STORYTELLING · DIGITAL MARKETING · CLOTHINGS · SHORT FILMS · AD FILMS · DESIGN · ";
 
 export default function Hero({ data }) {
-  const headline = 'One Vision \n Multiple Creations'
-  const tagline = 'Production. Marketing. Clothing. Print.\nEverything your brand needs to be seen,remembered, and celebrated.'
+  const headline = "One Vision \n Multiple Creations";
+  const tagline =
+    "Production. Marketing. Clothing. Print.\nEverything your brand needs to be seen,remembered, and celebrated.";
 
   const scrollToWork = () => {
-    document.querySelector('#production')?.scrollIntoView({ behavior: 'smooth' })
-  }
+    document
+      .querySelector("#production")
+      ?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const scrollToContact = () => {
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
+    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section
@@ -21,21 +25,21 @@ export default function Hero({ data }) {
       className="relative min-h-screen flex flex-col overflow-hidden bg-cinema-black"
     >
       {/* Film Grain Overlay */}
-      <div className="noise-overlay" />
+      {/* <div className="noise-overlay" /> */}
 
       {/* Background: cinematic gradient */}
       <div className="hero-cinematic-bg absolute inset-0 z-0">
         {/* Radial vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1a1408_0%,_#080808_70%)]" />
+        {/* <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1a1408_0%,_#080808_70%)]" /> */}
 
         {/* Center golden glow */}
-        <div
+        {/* <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10"
           style={{
             background:
               "radial-gradient(circle, rgba(200,169,110,0.4) 0%, transparent 70%)",
           }}
-        />
+        /> */}
       </div>
 
       {/* Corner film frame accents */}
@@ -67,7 +71,7 @@ export default function Hero({ data }) {
           className="flex items-center gap-3 mb-8"
         >
           <div className="gold-line" />
-          <span className="section-label">Bro's Companies Group</span>
+          <span className="section-label">Bro's Group of Companies</span>
           <div className="gold-line" />
         </motion.div>
 

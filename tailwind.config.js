@@ -1,63 +1,61 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        "cinema": {
-        "black": "#080a0f",
-        "dark": "#0d1018",
-        "card": "#131c2e",
-        "border": "#1a2540",
-        "gold": "#3a7bd5",
-        "gold-light": "#85b7eb",
-        "gold-dark": "#185fa5",
-        "cream": "#eaf2fc",
-        "muted": "#7a8a9a",
-        "red": "#c0392b"
-      }
+        cinema: {
+          black: "#080a0f",
+          dark: "#0d1018",
+          card: "#131c2e",
+          border: "#1a2540",
+          gold: "#3a7bd5",
+          "gold-light": "#85b7eb",
+          "gold-dark": "#185fa5",
+          cream: "#eaf2fc",
+          muted: "#7a8a9a",
+          red: "#c0392b",
+        },
       },
       fontFamily: {
-        display: ['Cormorant Garamond', 'Georgia', 'serif'],
-        body: ['DM Sans', 'sans-serif'],
-        mono: ['DM Mono', 'monospace'],
-        accent: ['Italiana', 'serif'],
+        display: ["Cormorant Garamond", "Georgia", "serif"],
+        body: ["DM Sans", "sans-serif"],
+        mono: ["DM Mono", "monospace"],
+        accent: ["Italiana", "serif"],
       },
       letterSpacing: {
-        cinematic: '0.25em',
-        ultra: '0.4em',
+        cinematic: "0.25em",
+        ultra: "0.4em",
       },
       backgroundImage: {
-        'noise': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E\")",
+        noise:
+          "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E\")",
       },
       animation: {
-        'fade-up': 'fadeUp 0.8s ease forwards',
-        'fade-in': 'fadeIn 1s ease forwards',
-        'marquee': 'marquee 30s linear infinite',
-        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+        "fade-up": "fadeUp 0.8s ease forwards",
+        "fade-in": "fadeIn 1s ease forwards",
+        marquee: "marquee 30s linear infinite",
+        "pulse-gold": "pulseGold 3s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
-          from: { opacity: '0', transform: 'translateY(30px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
+          from: { opacity: "0", transform: "translateY(30px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
         fadeIn: {
-          from: { opacity: '0' },
-          to: { opacity: '1' },
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
         marquee: {
-          from: { transform: 'translateX(0%)' },
-          to: { transform: 'translateX(-50%)' },
+          from: { transform: "translateX(0%)" },
+          to: { transform: "translateX(-50%)" },
         },
         pulseGold: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.5' },
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.5" },
         },
       },
     },
   },
   plugins: [],
-}
+};
