@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
 import Contact from "../components/sections/Contact";
 import { FaInstagram } from "react-icons/fa";
 
@@ -188,7 +190,13 @@ export default function DigitalMarketing() {
       <section className="relative bg-cinema-black py-16 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {[
               {
                 icon: "📱",
@@ -211,8 +219,9 @@ export default function DigitalMarketing() {
                 desc: "In-depth reporting, insights and search optimisation to grow your reach.",
               },
             ].map((s, i) => (
-              <div
+              <motion.div
                 key={i}
+                variants={fadeUpVariant}
                 className="bg-cinema-card border border-cinema-border p-6 hover:border-cinema-gold/40 transition-all duration-300 group"
               >
                 <div className="text-3xl mb-3">{s.icon}</div>
@@ -222,9 +231,9 @@ export default function DigitalMarketing() {
                 <p className="text-cinema-muted text-sm leading-relaxed">
                   {s.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -233,45 +242,57 @@ export default function DigitalMarketing() {
         <div className="noise-overlay" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-16">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            className="mb-16"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">Portfolio</span>
-            </div>
+            </motion.div>
 
-            <h2 className="section-title">
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               Featured <em className="text-gradient-gold not-italic">Work</em>
-            </h2>
+            </motion.h2>
 
-            <p className="text-cinema-muted mt-4 max-w-xl">
+            <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
               Click any card to discuss how we can craft a similar strategy for
               your brand.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           <ImageGrid images={images} />
 
           {/* ── Collaborations Section ── */}
           <div className="mt-24">
-            <div className="mb-16">
-              <div className="flex items-center gap-3 mb-5">
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              className="mb-16"
+            >
+              <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
                 <div className="gold-line" />
                 <span className="section-label">Collaborations</span>
-              </div>
+              </motion.div>
 
-              <h2 className="section-title">
+              <motion.h2 variants={fadeUpVariant} className="section-title">
                 Brand{" "}
                 <em className="text-gradient-gold not-italic">
                   Collaborations
                 </em>
-              </h2>
+              </motion.h2>
 
-              <p className="text-cinema-muted mt-4 max-w-xl">
+              <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
                 Strategic partnerships, creative campaigns, and collaborative
                 projects that helped brands reach wider audiences and create
                 lasting impact.
-              </p>
-            </div>
+              </motion.p>
+            </motion.div>
 
             <ImageGrid images={collaborationImages} collaboration={true} />
           </div>

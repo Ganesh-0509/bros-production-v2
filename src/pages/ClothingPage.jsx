@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { staggerContainer, fadeUpVariant, scaleUpVariant } from "../hooks/useReveal";
 import { sanityClient, QUERIES, urlFor } from "../lib/sanity";
 import Contact from "../components/sections/Contact";
 
@@ -259,18 +261,24 @@ export default function ClothingPage() {
       <section className="relative bg-cinema-black border-y border-cinema-border py-12 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center"
+          >
             {WHY_US.map((w, i) => (
-              <div key={i} className="group">
+              <motion.div key={i} variants={scaleUpVariant} className="group">
                 <div className="font-display text-4xl lg:text-5xl text-cinema-gold font-light mb-2 group-hover:scale-105 transition-transform duration-300">
                   {w.stat}
                 </div>
                 <div className="font-mono text-xs tracking-cinematic uppercase text-cinema-muted">
                   {w.label}
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -278,21 +286,34 @@ export default function ClothingPage() {
       <section className="relative bg-cinema-black py-20 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="mb-12"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">What We Offer</span>
-            </div>
-            <h2 className="section-title">
+            </motion.div>
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               Our{" "}
               <em className="text-gradient-gold not-italic">Categories</em>
-            </h2>
-          </div>
+            </motion.h2>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
             {STYLE_FEATURES.map((s, i) => (
-              <div
+              <motion.div
                 key={i}
+                variants={fadeUpVariant}
                 className="bg-cinema-card border border-cinema-border p-7 hover:border-cinema-gold/40 transition-all duration-300 group flex gap-5"
               >
                 <div className="text-4xl shrink-0 mt-1">{s.icon}</div>
@@ -312,9 +333,9 @@ export default function ClothingPage() {
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -322,20 +343,26 @@ export default function ClothingPage() {
       <section className="relative bg-cinema-black py-24 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="mb-12"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">Material Guide</span>
-            </div>
-            <h2 className="section-title">
+            </motion.div>
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               Fabric{" "}
               <em className="text-gradient-gold not-italic">Quality</em>
-            </h2>
-            <p className="text-cinema-muted mt-4 max-w-xl">
+            </motion.h2>
+            <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
               Every piece we stock is chosen for its fabric integrity. Here's
               what each material means for your comfort and durability.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           <div className="overflow-x-auto border border-cinema-border">
             <table className="w-full text-sm">
@@ -376,20 +403,25 @@ export default function ClothingPage() {
         <div className="noise-overlay" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-16">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="mb-16"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">Collection</span>
-            </div>
-
-            <h2 className="section-title">
+            </motion.div>
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               Featured{" "}
               <em className="text-gradient-gold not-italic">Products</em>
-            </h2>
-            <p className="text-cinema-muted mt-4 max-w-xl">
+            </motion.h2>
+            <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
               Click any item to enquire or place a custom order.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           <ImageGrid title="Jerseys" images={jerseysResolved} />
           <ImageGrid title="Shirts"  images={shirtsResolved} />

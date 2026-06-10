@@ -1,10 +1,10 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Contact from "../components/sections/Contact";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
 import { sanityClient, urlFor } from "../lib/sanity";
-import { FaPlay, FaExpand } from "react-icons/fa";
+import { FaPlay } from "react-icons/fa";
 import prodVideoHardcoded from "../assets/videos/bros_prod_landing_animation.mp4";
 import ClothingPage from "./ClothingPage";
 import shortFilm1 from "../assets/images/shortFilm1.jpg";
@@ -101,14 +101,14 @@ const PRODUCTION_POSTERS = [
     title: "Production Poster 07",
   },
   {
-    id: "poster-7",
+    id: "poster-8",
     image: shortFilm2,
-    title: "Production Poster 07",
+    title: "Production Poster 08",
   },
   {
-    id: "poster-7",
+    id: "poster-9",
     image: shortFilm3,
-    title: "Production Poster 07",
+    title: "Production Poster 09",
   },
   {
     id: "poster-1",
@@ -263,16 +263,11 @@ export default function ServicePage() {
               </motion.div>
 
               {/* Productions Grid */}
-              <motion.div
-                layout
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-              >
-                <AnimatePresence mode="popLayout">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {productions.map((item, i) => (
                     <ProductionCard key={item._id} item={item} index={i} />
                   ))}
-                </AnimatePresence>
-              </motion.div>
+              </div>
 
               {/* Production Posters */}
               <motion.div

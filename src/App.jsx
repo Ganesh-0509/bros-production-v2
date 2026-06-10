@@ -9,6 +9,7 @@ import About from "./components/sections/About";
 import Marketing from "./components/sections/Marketing";
 import Production from "./components/sections/Production";
 import Team from "./components/sections/Team";
+import FAQ from "./components/sections/FAQ";
 import Contact from "./components/sections/Contact";
 import OtherServices from "./components/sections/OtherServices";
 import ServicePage from "./pages/ServicePage";
@@ -50,6 +51,7 @@ function Home({ content }) {
       />
       <Production productions={productions} />
       <Team />
+      <FAQ />
       <Contact />
     </main>
   );

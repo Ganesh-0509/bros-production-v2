@@ -114,11 +114,11 @@ export const dummyData = {
   testimonials: [
     {
       _id: "t1",
-      name: "Arjun Mehta",
+      name: "Dhatchayani Sudha",
       role: "Founder",
-      company: "Spark Retail Co.",
+      company: "Shudha's Beauty Buzz",
       quote:
-        "Bros Productions completely transformed our brand. The team understood our vision from day one and delivered something truly cinematic.",
+        "I have been working with your company on Instagram-related services, and from the beginning, your team has provided effective support and professional service. I have seen good improvements in my company over the last two months. Thank you to you and your team for the great work. I appreciate your support and look forward to continuing to work with you.",
       rating: 5,
     },
     {
@@ -137,7 +137,7 @@ export const dummyData = {
       company: "Chennai Tales",
       quote:
         "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
-      rating: 5,
+      rating: 4,
     },
   ],
 

@@ -78,11 +78,11 @@ export default function Marketing({ services, results, testimonials }) {
   const displayTestimonials = testimonials || [
     {
       _id: "t1",
-      name: "Arjun Mehta",
+      name: "Dhatchayani Sudha",
       role: "Founder",
-      company: "Spark Retail Co.",
+      company: "Shudhas Beauty",
       quote:
-        "Bros Productions completely transformed our brand. The team understood our vision from day one and delivered something truly cinematic.",
+        "I have been working with your company on Instagram-related services, and from the beginning, your team has provided effective support and professional service. I have seen good improvements in my company over the last two months. Thank you to you and your team for the great work. I appreciate your support and look forward to continuing to work with you.",
       rating: 5,
     },
     {
@@ -123,7 +123,7 @@ export default function Marketing({ services, results, testimonials }) {
         "We developed and executed a digital content strategy for Sudha’s Beauty Buzz Academy, aligning creative production with the brand’s core values of Precision, Artistry, and Professional Certification. Through premium storytelling and skill-focused content highlighting haircutting, scalp care, and chemical treatments, we strengthened the academy’s online presence and positioned its Professional Hair Dressing Course as a leading choice for aspiring beauty professionals.",
     },
     {
-      _id: "img4",
+      _id: "img3",
       src: img4,
       title: "Client: Life Fitness Studio",
       description:
@@ -137,7 +137,7 @@ export default function Marketing({ services, results, testimonials }) {
         "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it’s architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
     },
     {
-      _id: "img4",
+      _id: "img5",
       src: img6,
       title: "Client: Rangaram",
       description:

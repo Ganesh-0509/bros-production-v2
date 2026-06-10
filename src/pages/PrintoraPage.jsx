@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { staggerContainer, fadeUpVariant, scaleUpVariant } from "../hooks/useReveal";
 import { sanityClient, QUERIES, urlFor } from "../lib/sanity";
 import Contact from "../components/sections/Contact";
 
@@ -220,15 +222,22 @@ export default function PrintoraPage() {
       <section className="relative bg-cinema-black py-16 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {[
               { icon: "🖨️", title: "Offset Printing",   desc: "High-volume, razor-sharp CMYK prints for bulk runs with consistent colour accuracy." },
               { icon: "💻", title: "Digital Printing",  desc: "Short-run, quick-turn prints ideal for prototypes, personalised materials and events." },
               { icon: "🎁", title: "Custom Merch",      desc: "Branded merchandise — T-shirts, tote bags, mugs — printed with your artwork." },
               { icon: "📦", title: "Packaging",         desc: "Product boxes, labels and packaging inserts tailored to elevate unboxing experience." },
             ].map((s, i) => (
-              <div
+              <motion.div
                 key={i}
+                variants={fadeUpVariant}
                 className="bg-cinema-card border border-cinema-border p-6 hover:border-cinema-gold/40 transition-all duration-300 group"
               >
                 <div className="text-3xl mb-3">{s.icon}</div>
@@ -236,9 +245,9 @@ export default function PrintoraPage() {
                   {s.title}
                 </h3>
                 <p className="text-cinema-muted text-sm leading-relaxed">{s.desc}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -246,20 +255,26 @@ export default function PrintoraPage() {
       <section className="relative bg-cinema-black py-24 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="mb-12"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">Paper Weight Guide</span>
-            </div>
-            <h2 className="section-title">
+            </motion.div>
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               GSM{" "}
               <em className="text-gradient-gold not-italic">Ranges</em>
-            </h2>
-            <p className="text-cinema-muted mt-4 max-w-xl">
+            </motion.h2>
+            <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
               GSM (grams per square metre) determines how thick and premium your
               print feels. Higher GSM = heavier, more luxurious stock.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
           {/* Table */}
           <div className="overflow-x-auto border border-cinema-border">
@@ -301,21 +316,34 @@ export default function PrintoraPage() {
       <section className="relative bg-cinema-black py-20 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="mb-12"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">Finishes</span>
-            </div>
-            <h2 className="section-title">
+            </motion.div>
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               Paper{" "}
               <em className="text-gradient-gold not-italic">Finishes</em>
-            </h2>
-          </div>
+            </motion.h2>
+          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {PAPER_TYPES.map((p, i) => (
-              <div
+              <motion.div
                 key={i}
+                variants={scaleUpVariant}
                 className="bg-cinema-card border border-cinema-border p-6 hover:border-cinema-gold/40 transition-all duration-300 group flex flex-col gap-3"
               >
                 <div className="text-4xl">{p.icon}</div>
@@ -327,9 +355,9 @@ export default function PrintoraPage() {
                   <p className="font-mono text-[10px] text-cinema-gold tracking-cinematic uppercase">Best for</p>
                   <p className="text-cinema-muted text-xs mt-1">{p.best}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -337,21 +365,32 @@ export default function PrintoraPage() {
       <section className="relative bg-cinema-black py-24 overflow-hidden">
         <div className="noise-overlay" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="mb-12">
-            <div className="flex items-center gap-3 mb-5">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="mb-12"
+          >
+            <motion.div variants={fadeUpVariant} className="flex items-center gap-3 mb-5">
               <div className="gold-line" />
               <span className="section-label">How It Works</span>
-            </div>
-            <h2 className="section-title">
+            </motion.div>
+            <motion.h2 variants={fadeUpVariant} className="section-title">
               Our{" "}
               <em className="text-gradient-gold not-italic">Process</em>
-            </h2>
-          </div>
+            </motion.h2>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {PROCESS_STEPS.map((s, i) => (
-              <div key={i} className="relative group">
-                {/* Step number */}
+              <motion.div key={i} variants={fadeUpVariant} className="relative group">
                 <div className="font-mono text-5xl font-light text-cinema-gold/20 group-hover:text-cinema-gold/40 transition-colors duration-500 mb-4">
                   {s.step}
                 </div>
@@ -360,9 +399,9 @@ export default function PrintoraPage() {
                   {s.title}
                 </h3>
                 <p className="text-cinema-muted text-sm leading-relaxed">{s.desc}</p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
