@@ -407,3 +407,49 @@
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;
 }
+
+/* ── FAQ: ensure question text and toggle icon are visible in light mode ── */
+/* Closed FAQ rows: text was blending into the light card background */
+.theme-light #faq .text-cinema-cream\/80,
+.theme-light #faq span[class*="text-cinema-cream"] {
+  color: #1a2540 !important;
+}
+/* Enforce readable text on all FAQ question spans regardless of open/closed */
+.theme-light #faq button span:first-child {
+  color: #1a2540 !important;
+}
+/* Toggle icon circle: border and icon color in closed state */
+.theme-light #faq button span[aria-hidden="true"] {
+  border-color: #b0c8e8 !important;
+  color: #4a6080 !important;
+}
+/* Hover state for toggle icon */
+.theme-light #faq button:hover span[aria-hidden="true"] {
+  border-color: #3a7bd5 !important;
+  color: #3a7bd5 !important;
+}
+/* Open state toggle icon */
+.theme-light #faq button[aria-expanded="true"] span[aria-hidden="true"] {
+  border-color: #185fa5 !important;
+  background-color: rgba(58,123,213,0.12) !important;
+  color: #185fa5 !important;
+}
+/* FAQ answer text */
+.theme-light #faq .text-cinema-muted {
+  color: #4a6080 !important;
+}
+
+/* ── Contact: social icon hover colors must override !important muted base ── */
+.theme-light a.group:hover .text-cinema-muted,
+.theme-light a[class*="hover:text-pink"]:hover,
+.theme-light a[class*="hover:text-red"]:hover,
+.theme-light a[class*="hover:text-green"]:hover,
+.theme-light a[class*="hover:text-blue"]:hover {
+  /* Allow Tailwind hover color classes to win — reset the forced muted color */
+  color: unset !important;
+}
+/* Explicitly set each social platform hover color in light mode */
+.theme-light a.hover\:text-pink-400:hover { color: #ec4899 !important; }
+.theme-light a.hover\:text-red-500:hover   { color: #ef4444 !important; }
+.theme-light a.hover\:text-green-400:hover { color: #4ade80 !important; }
+.theme-light a.hover\:text-blue-400:hover  { color: #60a5fa !important; }
