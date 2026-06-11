@@ -6,49 +6,52 @@ const FAQ_ITEMS = [
   {
     question: "What is BROS Group of Companies?",
     answer:
-      "BROS is a creative group specializing in media production, printing, and fashion.",
+      "BROS is a creative collective offering production, digital marketing, printing, and fashion solutions. We help brands grow through creativity, innovation, and quality execution.",
   },
   {
     question: "What does BROS Production do?",
     answer:
-      "We create ad films, brand videos, social media reels, product shoots, and short films.",
+      "We create ad films, brand videos, social media content, product shoots, and short films. Our team manages the entire production process from concept to final delivery.",
   },
   {
     question: "Do you produce short films",
     answer:
-      "Yes, we produce original and client-based short films from concept to final edit.",
+      "Yes, we produce both original and client-based short films. From scripting to post-production, we bring stories to life with a cinematic approach.",
   },
   {
     question: "How can BROS help my brand?",
     answer:
-      "We create content and creative solutions that boost your brand's visibility and impact.",
+      "We create impactful content and creative solutions that improve visibility, engagement, and brand recognition. Our goal is to help your brand stand out in a competitive market.",
   },
   {
     question: "What services does Printora offer?",
     answer:
-      "We provide business cards, posters, flyers, banners, invitations, and custom printing.",
+      "Printora provides business cards, posters, flyers, banners, invitations, and other custom print solutions. We focus on quality designs and professional finishes.",
   },
   {
     question: "What kind of clothing do you offer?",
-    answer: "We design trendy and comfortable apparel for teens and adults.",
+    answer:
+      "We offer stylish and comfortable apparel designed for everyday wear. Our collections blend quality, creativity, and modern fashion trends.",
   },
   {
     question: "What makes BROS unique?",
     answer:
-      "We combine creative production, printing, and fashion to deliver complete branding solutions.",
+      "We bring production, marketing, printing, and fashion together under one roof. This allows us to deliver complete and consistent branding solutions.",
   },
   {
     question: "Who are your clients?",
-    answer: "We work with businesses, startups, creators, and individuals.",
+    answer:
+      "We work with businesses, startups, creators, and individuals across different industries. Every project is tailored to suit the client's goals and vision.",
   },
   {
     question: "Do you take custom projects?",
-    answer: "Yes, every project is tailored to the client's needs and vision.",
+    answer:
+      "Yes, every project is customized based on your specific requirements. We work closely with clients to create solutions that fit their needs.",
   },
   {
     question: " Why choose BROS Group of Companies?",
     answer:
-      "We bring creativity, quality, and innovation together through media, print, and fashion—all under one roof.",
+      "We combine creativity, quality, and innovation across production, marketing, print, and fashion. With multiple services under one roof, we make branding simpler and more effective.",
   },
 ];
 

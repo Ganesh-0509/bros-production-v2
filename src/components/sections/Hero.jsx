@@ -43,7 +43,7 @@ export default function Hero({ data }) {
       </div>
 
       {/* Corner film frame accents */}
-      {[
+      {/* {[
         "top-8 left-8",
         "top-8 right-8",
         "bottom-24 left-8",
@@ -53,13 +53,13 @@ export default function Hero({ data }) {
           key={i}
           className={`absolute ${pos} w-8 h-8 z-10 opacity-40`}
           style={{
-            borderTop: i < 2 ? "1px solid #c8a96e" : "none",
-            borderBottom: i >= 2 ? "1px solid #c8a96e" : "none",
-            borderLeft: i % 2 === 0 ? "1px solid #c8a96e" : "none",
-            borderRight: i % 2 !== 0 ? "1px solid #c8a96e" : "none",
+            borderTop: i < 2 ? "1px solid #3a7bd5" : "none",
+            borderBottom: i >= 2 ? "1px solid #3a7bd5" : "none",
+            borderLeft: i % 2 === 0 ? "1px solid #3a7bd5" : "none",
+            borderRight: i % 2 !== 0 ? "1px solid #3a7bd5" : "none",
           }}
         />
-      ))}
+      ))} */}
 
       {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center justify-center flex-1 px-6 text-center pt-24 pb-16">
