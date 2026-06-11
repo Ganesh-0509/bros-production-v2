@@ -42,7 +42,12 @@ const TEAM_MEMBERS = [
     image: teamImage2,
     insta: "https://www.instagram.com/lokeshsaraladevi/",
   },
-  { name: "JOEL JEBAKUMAR P", role: "Editor", image: teamImage5, insta: "" },
+  {
+    name: "JOEL JEBAKUMAR P",
+    role: "Editor",
+    image: teamImage5,
+    insta: "https://www.instagram.com/jooee__5490",
+  },
   {
     name: "MATHAN KUMAR",
     role: "Editor",

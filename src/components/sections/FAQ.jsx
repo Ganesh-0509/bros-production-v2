@@ -4,29 +4,51 @@ import { staggerContainer, fadeUpVariant } from "../../hooks/useReveal";
 
 const FAQ_ITEMS = [
   {
-    question: "What types of brands do you work with?",
+    question: "What is BROS Group of Companies?",
     answer:
-      "We work with a wide spectrum of brands — from early-stage startups looking to establish their identity to established businesses ready for a creative refresh. Whether you're in fashion, lifestyle, F&B, real estate, or entertainment, our team adapts to your niche and builds content that resonates with your specific audience.",
+      "BROS is a creative group specializing in media production, printing, and fashion.",
   },
   {
-    question: "How long does a typical production project take?",
+    question: "What does BROS Production do?",
     answer:
-      "Timelines vary based on the scope of the project. A short-form brand film or reel package typically takes 5–10 business days from shoot to delivery. For larger campaigns or full productions, we plan a detailed timeline together during our onboarding call so you always know what to expect.",
+      "We create ad films, brand videos, social media reels, product shoots, and short films.",
   },
   {
-    question: "Do you offer packages that combine marketing and production?",
+    question: "Do you produce short films",
     answer:
-      "Absolutely. One of Bros' biggest advantages is that we house production, digital marketing, design, and print under one roof. We offer bundled packages where we shoot your content and simultaneously run your campaigns — ensuring visual consistency and a faster go-to-market cycle.",
+      "Yes, we produce original and client-based short films from concept to final edit.",
   },
   {
-    question: "Can you manage our social media presence end-to-end?",
+    question: "How can BROS help my brand?",
     answer:
-      "Yes. Our digital marketing team handles everything from content strategy and calendar planning to post creation, scheduling, community management, and monthly performance reporting. You stay in the loop without being in the weeds.",
+      "We create content and creative solutions that boost your brand's visibility and impact.",
   },
   {
-    question: "How do we get started with Bros?",
+    question: "What services does Printora offer?",
     answer:
-      "Simple — just drop us a message through the Contact section below. We'll set up a free discovery call to understand your brand, goals, and timeline. From there, we'll put together a tailored proposal and get the ball rolling.",
+      "We provide business cards, posters, flyers, banners, invitations, and custom printing.",
+  },
+  {
+    question: "What kind of clothing do you offer?",
+    answer: "We design trendy and comfortable apparel for teens and adults.",
+  },
+  {
+    question: "What makes BROS unique?",
+    answer:
+      "We combine creative production, printing, and fashion to deliver complete branding solutions.",
+  },
+  {
+    question: "Who are your clients?",
+    answer: "We work with businesses, startups, creators, and individuals.",
+  },
+  {
+    question: "Do you take custom projects?",
+    answer: "Yes, every project is tailored to the client's needs and vision.",
+  },
+  {
+    question: " Why choose BROS Group of Companies?",
+    answer:
+      "We bring creativity, quality, and innovation together through media, print, and fashion—all under one roof.",
   },
 ];
 
@@ -114,7 +136,7 @@ export default function FAQ() {
                   className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left group cursor-pointer"
                 >
                   <span
-                    className={`font-display text-base md:text-lg font-medium transition-colors duration-300 ${
+                    className={`font-sans font-bold text-base md:text-lg font-medium transition-colors duration-300 ${
                       isOpen ? "text-cinema-cream" : "text-cinema-cream/80"
                     }`}
                   >
