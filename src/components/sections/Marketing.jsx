@@ -93,14 +93,19 @@ export default function Marketing({ marketingShowcases, results, testimonials })
 
   // ── Sanity data with fallbacks ─────────────────────────────────
 
+  // Ordered fallback images matched by position
+  const FALLBACK_IMAGES = [fallbackImg1, fallbackImg2, fallbackImg3, fallbackImg4, fallbackImg5];
+
   // Work images — from Sanity marketingShowcase documents
+  // If Sanity has data but a specific item has no image uploaded yet,
+  // use the position-matched hardcoded fallback instead of the same first image for all.
   const displayImages =
     marketingShowcases && Array.isArray(marketingShowcases) && marketingShowcases.length
       ? marketingShowcases.map((item, idx) => ({
           _id: item._id || `ms-${idx}`,
           title: item.title,
-          // Sanity maps to `src` via App.jsx mapMarketingShowcase, image field is also kept
-          src: item.src || item.image || fallbackImg1,
+          // Use Sanity image if uploaded, otherwise use the per-position fallback
+          src: item.src || item.image || FALLBACK_IMAGES[idx] || fallbackImg1,
           description: item.description || "",
           isLastItem: idx === marketingShowcases.length - 1,
         }))

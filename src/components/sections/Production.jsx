@@ -20,44 +20,48 @@ const CATEGORY_COLORS = {
   // 'Poster': 'text-green-400 border-green-400/30',
 };
 
+// Position-matched fallback thumbnails — used when Sanity item has no thumbnail uploaded
+const FALLBACK_THUMBNAILS = [shortFilm1, shortFilm2, shortFilm3];
+
+const FALLBACK_PRODUCTIONS = [
+  {
+    _id: "p1",
+    title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
+    category: "Short Film",
+    description: "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
+    thumbnail: shortFilm1,
+    link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
+  },
+  {
+    _id: "p2",
+    title: "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
+    category: "Short Film",
+    description: "A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
+    thumbnail: shortFilm2,
+    link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
+  },
+  {
+    _id: "p3",
+    title: "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
+    category: "Short Film",
+    description: "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
+    thumbnail: shortFilm3,
+    link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
+  },
+];
+
 export default function Production({ productions }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxItem, setLightboxItem] = useState(null);
 
-  const displayProductions = productions || [
-    {
-      _id: "p1",
-      title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
-      category: "Short Film",
-      description:
-        "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
-      // tags: ["Short Film", "Drama", "Tamil"],
-      thumbnail: shortFilm1,
-      link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
-    },
-    {
-      _id: "p2",
-      title:
-        "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
-      category: "Short Film",
-      description:
-        " A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
-      // tags: ["Commercial"],
-      thumbnail: shortFilm2,
-      link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
-    },
-    {
-      _id: "p3",
-      title:
-        "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
-      category: "Short Film",
-      thumbnail: shortFilm3,
-      description:
-        "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
-      // tags: ["YouTube", "Campaign"],
-      link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
-    },
-  ];
+  // If Sanity returned data, use it — but fill missing thumbnails with per-position fallbacks.
+  // If Sanity returned nothing at all, use the full hardcoded fallback list.
+  const displayProductions = productions && productions.length
+    ? productions.map((item, idx) => ({
+        ...item,
+        thumbnail: item.thumbnail || FALLBACK_THUMBNAILS[idx] || shortFilm1,
+      }))
+    : FALLBACK_PRODUCTIONS;
 
   const filtered =
     activeCategory === "All"

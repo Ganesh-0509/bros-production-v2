@@ -31,8 +31,14 @@ const FALLBACK_TEAM = [
 
 export default function Team({ team }) {
   // ── Sanity data with fallback ──────────────────────────────────
+  // If Sanity returned data, use it — but fill missing photos with per-position fallbacks.
   const members =
-    team && Array.isArray(team) && team.length > 0 ? team : FALLBACK_TEAM;
+    team && Array.isArray(team) && team.length > 0
+      ? team.map((member, index) => ({
+          ...member,
+          photo: member.photo || (FALLBACK_TEAM[index] ? FALLBACK_TEAM[index].photo : null),
+        }))
+      : FALLBACK_TEAM;
 
   return (
     <section
