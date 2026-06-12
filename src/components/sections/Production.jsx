@@ -8,6 +8,8 @@ import {
 import shortFilm1 from "../../assets/images/shortFilm1.jpg";
 import shortFilm2 from "../../assets/images/shortFilm2.jpg";
 import shortFilm3 from "../../assets/images/shortFilm3.jpg";
+// Note: `productions` prop items use `link` field.
+// App.jsx mapProduction() aliases Sanity's `videoUrl` → `link` automatically.
 
 const CATEGORIES = ["All", "Short Film", "Ads"];
 

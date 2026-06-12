@@ -5,145 +5,123 @@ import {
   fadeUpVariant,
   scaleUpVariant,
 } from "../../hooks/useReveal";
-import img1 from "../../assets/images/sudhas_DM1.png";
-import img2 from "../../assets/images/sudhas_DM2.png";
-import img4 from "../../assets/images/sudhas_DM4.png";
-import img5 from "../../assets/images/lion_DM.png";
-import img6 from "../../assets/images/sudhas_DM6.png";
 
-const SERVICE_ICONS = {
-  "Brand Identity": "◈",
-  "Social Media Management": "◎",
-  "Video Production": "▶",
-  "Digital Marketing": "◆",
-  "Event Promotion": "◉",
-  "Poster & Graphic Design": "▣",
-};
+// Local fallback images for work showcase
+import fallbackImg1 from "../../assets/images/sudhas_DM1.png";
+import fallbackImg2 from "../../assets/images/sudhas_DM2.png";
+import fallbackImg3 from "../../assets/images/sudhas_DM4.png";
+import fallbackImg4 from "../../assets/images/lion_DM.png";
+import fallbackImg5 from "../../assets/images/sudhas_DM6.png";
 
-export default function Marketing({ services, results, testimonials }) {
+const FALLBACK_SHOWCASES = [
+  {
+    _id: "ms-1",
+    title: "Client: Kaviyin Kural",
+    src: fallbackImg1,
+    description:
+      "We delivered a comprehensive branding and compliance suite for Kaviyin Kural, merging mission-driven content with robust legal safeguards. Our team crafted a brand narrative centered on 'Motivation and Devotion.'",
+  },
+  {
+    _id: "ms-2",
+    title: "Client: Sudha's Beauty Buzz",
+    src: fallbackImg2,
+    description:
+      "We developed and executed a digital content strategy for Sudha's Beauty Buzz Academy, aligning creative production with the brand's core values of Precision, Artistry, and Professional Certification.",
+  },
+  {
+    _id: "ms-3",
+    title: "Client: Life Fitness Studio",
+    src: fallbackImg3,
+    description:
+      "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a full-scale growth strategy to elevate the brand's market presence.",
+  },
+  {
+    _id: "ms-4",
+    title: "Client: Dinerz Den",
+    src: fallbackImg4,
+    description:
+      "We specialize in transforming fragmented identities into cohesive, market-ready brands — architecting the 'Play & Plate' strategy for Dinerz Den.",
+  },
+  {
+    _id: "ms-5",
+    title: "Client: Rangaram",
+    src: fallbackImg5,
+    description:
+      "We provided an integrated solution for Rangaram, blending high-level account strategy with creative content production around Pure, Healthy, and Tasty.",
+  },
+];
+
+const FALLBACK_RESULTS = [
+  { metric: "3×", label: "Average Engagement Increase" },
+  { metric: "85%", label: "Client Retention Rate" },
+  { metric: "200%", label: "Avg. ROI on Ad Campaigns" },
+  { metric: "50+", label: "Brands Transformed" },
+];
+
+const FALLBACK_TESTIMONIALS = [
+  {
+    _id: "t1",
+    name: "Dhatchayani Sudha",
+    role: "Founder",
+    company: "Shudha's Beauty Buzz",
+    quote:
+      "I have been working with your company on Instagram-related services, and from the beginning, your team has provided effective support and professional service. I have seen good improvements in my company over the last two months. Thank you to you and your team for the great work.",
+    rating: 5,
+  },
+  {
+    _id: "t2",
+    name: "Kavitha Narayanasamy",
+    role: "Founder",
+    company: "Kaviyin Kural",
+    quote:
+      "Working with Bros Production was a great experience. Even though they are a young and growing team, their dedication, creativity, and commitment to delivering quality work really stood out. What I appreciated most was their friendly and approachable nature.",
+    rating: 5,
+  },
+  {
+    _id: "t3",
+    name: "Santhosh Raj",
+    role: "Director",
+    company: "Chennai Tales",
+    quote:
+      "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
+    rating: 4,
+  },
+];
+
+export default function Marketing({ marketingShowcases, results, testimonials }) {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
-  const displayServices = services || [
-    {
-      _id: "1",
-      title: "Brand Identity",
-      icon: "◈",
-      description:
-        "Logo design, visual identity systems, brand guidelines — everything that makes your brand unforgettable.",
-    },
-    {
-      _id: "2",
-      title: "Social Media Management",
-      icon: "◎",
-      description:
-        "Strategic content creation, scheduling, and community management across all major platforms.",
-    },
-    {
-      _id: "3",
-      title: "Video Production",
-      icon: "▶",
-      description:
-        "From concept to final cut — ads, reels, corporate films, and cinematic short films.",
-    },
-    {
-      _id: "4",
-      title: "Digital Marketing",
-      icon: "◆",
-      description:
-        "Data-driven paid campaigns, SEO, and growth strategies that deliver measurable ROI.",
-    },
-    {
-      _id: "5",
-      title: "Event Promotion",
-      icon: "◉",
-      description:
-        "Full-scale event marketing, coverage, and digital amplification for maximum reach.",
-    },
-    {
-      _id: "6",
-      title: "Poster & Graphic Design",
-      icon: "▣",
-      description:
-        "Print and digital design that captures attention and communicates your message.",
-    },
-  ];
+  // ── Sanity data with fallbacks ─────────────────────────────────
 
-  const displayResults = results || [
-    { metric: "3×", label: "Average Engagement Increase" },
-    { metric: "85%", label: "Client Retention Rate" },
-    { metric: "200%", label: "Avg. ROI on Ad Campaigns" },
-    { metric: "50+", label: "Brands Transformed" },
-  ];
+  // Work images — from Sanity marketingShowcase documents
+  const displayImages =
+    marketingShowcases && Array.isArray(marketingShowcases) && marketingShowcases.length
+      ? marketingShowcases.map((item, idx) => ({
+          _id: item._id || `ms-${idx}`,
+          title: item.title,
+          // Sanity maps to `src` via App.jsx mapMarketingShowcase, image field is also kept
+          src: item.src || item.image || fallbackImg1,
+          description: item.description || "",
+          isLastItem: idx === marketingShowcases.length - 1,
+        }))
+      : FALLBACK_SHOWCASES.map((item, idx) => ({
+          ...item,
+          isLastItem: idx === FALLBACK_SHOWCASES.length - 1,
+        }));
 
-  const displayTestimonials = testimonials || [
-    {
-      _id: "t1",
-      name: "Dhatchayani Sudha",
-      role: "Founder",
-      company: "Shudhas Beauty",
-      quote:
-        "I have been working with your company on Instagram-related services, and from the beginning, your team has provided effective support and professional service. I have seen good improvements in my company over the last two months. Thank you to you and your team for the great work. I appreciate your support and look forward to continuing to work with you.",
-      rating: 5,
-    },
-    {
-      _id: "t2",
-      name: "Kavitha Narayanasamy",
-      role: "Founder",
-      company: "Kaviyin Kural",
-      quote:
-        "Working with Bros Production was a great experience. Even though they are a young and growing team, their dedication, creativity, and commitment to delivering quality work really stood out. What I appreciated most was their friendly and approachable nature—they made the entire process comfortable and collaborative rather than feeling like a typical client-agency relationship.The team was always open to ideas, quick to respond, and genuinely invested in helping me grow. Their enthusiasm and willingness to learn and adapt are some of their biggest strengths.As they continue to grow, adding more detailed performance insights and analytics reports could make their service even stronger. Overall, it was a positive experience, and I look forward to seeing Bros Production achieve even greater success in the future.",
-      rating: 5,
-    },
-    {
-      _id: "t3",
-      name: "Santhosh Raj",
-      role: "Director",
-      company: "Chennai Tales",
-      quote:
-        "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
-      rating: 4,
-    },
-  ];
+  // Result stats
+  const displayResults =
+    results && Array.isArray(results) && results.length
+      ? results
+      : FALLBACK_RESULTS;
 
-  const t = displayTestimonials[activeTestimonial];
+  // Testimonials
+  const displayTestimonials =
+    testimonials && Array.isArray(testimonials) && testimonials.length
+      ? testimonials
+      : FALLBACK_TESTIMONIALS;
 
-  const displayImages = [
-    {
-      _id: "img1",
-      src: img1,
-      title: "Client: Kaviyin Kural",
-      description:
-        "We delivered a comprehensive branding and compliance suite for Kaviyin Kural, merging mission-driven content with robust legal safeguards. Our team crafted a brand narrative centered on 'Motivation and Devotion,' while simultaneously providing specialized legal advising to protect intellectual property and ensure regulatory compliance within the digital space. By integrating sophisticated feminine iconography with a secure legal framework, we established an authoritative platform designed to inspire and empower with total peace of mind.",
-    },
-    {
-      _id: "img2",
-      src: img2,
-      title: "Client: Sudha's Beauty Buzz",
-      description:
-        "We developed and executed a digital content strategy for Sudha’s Beauty Buzz Academy, aligning creative production with the brand’s core values of Precision, Artistry, and Professional Certification. Through premium storytelling and skill-focused content highlighting haircutting, scalp care, and chemical treatments, we strengthened the academy’s online presence and positioned its Professional Hair Dressing Course as a leading choice for aspiring beauty professionals.",
-    },
-    {
-      _id: "img3",
-      src: img4,
-      title: "Client: Life Fitness Studio",
-      description:
-        "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a ful-scale growth strategy to elevate the brand's market presence. Our role involved orchestrating highimpact digital campaigns while managing the client’s long-term brand equity and community engagement. By aligning 'Start Living' messaging with targeted performance marketing, we successfuly bridged the gap between fitness lifestyle storyteling and lead generation, ensuring a consistent and highenergy digital identity that drives studio footfa l.",
-    },
-    {
-      _id: "img4",
-      src: img5,
-      title: "Client: Dinerz Den",
-      description:
-        "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it’s architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
-    },
-    {
-      _id: "img5",
-      src: img6,
-      title: "Client: Rangaram",
-      description:
-        "We provided an integrated solution for Rangaram, blending high-level account strategy with creative content production. By centering the narrative on the brand’s core pillars—Pure, Healthy, and Tasty—we developed a cohesive digital voice that bridges the gap between business objectives and consumer trust. Our dualstream approach ensured seamless stakeholder communication and the delivery of a premium, health-focused brand story.",
-    },
-  ];
+  const t = displayTestimonials[activeTestimonial] || displayTestimonials[0];
 
   return (
     <section
@@ -195,7 +173,7 @@ export default function Marketing({ services, results, testimonials }) {
           </div>
         </motion.div>
 
-        {/* Services Grid (Images) */}
+        {/* Work Images Grid — from Sanity */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -203,7 +181,7 @@ export default function Marketing({ services, results, testimonials }) {
           viewport={{ once: true, margin: "-60px" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20"
         >
-          {displayImages.map((item, index) => (
+          {displayImages.map((item) => (
             <motion.div
               key={item._id}
               variants={scaleUpVariant}
@@ -214,7 +192,7 @@ export default function Marketing({ services, results, testimonials }) {
                   src={item.src}
                   alt={item.title}
                   className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 ${
-                    index === displayImages.length - 1
+                    item.isLastItem
                       ? "object-contain bg-white p-4"
                       : "object-cover"
                   }`}
@@ -224,22 +202,20 @@ export default function Marketing({ services, results, testimonials }) {
               {/* subtle dark overlay */}
               <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-              {/* Glassmorphism detail card (theme-matched) */}
+              {/* Hover detail card */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-cinema-card/60 border border-cinema-gold/30 backdrop-blur-lg rounded-lg p-4 max-w-xs text-center pointer-events-auto">
                   <h4 className="text-cinema-gold font-medium text-lg mb-2">
                     {item.title}
                   </h4>
-                  <p className="text-cinema-cream text-sm">
-                    {item.description}
-                  </p>
+                  <p className="text-cinema-cream text-sm">{item.description}</p>
                 </div>
               </div>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Results Section */}
+        {/* Results Section — from Sanity */}
         <div className="mb-24">
           <motion.div
             variants={staggerContainer}
@@ -282,7 +258,7 @@ export default function Marketing({ services, results, testimonials }) {
           </motion.div>
         </div>
 
-        {/* Testimonials */}
+        {/* Testimonials — from Sanity */}
         <div>
           <motion.div
             variants={fadeUpVariant}
@@ -304,7 +280,6 @@ export default function Marketing({ services, results, testimonials }) {
           >
             {/* Quote Panel */}
             <div className="lg:col-span-2 bg-cinema-card p-10 lg:p-14 relative">
-              {/* Large quotemark */}
               <span className="absolute top-6 left-8 font-display text-8xl text-cinema-gold/10 leading-none select-none">
                 "
               </span>
@@ -339,7 +314,7 @@ export default function Marketing({ services, results, testimonials }) {
             <div className="bg-cinema-dark flex flex-col">
               {displayTestimonials.map((testimonial, i) => (
                 <button
-                  key={testimonial._id}
+                  key={testimonial._id || i}
                   onClick={() => setActiveTestimonial(i)}
                   className={`flex-1 p-6 text-left border-b border-cinema-border last:border-b-0 transition-all duration-300 ${
                     i === activeTestimonial

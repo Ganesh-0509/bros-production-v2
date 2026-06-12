@@ -5,25 +5,33 @@ import {
   fadeUpVariant,
   slideLeftVariant,
 } from "../../hooks/useReveal";
-import lakshitProfile from "../../assets/images/lakshit_profile.png";
+import lakshitProfileFallback from "../../assets/images/lakshit_profile.png";
+
+const FALLBACK_STATS = [
+  { value: "50+", label: "Projects Delivered" },
+  { value: "35+", label: "Happy Clients" },
+  { value: "5+", label: "Short Films" },
+  { value: "1+", label: "Years of Excellence" },
+];
 
 export default function About({ data }) {
   const { ref: sectionRef, inView: sectionInView } = useReveal();
   const { ref: statsRef, inView: statsInView } = useReveal();
 
-  const title = "We Are Bros Companies";
+  // ── Sanity data with fallback ───────────────────────────────────
+  const founderImage = data?.founderImage || lakshitProfileFallback;
   const subtitle = data?.subtitle || "Storytellers. Strategists. Creators.";
-  const description = "Bros Companies is a creative collective bringing together production, digital marketing, clothing, and print solutions under one vision. We build brands, create experiences, and help businesses connect with their audience through creativity, strategy, and execution.";
+  const founderBio =
+    data?.founderBio ||
+    "With a vision to bridge creativity and commerce, Lakshith built Bros Companies to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
+  const stats =
+    data?.stats && Array.isArray(data.stats) && data.stats.length > 0
+      ? data.stats
+      : FALLBACK_STATS;
 
+  const title = "We Are Bros Companies";
   const founderName = "Lakshith Anand";
   const founderRole = "Founder & CEO";
-  const founderBio = "With a vision to bridge creativity and commerce, Lakshith built Bros Compaines to be a one-stop destination for brands seeking authentic storytelling and measurable results.";
-  const stats = [
-    { value: "50+", label: "Projects Delivered" },
-    { value: "35+", label: "Happy Clients" },
-    { value: "5+", label: "Short Films" },
-    { value: "1+", label: "Years of Excellence" },
-  ];
 
   return (
     <section
@@ -75,7 +83,11 @@ export default function About({ data }) {
               variants={fadeUpVariant}
               className="text-cinema-muted text-base leading-relaxed lg:text-lg"
             >
-              {description}
+              Bros Companies is a creative collective bringing together
+              production, digital marketing, clothing, and print solutions under
+              one vision. We build brands, create experiences, and help
+              businesses connect with their audience through creativity,
+              strategy, and execution.
             </motion.p>
           </div>
         </motion.div>
@@ -94,14 +106,12 @@ export default function About({ data }) {
             className="lg:col-span-2"
           >
             <div className="relative">
-              {/* Founder image placeholder */}
               <div className="relative aspect-[3/4] bg-cinema-card border border-cinema-border overflow-hidden">
                 <img
-                  src={data?.founderImage || lakshitProfile}
+                  src={founderImage}
                   alt={founderName}
                   className="w-full h-full object-cover"
                 />
-                {/* Gold corner accent */}
                 <div className="absolute top-0 right-0 w-12 h-12 border-t border-r border-cinema-gold/60" />
                 <div className="absolute bottom-0 left-0 w-12 h-12 border-b border-l border-cinema-gold/60" />
               </div>
@@ -182,7 +192,7 @@ export default function About({ data }) {
           </motion.div>
         </div>
 
-        {/* Stats Row */}
+        {/* Stats Row — from Sanity */}
         <motion.div
           ref={statsRef}
           variants={staggerContainer}
@@ -192,9 +202,11 @@ export default function About({ data }) {
         >
           {stats.map((stat, i) => (
             <motion.div
-              key={stat.label}
+              key={stat.label || i}
               variants={fadeUpVariant}
-              className={`p-8 text-center ${i < stats.length - 1 ? "border-r border-cinema-border" : ""}`}
+              className={`p-8 text-center ${
+                i < stats.length - 1 ? "border-r border-cinema-border" : ""
+              }`}
             >
               <p className="font-display text-5xl md:text-6xl text-gradient-gold font-light mb-2">
                 {stat.value}

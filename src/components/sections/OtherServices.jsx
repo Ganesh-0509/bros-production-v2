@@ -5,26 +5,48 @@ import {
   fadeUpVariant,
   scaleUpVariant,
 } from "../../hooks/useReveal";
-import brosClothing from "../../assets/images/bros_clothing_logo.jpeg";
-import brosDigitalMarketting from "../../assets/images/bros_production_logo.jpeg";
-import brosProductions_lens from "../../assets/images/bros_production_logo.jpeg";
+// Local fallback logos
+import brosClothingLogo from "../../assets/images/bros_clothing_logo.jpeg";
+import brosProductionLogo from "../../assets/images/bros_production_logo.jpeg";
 import brosPrintora from "../../assets/images/Bros_Printora_Logo.png";
 
-export default function OtherServices() {
-  const cards = [
-    {
-      id: "bros-digital-marketing",
-      title: "Bros Digital Marketing",
-      img: brosDigitalMarketting,
-    },
-    { id: "bros-clothings", title: "Bros Clothings", img: brosClothing },
-    { id: "bros-printos", title: "Bros Printora", img: brosPrintora },
-    {
-      id: "bros-production",
-      title: "Bros Production",
-      img: brosProductions_lens,
-    },
-  ];
+const SERVICE_CARDS = [
+  {
+    id: "bros-digital-marketing",
+    title: "Bros Digital Marketing",
+    to: "/digital-marketing",
+    fallbackLogo: brosProductionLogo,
+  },
+  {
+    id: "bros-clothings",
+    title: "Bros Clothings",
+    to: "/clothing",
+    fallbackLogo: brosClothingLogo,
+  },
+  {
+    id: "bros-printos",
+    title: "Bros Printora",
+    to: "/printora",
+    fallbackLogo: brosPrintora,
+  },
+  {
+    id: "bros-production",
+    title: "Bros Production",
+    to: "/services/bros-production",
+    fallbackLogo: brosProductionLogo,
+  },
+];
+
+export default function OtherServices({ otherServices }) {
+  // Build a map from serviceKey → logo URL from Sanity
+  const sanityLogoMap = {};
+  if (otherServices && Array.isArray(otherServices)) {
+    otherServices.forEach((svc) => {
+      if (svc.serviceKey && svc.logo) {
+        sanityLogoMap[svc.serviceKey] = svc.logo;
+      }
+    });
+  }
 
   return (
     <section
@@ -71,35 +93,32 @@ export default function OtherServices() {
           viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
         >
-          {cards.map((c) => (
-            <motion.div key={c.id} variants={scaleUpVariant}>
-              <Link
-                to={
-                  c.id === "bros-printos"
-                    ? "/printora"
-                    : c.id === "bros-digital-marketing"
-                    ? "/digital-marketing"
-                    : c.id === "bros-clothings"
-                    ? "/clothing"
-                    : `/services/${c.id}`
-                }
-                className="group block bg-cinema-card border border-cinema-border hover:border-cinema-gold/40 transition-all duration-300 overflow-hidden"
-              >
-                <div className="aspect-video bg-cinema-dark overflow-hidden">
-                  <img
-                    src={c.img}
-                    alt={c.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-display text-lg text-cinema-cream font-light group-hover:text-cinema-gold transition-colors">
-                    {c.title}
-                  </h3>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
+          {SERVICE_CARDS.map((card) => {
+            // Use Sanity logo if available, else local fallback
+            const imgSrc = sanityLogoMap[card.id] || card.fallbackLogo;
+
+            return (
+              <motion.div key={card.id} variants={scaleUpVariant}>
+                <Link
+                  to={card.to}
+                  className="group block bg-cinema-card border border-cinema-border hover:border-cinema-gold/40 transition-all duration-300 overflow-hidden"
+                >
+                  <div className="aspect-video bg-cinema-dark overflow-hidden">
+                    <img
+                      src={imgSrc}
+                      alt={card.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-display text-lg text-cinema-cream font-light group-hover:text-cinema-gold transition-colors">
+                      {card.title}
+                    </h3>
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

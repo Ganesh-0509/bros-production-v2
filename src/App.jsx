@@ -19,44 +19,104 @@ import DigitalMarketing from "./pages/DigitalMarketing";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
 
+// ─── Image URL helpers ───────────────────────────────────────────
 const buildImageUrl = (source) => (source ? urlFor(source).url() : null);
 
 const mapHero = (hero) =>
   hero
-    ? { ...hero, backgroundImage: buildImageUrl(hero.backgroundImage) }
+    ? {
+        line1: hero.line1 || null,
+        line2: hero.line2 || null,
+        tagline: hero.tagline || null,
+      }
     : null;
 
 const mapAbout = (about) =>
-  about ? { ...about, founderImage: buildImageUrl(about.founderImage) } : null;
+  about
+    ? {
+        ...about,
+        founderImage: about.founderImage
+          ? buildImageUrl(about.founderImage)
+          : null,
+      }
+    : null;
 
 const mapProduction = (item) =>
-  item ? { ...item, thumbnail: buildImageUrl(item.thumbnail) } : item;
+  item
+    ? {
+        ...item,
+        // Sanity stores it as `videoUrl`; component uses `link`
+        link: item.videoUrl || item.link || null,
+        thumbnail: item.thumbnail ? buildImageUrl(item.thumbnail) : null,
+      }
+    : item;
 
-const mapMarketingResults = (items) =>
-  Array.isArray(items) ? items.flatMap((item) => item?.results || []) : [];
+const mapTeamMember = (member) =>
+  member
+    ? {
+        ...member,
+        photo: member.photo ? buildImageUrl(member.photo) : null,
+      }
+    : member;
 
+const mapOtherService = (svc) =>
+  svc
+    ? {
+        ...svc,
+        logo: svc.logo ? buildImageUrl(svc.logo) : null,
+      }
+    : svc;
+
+const mapMarketingShowcase = (item) =>
+  item
+    ? {
+        ...item,
+        image: item.image ? buildImageUrl(item.image) : null,
+        // `src` alias so Marketing.jsx displayImages can use either key
+        src: item.image ? buildImageUrl(item.image) : null,
+      }
+    : item;
+
+// Flatten result stats from all marketing showcases
+const flattenMarketingResults = (showcases) => {
+  if (!Array.isArray(showcases)) return [];
+  const results = showcases.flatMap((s) => s?.results || []);
+  return results.length > 0 ? results : null;
+};
+
+// ─── Home page ───────────────────────────────────────────────────
 function Home({ content }) {
-  const { hero, about, services, productions, testimonials, marketingResults } =
-    content;
+  const {
+    hero,
+    about,
+    faqs,
+    team,
+    otherServices,
+    productions,
+    marketingShowcases,
+    marketingResults,
+    testimonials,
+  } = content;
 
   return (
     <main>
       <Hero data={hero} />
       <About data={about} />
-      <OtherServices />
+      <OtherServices otherServices={otherServices} />
       <Marketing
-        services={services}
+        marketingShowcases={marketingShowcases}
         results={marketingResults}
         testimonials={testimonials}
       />
       <Production productions={productions} />
-      <Team />
-      <FAQ />
+      <Team team={team} />
+      <FAQ faqs={faqs} />
       <Contact />
     </main>
   );
 }
 
+// ─── App ─────────────────────────────────────────────────────────
 export default function App() {
   const [content, setContent] = useState(dummyData);
 
@@ -65,70 +125,103 @@ export default function App() {
       const [
         heroRes,
         aboutRes,
-        servicesRes,
-        testimonialsRes,
+        faqsRes,
+        teamRes,
+        otherServicesRes,
         productionsRes,
         marketingRes,
+        testimonialsRes,
       ] = await Promise.allSettled([
         sanityClient.fetch(QUERIES.hero),
         sanityClient.fetch(QUERIES.about),
-        sanityClient.fetch(QUERIES.services),
-        sanityClient.fetch(QUERIES.testimonials),
+        sanityClient.fetch(QUERIES.faqs),
+        sanityClient.fetch(QUERIES.team),
+        sanityClient.fetch(QUERIES.otherServices),
         sanityClient.fetch(QUERIES.productions),
         sanityClient.fetch(QUERIES.marketingShowcases),
+        sanityClient.fetch(QUERIES.testimonials),
       ]);
 
+      // ── Hero ──────────────────────────────────────────────────
       const hero =
         heroRes.status === "fulfilled" && heroRes.value
           ? mapHero(heroRes.value)
           : null;
+
+      // ── About ─────────────────────────────────────────────────
       const about =
         aboutRes.status === "fulfilled" && aboutRes.value
           ? mapAbout(aboutRes.value)
           : null;
-      const services =
-        servicesRes.status === "fulfilled" &&
-        Array.isArray(servicesRes.value) &&
-        servicesRes.value.length
-          ? servicesRes.value
+
+      // ── FAQs ──────────────────────────────────────────────────
+      const faqs =
+        faqsRes.status === "fulfilled" &&
+        Array.isArray(faqsRes.value) &&
+        faqsRes.value.length
+          ? faqsRes.value
           : null;
-      const testimonials =
-        testimonialsRes.status === "fulfilled" &&
-        Array.isArray(testimonialsRes.value) &&
-        testimonialsRes.value.length
-          ? testimonialsRes.value
+
+      // ── Team ──────────────────────────────────────────────────
+      const team =
+        teamRes.status === "fulfilled" &&
+        Array.isArray(teamRes.value) &&
+        teamRes.value.length
+          ? teamRes.value.map(mapTeamMember)
           : null;
+
+      // ── Other Services ────────────────────────────────────────
+      const otherServices =
+        otherServicesRes.status === "fulfilled" &&
+        Array.isArray(otherServicesRes.value) &&
+        otherServicesRes.value.length
+          ? otherServicesRes.value.map(mapOtherService)
+          : null;
+
+      // ── Productions ───────────────────────────────────────────
       const productions =
         productionsRes.status === "fulfilled" &&
         Array.isArray(productionsRes.value) &&
         productionsRes.value.length
           ? productionsRes.value.map(mapProduction)
           : null;
-      const marketingResults = (() => {
-        if (
-          marketingRes.status !== "fulfilled" ||
-          !Array.isArray(marketingRes.value) ||
-          marketingRes.value.length === 0
-        ) {
-          return null;
-        }
 
-        const results = mapMarketingResults(marketingRes.value);
-        return results.length > 0 ? results : null;
-      })();
+      // ── Marketing Showcases ───────────────────────────────────
+      const marketingShowcases =
+        marketingRes.status === "fulfilled" &&
+        Array.isArray(marketingRes.value) &&
+        marketingRes.value.length
+          ? marketingRes.value.map(mapMarketingShowcase)
+          : null;
+
+      // ── Marketing Result Stats (flattened from showcases) ─────
+      const marketingResults = marketingShowcases
+        ? flattenMarketingResults(marketingShowcases)
+        : null;
+
+      // ── Testimonials ──────────────────────────────────────────
+      const testimonials =
+        testimonialsRes.status === "fulfilled" &&
+        Array.isArray(testimonialsRes.value) &&
+        testimonialsRes.value.length
+          ? testimonialsRes.value
+          : null;
 
       setContent({
         hero: hero ?? dummyData.hero,
         about: about ?? dummyData.about,
-        services: services ?? dummyData.services,
-        testimonials: testimonials ?? dummyData.testimonials,
+        faqs: faqs ?? dummyData.faqs,
+        team: team ?? dummyData.team,
+        otherServices: otherServices ?? dummyData.otherServices,
         productions: productions ?? dummyData.productions,
+        marketingShowcases: marketingShowcases ?? dummyData.marketingShowcases,
         marketingResults: marketingResults ?? dummyData.marketingResults,
+        testimonials: testimonials ?? dummyData.testimonials,
       });
     }
 
     loadSanity().catch((error) => {
-      console.warn("Sanity fetch failed:", error);
+      console.warn("[Sanity] fetch failed — using fallback data:", error);
     });
   }, []);
 

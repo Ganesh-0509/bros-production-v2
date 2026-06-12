@@ -5,9 +5,12 @@ const MARQUEE_TEXT =
   "PRODUCTION · STORYTELLING · DIGITAL MARKETING · CLOTHINGS · SHORT FILMS · AD FILMS · DESIGN · ";
 
 export default function Hero({ data }) {
-  const headline = "One Vision \n Multiple Creations";
+  // ── Sanity data with fallback ──────────────────────────────────
+  const line1 = data?.line1 || "One Vision";
+  const line2 = data?.line2 || "Multiple Creations";
   const tagline =
-    "Production. Marketing. Clothing. Print.\nEverything your brand needs to be seen,remembered, and celebrated.";
+    data?.tagline ||
+    "Production. Marketing. Clothing. Print.\nEverything your brand needs to be seen, remembered, and celebrated.";
 
   const scrollToWork = () => {
     document
@@ -24,42 +27,8 @@ export default function Hero({ data }) {
       id="hero"
       className="relative min-h-screen flex flex-col overflow-hidden bg-cinema-black"
     >
-      {/* Film Grain Overlay */}
-      {/* <div className="noise-overlay" /> */}
-
       {/* Background: cinematic gradient */}
-      <div className="hero-cinematic-bg absolute inset-0 z-0">
-        {/* Radial vignette */}
-        {/* <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_#1a1408_0%,_#080808_70%)]" /> */}
-
-        {/* Center golden glow */}
-        {/* <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(200,169,110,0.4) 0%, transparent 70%)",
-          }}
-        /> */}
-      </div>
-
-      {/* Corner film frame accents */}
-      {/* {[
-        "top-8 left-8",
-        "top-8 right-8",
-        "bottom-24 left-8",
-        "bottom-24 right-8",
-      ].map((pos, i) => (
-        <div
-          key={i}
-          className={`absolute ${pos} w-8 h-8 z-10 opacity-40`}
-          style={{
-            borderTop: i < 2 ? "1px solid #3a7bd5" : "none",
-            borderBottom: i >= 2 ? "1px solid #3a7bd5" : "none",
-            borderLeft: i % 2 === 0 ? "1px solid #3a7bd5" : "none",
-            borderRight: i % 2 !== 0 ? "1px solid #3a7bd5" : "none",
-          }}
-        />
-      ))} */}
+      <div className="hero-cinematic-bg absolute inset-0 z-0" />
 
       {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center justify-center flex-1 px-6 text-center pt-24 pb-16">
@@ -87,15 +56,12 @@ export default function Hero({ data }) {
           className="font-display font-light leading-[0.95] mb-8"
           style={{ fontSize: "clamp(3.5rem, 10vw, 8rem)" }}
         >
-          {headline.split("\n").map((line, i) => (
-            <span key={i} className="block">
-              {i === 1 ? (
-                <span className="text-gradient-gold italic">{line}</span>
-              ) : (
-                <span className="text-cinema-cream">{line}</span>
-              )}
-            </span>
-          ))}
+          <span className="block">
+            <span className="text-cinema-cream">{line1}</span>
+          </span>
+          <span className="block">
+            <span className="text-gradient-gold italic">{line2}</span>
+          </span>
         </motion.h1>
 
         {/* Tagline */}

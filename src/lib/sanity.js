@@ -1,10 +1,8 @@
 import { createClient } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 
-// Replace these with your actual Sanity project values
-// from https://sanity.io/manage
 export const sanityClient = createClient({
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || "your-project-id",
+  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || "8isusfkd",
   dataset: import.meta.env.VITE_SANITY_DATASET || "production",
   useCdn: import.meta.env.DEV ? false : true,
   apiVersion: "2024-01-01",
@@ -17,27 +15,49 @@ export function urlFor(source) {
 }
 
 // ─── GROQ Queries ────────────────────────────────────────────────
+
 export const QUERIES = {
-  hero: `*[_type == "hero"][0]{
-    headline,
-    tagline,
-    ctaText,
-    ctaLink,
-    backgroundVideo,
-    backgroundImage
+  // Hero section — singleton doc with fixed ID "siteHero"
+  hero: `*[_type == "hero" && _id in ["siteHero", "drafts.siteHero"]][0]{
+    line1,
+    line2,
+    tagline
   }`,
 
-  about: `*[_type == "about"][0]{
-    title,
-    subtitle,
-    description,
-    founderName,
-    founderRole,
-    founderBio,
+  // About section — singleton doc with fixed ID "siteAbout"
+  about: `*[_type == "about" && _id in ["siteAbout", "drafts.siteAbout"]][0]{
     founderImage,
-    stats[]{ value, label }
+    stats[]{ value, label },
+    subtitle,
+    founderBio
   }`,
 
+  // FAQ — all items ordered by display order
+  faqs: `*[_type == "faq"] | order(order asc){
+    _id,
+    question,
+    answer,
+    order
+  }`,
+
+  // Team members — ordered by display order
+  team: `*[_type == "team"] | order(order asc){
+    _id,
+    name,
+    role,
+    photo,
+    instagramUrl,
+    order
+  }`,
+
+  // Other Services — logos for the 4 service cards
+  otherServices: `*[_type == "otherService"]{
+    _id,
+    serviceKey,
+    logo
+  }`,
+
+  // Production works — newest first
   productions: `*[_type == "production"] | order(publishedAt desc){
     _id,
     title,
@@ -45,43 +65,27 @@ export const QUERIES = {
     description,
     thumbnail,
     videoUrl,
-   backgroundVideo,
-   tags
+    tags
   }`,
 
-  services: `*[_type == "service"] | order(order asc){
+  // Marketing showcases — work images and hover descriptions
+  marketingShowcases: `*[_type == "marketingShowcase"] | order(order asc){
     _id,
     title,
     description,
-    icon
+    results[],
+    image,
+    order
   }`,
 
+  // Client reviews / testimonials
   testimonials: `*[_type == "testimonial"] | order(order asc){
     _id,
     name,
     role,
     company,
     quote,
-    avatar,
-    rating
-  }`,
-
-  marketingShowcases: `*[_type == "marketingShowcase"] | order(order asc){
-    _id,
-    title,
-    description,
-    results[],
-    image
-  }`,
-
-  // Clothing page: optional document that can supply a background video/image and categorized image arrays
-  clothing: `*[_type == "clothing"][0]{
-    title,
-    backgroundVideo,
-    backgroundImage,
-    categories[]{
-      title,
-      images[]
-    }
+    rating,
+    order
   }`,
 };

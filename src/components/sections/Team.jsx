@@ -4,83 +4,36 @@ import {
   fadeUpVariant,
   scaleUpVariant,
 } from "../../hooks/useReveal";
-import teamImage1 from "../../assets/images/lakshit_profile.png";
-import teamImage2 from "../../assets/images/team_mem_3.jpeg";
-import teamImage3 from "../../assets/images/team_mem_krithika.jpeg";
-import teamImage4 from "../../assets/images/team_mem_abdul_kani.jpeg";
-import teamImage5 from "../../assets/images/team_mem_2.jpeg";
-import teamImage6 from "../../assets/images/team_mem_mathan.jpeg";
-import teamImage7 from "../../assets/images/team_mem_jayaP.jpeg";
-import teamImage8 from "../../assets/images/SL_latest.png";
-import teamImage9 from "../../assets/images/team_mem_01.png";
-import teamImage10 from "../../assets/images/team_mem_selvin.jpeg";
-import teamImage11 from "../../assets/images/new_joinee.jpeg";
-import userIconImg from "../../assets/images/unknown_user_img.png";
+// Local fallback images
+import teamFallback1 from "../../assets/images/SL_latest.png";
+import teamFallback2 from "../../assets/images/team_mem_krithika.jpeg";
+import teamFallback3 from "../../assets/images/team_mem_jayaP.jpeg";
+import teamFallback4 from "../../assets/images/team_mem_3.jpeg";
+import teamFallback5 from "../../assets/images/team_mem_2.jpeg";
+import teamFallback6 from "../../assets/images/team_mem_mathan.jpeg";
+import teamFallback7 from "../../assets/images/team_mem_abdul_kani.jpeg";
+import teamFallback8 from "../../assets/images/team_mem_01.png";
+import teamFallback9 from "../../assets/images/new_joinee.jpeg";
+import teamFallback10 from "../../assets/images/team_mem_selvin.jpeg";
 
-const TEAM_MEMBERS = [
-  {
-    name: "SL SANTHOSH",
-    role: "Business Development Executive",
-    image: teamImage8,
-    insta: "https://www.instagram.com/s.l.santhosh.official/",
-  },
-  {
-    name: "KRITHIKA",
-    role: "Chief Executive Manager",
-    image: teamImage3,
-    insta: "https://www.instagram.com/kae.here/",
-  },
-  {
-    name: "JAYAPRADHA",
-    role: "Social Media Manager",
-    image: teamImage7,
-    insta: "https://www.instagram.com/ft.jayyaa/",
-  },
-  {
-    name: "LOKESH S",
-    role: "Designer",
-    image: teamImage2,
-    insta: "https://www.instagram.com/lokeshsaraladevi/",
-  },
-  {
-    name: "JOEL JEBAKUMAR P",
-    role: "Editor",
-    image: teamImage5,
-    insta: "https://www.instagram.com/jooee__5490",
-  },
-  {
-    name: "MATHAN KUMAR",
-    role: "Editor",
-    image: teamImage6,
-    insta: "https://www.instagram.com/ft_maddy_75",
-  },
-  {
-    name: "ABDUL KANI",
-    role: "Chief Camera Man / Designer",
-    image: teamImage4,
-    insta: "https://www.instagram.com/shotby.abdul/",
-  },
-  {
-    name: "RAFIQ ROSHAN",
-    role: "Camera Man",
-    image: teamImage9,
-    insta: "https://www.instagram.com/the___rrm/",
-  },
-  {
-    name: "B AARITBALA",
-    role: "Music Director",
-    image: teamImage11,
-    insta: "https://www.instagram.com/aarit.official/",
-  },
-  {
-    name: "SELVIN JUSTUS",
-    role: "Intern",
-    image: teamImage10,
-    insta: "https://www.instagram.com/selvinjustus__/",
-  },
+const FALLBACK_TEAM = [
+  { _id: "tm-1", name: "SL SANTHOSH", role: "Business Development Executive", photo: teamFallback1, instagramUrl: "https://www.instagram.com/s.l.santhosh.official/" },
+  { _id: "tm-2", name: "KRITHIKA", role: "Chief Executive Manager", photo: teamFallback2, instagramUrl: "https://www.instagram.com/kae.here/" },
+  { _id: "tm-3", name: "JAYAPRADHA", role: "Social Media Manager", photo: teamFallback3, instagramUrl: "https://www.instagram.com/ft.jayyaa/" },
+  { _id: "tm-4", name: "LOKESH S", role: "Designer", photo: teamFallback4, instagramUrl: "https://www.instagram.com/lokeshsaraladevi/" },
+  { _id: "tm-5", name: "JOEL JEBAKUMAR P", role: "Editor", photo: teamFallback5, instagramUrl: "https://www.instagram.com/jooee__5490" },
+  { _id: "tm-6", name: "MATHAN KUMAR", role: "Editor", photo: teamFallback6, instagramUrl: "https://www.instagram.com/ft_maddy_75" },
+  { _id: "tm-7", name: "ABDUL KANI", role: "Chief Camera Man / Designer", photo: teamFallback7, instagramUrl: "https://www.instagram.com/shotby.abdul/" },
+  { _id: "tm-8", name: "RAFIQ ROSHAN", role: "Camera Man", photo: teamFallback8, instagramUrl: "https://www.instagram.com/the___rrm/" },
+  { _id: "tm-9", name: "B AARITBALA", role: "Music Director", photo: teamFallback9, instagramUrl: "https://www.instagram.com/aarit.official/" },
+  { _id: "tm-10", name: "SELVIN JUSTUS", role: "Intern", photo: teamFallback10, instagramUrl: "https://www.instagram.com/selvinjustus__/" },
 ];
 
-export default function Team() {
+export default function Team({ team }) {
+  // ── Sanity data with fallback ──────────────────────────────────
+  const members =
+    team && Array.isArray(team) && team.length > 0 ? team : FALLBACK_TEAM;
+
   return (
     <section
       id="team"
@@ -137,20 +90,20 @@ export default function Team() {
           viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"
         >
-          {TEAM_MEMBERS.map((member, index) => (
+          {members.map((member, index) => (
             <motion.div
-              key={index}
+              key={member._id || index}
               variants={scaleUpVariant}
               className="group relative"
               role="link"
               tabIndex={0}
               onClick={() =>
-                member.insta &&
-                window.open(member.insta, "_blank", "noopener,noreferrer")
+                member.instagramUrl &&
+                window.open(member.instagramUrl, "_blank", "noopener,noreferrer")
               }
               onKeyDown={(e) => {
-                if ((e.key === "Enter" || e.key === " ") && member.insta) {
-                  window.open(member.insta, "_blank", "noopener,noreferrer");
+                if ((e.key === "Enter" || e.key === " ") && member.instagramUrl) {
+                  window.open(member.instagramUrl, "_blank", "noopener,noreferrer");
                 }
               }}
             >
@@ -158,11 +111,17 @@ export default function Team() {
               <div className="relative h-full flex flex-col overflow-hidden">
                 {/* Image Container */}
                 <div className="relative shrink-0 h-64 overflow-hidden border border-cinema-border bg-cinema-card cursor-pointer">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
+                  {member.photo ? (
+                    <img
+                      src={member.photo}
+                      alt={member.name}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-cinema-dark">
+                      <span className="text-cinema-muted text-4xl">👤</span>
+                    </div>
+                  )}
                   {/* Overlay on hover */}
                   <div className="absolute inset-0 bg-gradient-to-t from-cinema-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
