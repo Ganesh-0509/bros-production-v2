@@ -122,8 +122,9 @@ const CATEGORY_COLORS = {
   "Ad Film": "text-blue-400 border-blue-400/30",
 };
 
-export default function ServicePage() {
-  const { slug } = useParams();
+export default function ServicePage({ customSlug }) {
+  const { slug: paramSlug } = useParams();
+  const slug = customSlug || paramSlug;
 
   // Special-case: delegate bros-clothings to the ClothingPage component
   if (slug === "bros-clothings") {

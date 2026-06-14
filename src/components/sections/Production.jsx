@@ -54,14 +54,32 @@ export default function Production({ productions }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxItem, setLightboxItem] = useState(null);
 
-  // If Sanity returned data, use it — but fill missing thumbnails with per-position fallbacks.
-  // If Sanity returned nothing at all, use the full hardcoded fallback list.
-  const displayProductions = productions && productions.length
-    ? productions.map((item, idx) => ({
-        ...item,
-        thumbnail: item.thumbnail || FALLBACK_THUMBNAILS[idx] || shortFilm1,
-      }))
-    : FALLBACK_PRODUCTIONS;
+  // ── Position-based merge for Productions ─────────────────────────
+  const displayProductions = (() => {
+    const base = FALLBACK_PRODUCTIONS.map((p) => ({ ...p }));
+
+    if (productions && Array.isArray(productions) && productions.length > 0) {
+      productions.forEach((sanityProd, sanityIdx) => {
+        const idx = typeof sanityProd.order === "number" ? sanityProd.order - 1 : sanityIdx;
+
+        if (idx >= 0 && idx < base.length) {
+          base[idx] = {
+            ...base[idx],
+            ...sanityProd,
+            _id: sanityProd._id || base[idx]._id,
+            thumbnail: sanityProd.thumbnail || base[idx].thumbnail,
+          };
+        } else {
+          base.push({
+            ...sanityProd,
+            thumbnail: sanityProd.thumbnail || FALLBACK_THUMBNAILS[sanityIdx] || shortFilm1,
+          });
+        }
+      });
+    }
+
+    return base;
+  })();
 
   const filtered =
     activeCategory === "All"

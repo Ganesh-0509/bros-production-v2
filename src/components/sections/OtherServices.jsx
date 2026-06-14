@@ -32,7 +32,7 @@ const SERVICE_CARDS = [
   {
     id: "bros-production",
     title: "Bros Production",
-    to: "/services/bros-production",
+    to: "/production",
     fallbackLogo: brosProductionLogo,
   },
 ];

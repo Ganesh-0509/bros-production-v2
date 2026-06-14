@@ -68,9 +68,28 @@ const FALLBACK_FAQS = [
 export default function FAQ({ faqs }) {
   const [openIndex, setOpenIndex] = useState(0);
 
-  // ── Sanity data with fallback ──────────────────────────────────
-  const items =
-    faqs && Array.isArray(faqs) && faqs.length > 0 ? faqs : FALLBACK_FAQS;
+  // ── Position-based merge for FAQs ────────────────────────────────
+  const items = (() => {
+    const base = FALLBACK_FAQS.map((item) => ({ ...item }));
+
+    if (faqs && Array.isArray(faqs) && faqs.length > 0) {
+      faqs.forEach((sanityFaq, sanityIdx) => {
+        const idx = typeof sanityFaq.order === "number" ? sanityFaq.order - 1 : sanityIdx;
+
+        if (idx >= 0 && idx < base.length) {
+          base[idx] = {
+            ...base[idx],
+            ...sanityFaq,
+            _id: sanityFaq._id || base[idx]._id,
+          };
+        } else {
+          base.push(sanityFaq);
+        }
+      });
+    }
+
+    return base;
+  })();
 
   const toggle = (index) => {
     setOpenIndex(openIndex === index ? null : index);

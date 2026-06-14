@@ -96,35 +96,88 @@ export default function Marketing({ marketingShowcases, results, testimonials })
   // Ordered fallback images matched by position
   const FALLBACK_IMAGES = [fallbackImg1, fallbackImg2, fallbackImg3, fallbackImg4, fallbackImg5];
 
-  // Work images — from Sanity marketingShowcase documents
-  // If Sanity has data but a specific item has no image uploaded yet,
-  // use the position-matched hardcoded fallback instead of the same first image for all.
-  const displayImages =
-    marketingShowcases && Array.isArray(marketingShowcases) && marketingShowcases.length
-      ? marketingShowcases.map((item, idx) => ({
-          _id: item._id || `ms-${idx}`,
-          title: item.title,
-          // Use Sanity image if uploaded, otherwise use the per-position fallback
-          src: item.src || item.image || FALLBACK_IMAGES[idx] || fallbackImg1,
-          description: item.description || "",
-          isLastItem: idx === marketingShowcases.length - 1,
-        }))
-      : FALLBACK_SHOWCASES.map((item, idx) => ({
-          ...item,
-          isLastItem: idx === FALLBACK_SHOWCASES.length - 1,
-        }));
+  // Work images — position-based merge: Sanity overrides only the matching slot.
+  // Each marketingShowcase has an `order` field (1-based) that maps to a fallback
+  // slot. Un-overridden slots keep their hardcoded image/description intact.
+  const displayImages = (() => {
+    const base = FALLBACK_SHOWCASES.map((item, idx) => ({
+      ...item,
+      isLastItem: idx === FALLBACK_SHOWCASES.length - 1,
+    }));
 
-  // Result stats
-  const displayResults =
-    results && Array.isArray(results) && results.length
-      ? results
-      : FALLBACK_RESULTS;
+    if (marketingShowcases && Array.isArray(marketingShowcases) && marketingShowcases.length) {
+      marketingShowcases.forEach((item, sanityIdx) => {
+        const idx =
+          typeof item.order === "number" ? item.order - 1 : sanityIdx;
 
-  // Testimonials
-  const displayTestimonials =
-    testimonials && Array.isArray(testimonials) && testimonials.length
-      ? testimonials
-      : FALLBACK_TESTIMONIALS;
+        if (idx >= 0 && idx < base.length) {
+          base[idx] = {
+            ...base[idx],
+            ...item,
+            _id: item._id || base[idx]._id,
+            // Use Sanity image if uploaded, else keep fallback image for that slot
+            src: item.src || item.image || base[idx].src,
+            isLastItem: idx === base.length - 1,
+          };
+        } else {
+          // Extra showcase beyond the 5 fallback slots — append it
+          base.push({
+            ...item,
+            src: item.src || item.image || FALLBACK_IMAGES[sanityIdx] || fallbackImg1,
+            isLastItem: false,
+          });
+        }
+      });
+    }
+
+    return base;
+  })();
+
+
+  // Result stats — position-based merge
+  const displayResults = (() => {
+    const base = FALLBACK_RESULTS.map((r) => ({ ...r }));
+
+    if (results && Array.isArray(results) && results.length > 0) {
+      results.forEach((sanityResult, sanityIdx) => {
+        // Results don't have explicit order usually, so we map by index
+        if (sanityIdx < base.length) {
+          base[sanityIdx] = {
+            ...base[sanityIdx],
+            ...sanityResult,
+          };
+        } else {
+          base.push(sanityResult);
+        }
+      });
+    }
+
+    return base;
+  })();
+
+  // Testimonials — position-based merge: Sanity overrides only the matching slot.
+  const displayTestimonials = (() => {
+    const base = FALLBACK_TESTIMONIALS.map((t) => ({ ...t }));
+
+    if (testimonials && Array.isArray(testimonials) && testimonials.length > 0) {
+      testimonials.forEach((sanityTestimonial, sanityIdx) => {
+        const idx =
+          typeof sanityTestimonial.order === "number" ? sanityTestimonial.order - 1 : sanityIdx;
+
+        if (idx >= 0 && idx < base.length) {
+          base[idx] = {
+            ...base[idx],
+            ...sanityTestimonial,
+            _id: sanityTestimonial._id || base[idx]._id,
+          };
+        } else {
+          base.push(sanityTestimonial);
+        }
+      });
+    }
+
+    return base;
+  })();
 
   const t = displayTestimonials[activeTestimonial] || displayTestimonials[0];
 

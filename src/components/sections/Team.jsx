@@ -30,15 +30,35 @@ const FALLBACK_TEAM = [
 ];
 
 export default function Team({ team }) {
-  // ── Sanity data with fallback ──────────────────────────────────
-  // If Sanity returned data, use it — but fill missing photos with per-position fallbacks.
-  const members =
-    team && Array.isArray(team) && team.length > 0
-      ? team.map((member, index) => ({
-          ...member,
-          photo: member.photo || (FALLBACK_TEAM[index] ? FALLBACK_TEAM[index].photo : null),
-        }))
-      : FALLBACK_TEAM;
+  // ── Position-based merge: Sanity overrides only the matching slot ─
+  // Each Sanity member has an `order` field (1-based). That order maps
+  // directly to a fallback slot (order 10 → index 9). All un-overridden
+  // slots keep their hardcoded fallback so you never lose team members
+  // just because one Sanity document was published.
+  const members = (() => {
+    const base = FALLBACK_TEAM.map((m) => ({ ...m })); // clone fallbacks
+
+    if (team && Array.isArray(team) && team.length > 0) {
+      team.forEach((sanityMember) => {
+        const idx =
+          typeof sanityMember.order === "number" ? sanityMember.order - 1 : -1;
+
+        if (idx >= 0 && idx < base.length) {
+          // Override this specific slot; keep fallback photo if Sanity has none
+          base[idx] = {
+            ...base[idx],
+            ...sanityMember,
+            photo: sanityMember.photo || base[idx].photo,
+          };
+        } else {
+          // No matching slot — append as an extra member
+          base.push(sanityMember);
+        }
+      });
+    }
+
+    return base;
+  })();
 
   return (
     <section
