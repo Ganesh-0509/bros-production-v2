@@ -5,14 +5,14 @@ import {
   scaleUpVariant,
 } from "../../hooks/useReveal";
 // Local fallback images
-import teamFallback1 from "../../assets/images/SL_3.png";
-import teamFallback2 from "../../assets/images/team_mem_krithika.jpeg";
+import teamFallback1 from "../../assets/images/SL_3.webp";
+import teamFallback2 from "../../assets/images/KRITHIKA_Z_1.webp";
 import teamFallback3 from "../../assets/images/team_mem_jayaP.jpeg";
-import teamFallback4 from "../../assets/images/team_mem_3.jpeg";
-import teamFallback5 from "../../assets/images/team_mem_2.jpeg";
-import teamFallback6 from "../../assets/images/team_mem_mathan.jpeg";
-import teamFallback7 from "../../assets/images/team_mem_abdul_kani.jpeg";
-import teamFallback8 from "../../assets/images/team_mem_01.png";
+import teamFallback4 from "../../assets/images/LOKI_Z_1.webp";
+import teamFallback5 from "../../assets/images/JOEL_1.webp";
+import teamFallback6 from "../../assets/images/MATHAN_Z_1.webp";
+import teamFallback7 from "../../assets/images/team_mem_abdul_kani.webp";
+import teamFallback8 from "../../assets/images/RAFIQ_3.webp";
 import teamFallback9 from "../../assets/images/new_joinee.jpeg";
 import teamFallback10 from "../../assets/images/team_mem_selvin.jpeg";
 
