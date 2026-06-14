@@ -5,7 +5,7 @@ import {
   scaleUpVariant,
 } from "../../hooks/useReveal";
 // Local fallback images
-import teamFallback1 from "../../assets/images/SL_latest.png";
+import teamFallback1 from "../../assets/images/SL_3.png";
 import teamFallback2 from "../../assets/images/team_mem_krithika.jpeg";
 import teamFallback3 from "../../assets/images/team_mem_jayaP.jpeg";
 import teamFallback4 from "../../assets/images/team_mem_3.jpeg";

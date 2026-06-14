@@ -7,14 +7,14 @@ import shortFilm1 from "../assets/images/shortFilm1.jpg";
 import shortFilm2 from "../assets/images/shortFilm2.jpg";
 import shortFilm3 from "../assets/images/shortFilm3.jpg";
 import lakshitProfile from "../assets/images/lakshit_profile.png";
-import teamImage1 from "../assets/images/SL_latest.png";
-import teamImage2 from "../assets/images/team_mem_krithika.jpeg";
+import teamImage1 from "../assets/images/SL_3.png";
+import teamImage2 from "../assets/images/KRITHIKA_Z_1.png";
 import teamImage3 from "../assets/images/team_mem_jayaP.jpeg";
-import teamImage4 from "../assets/images/team_mem_3.jpeg";
-import teamImage5 from "../assets/images/team_mem_2.jpeg";
-import teamImage6 from "../assets/images/team_mem_mathan.jpeg";
+import teamImage4 from "../assets/images/LOKI_Z_1.png";
+import teamImage5 from "../assets/images/JOEL_1.png";
+import teamImage6 from "../assets/images/MATHAN_Z_1.png";
 import teamImage7 from "../assets/images/team_mem_abdul_kani.jpeg";
-import teamImage8 from "../assets/images/team_mem_01.png";
+import teamImage8 from "../assets/images/RAFIQ_3.png";
 import teamImage9 from "../assets/images/new_joinee.jpeg";
 import teamImage10 from "../assets/images/team_mem_selvin.jpeg";
 import brosClothingLogo from "../assets/images/bros_clothing_logo.jpeg";
@@ -125,21 +125,95 @@ export const dummyData = {
 
   // ── Team Members ─────────────────────────────────────────────────
   team: [
-    { _id: "tm-1", name: "SL SANTHOSH", role: "Business Development Executive", photo: teamImage1, instagramUrl: "https://www.instagram.com/s.l.santhosh.official/", order: 1 },
-    { _id: "tm-2", name: "KRITHIKA", role: "Chief Executive Manager", photo: teamImage2, instagramUrl: "https://www.instagram.com/kae.here/", order: 2 },
-    { _id: "tm-3", name: "JAYAPRADHA", role: "Social Media Manager", photo: teamImage3, instagramUrl: "https://www.instagram.com/ft.jayyaa/", order: 3 },
-    { _id: "tm-4", name: "LOKESH S", role: "Designer", photo: teamImage4, instagramUrl: "https://www.instagram.com/lokeshsaraladevi/", order: 4 },
-    { _id: "tm-5", name: "JOEL JEBAKUMAR P", role: "Editor", photo: teamImage5, instagramUrl: "https://www.instagram.com/jooee__5490", order: 5 },
-    { _id: "tm-6", name: "MATHAN KUMAR", role: "Editor", photo: teamImage6, instagramUrl: "https://www.instagram.com/ft_maddy_75", order: 6 },
-    { _id: "tm-7", name: "ABDUL KANI", role: "Chief Camera Man / Designer", photo: teamImage7, instagramUrl: "https://www.instagram.com/shotby.abdul/", order: 7 },
-    { _id: "tm-8", name: "RAFIQ ROSHAN", role: "Camera Man", photo: teamImage8, instagramUrl: "https://www.instagram.com/the___rrm/", order: 8 },
-    { _id: "tm-9", name: "B AARITBALA", role: "Music Director", photo: teamImage9, instagramUrl: "https://www.instagram.com/aarit.official/", order: 9 },
-    { _id: "tm-10", name: "SELVIN JUSTUS", role: "Intern", photo: teamImage10, instagramUrl: "https://www.instagram.com/selvinjustus__/", order: 10 },
+    {
+      _id: "tm-1",
+      name: "SL SANTHOSH",
+      role: "Business Development Executive",
+      photo: teamImage1,
+      instagramUrl: "https://www.instagram.com/s.l.santhosh.official/",
+      order: 1,
+    },
+    {
+      _id: "tm-2",
+      name: "KRITHIKA",
+      role: "Chief Executive Manager",
+      photo: teamImage2,
+      instagramUrl: "https://www.instagram.com/kae.here/",
+      order: 2,
+    },
+    {
+      _id: "tm-3",
+      name: "JAYAPRADHA",
+      role: "Social Media Manager",
+      photo: teamImage3,
+      instagramUrl: "https://www.instagram.com/ft.jayyaa/",
+      order: 3,
+    },
+    {
+      _id: "tm-4",
+      name: "LOKESH S",
+      role: "Designer",
+      photo: teamImage4,
+      instagramUrl: "https://www.instagram.com/lokeshsaraladevi/",
+      order: 4,
+    },
+    {
+      _id: "tm-5",
+      name: "JOEL JEBAKUMAR P",
+      role: "Editor",
+      photo: teamImage5,
+      instagramUrl: "https://www.instagram.com/jooee__5490",
+      order: 5,
+    },
+    {
+      _id: "tm-6",
+      name: "MATHAN KUMAR",
+      role: "Editor",
+      photo: teamImage6,
+      instagramUrl: "https://www.instagram.com/ft_maddy_75",
+      order: 6,
+    },
+    {
+      _id: "tm-7",
+      name: "ABDUL KANI",
+      role: "Chief Camera Man / Designer",
+      photo: teamImage7,
+      instagramUrl: "https://www.instagram.com/shotby.abdul/",
+      order: 7,
+    },
+    {
+      _id: "tm-8",
+      name: "RAFIQ ROSHAN",
+      role: "Camera Man",
+      photo: teamImage8,
+      instagramUrl: "https://www.instagram.com/the___rrm/",
+      order: 8,
+    },
+    {
+      _id: "tm-9",
+      name: "B AARITBALA",
+      role: "Music Director",
+      photo: teamImage9,
+      instagramUrl: "https://www.instagram.com/aarit.official/",
+      order: 9,
+    },
+    {
+      _id: "tm-10",
+      name: "SELVIN JUSTUS",
+      role: "Intern",
+      photo: teamImage10,
+      instagramUrl: "https://www.instagram.com/selvinjustus__/",
+      order: 10,
+    },
   ],
 
   // ── Other Services Logos ─────────────────────────────────────────
   otherServices: [
-    { _id: "os-1", serviceKey: "bros-digital-marketing", logo: brosProductionLogo },
+    {
+      _id: "os-1",
+      serviceKey: "bros-digital-marketing",
+      logo: brosProductionLogo,
+    },
     { _id: "os-2", serviceKey: "bros-clothings", logo: brosClothingLogo },
     { _id: "os-3", serviceKey: "bros-printos", logo: brosPrintora },
     { _id: "os-4", serviceKey: "bros-production", logo: brosProductionLogo },
@@ -151,23 +225,28 @@ export const dummyData = {
       _id: "p1",
       title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
       category: "Short Film",
-      description: "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
+      description:
+        "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
       thumbnail: shortFilm1,
       videoUrl: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
     },
     {
       _id: "p2",
-      title: "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
+      title:
+        "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
       category: "Short Film",
-      description: "A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
+      description:
+        "A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
       thumbnail: shortFilm2,
       videoUrl: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
     },
     {
       _id: "p3",
-      title: "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
+      title:
+        "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
       category: "Short Film",
-      description: "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
+      description:
+        "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
       thumbnail: shortFilm3,
       videoUrl: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
     },
@@ -179,7 +258,8 @@ export const dummyData = {
       _id: "ms-1",
       title: "Client: Kaviyin Kural",
       image: img1,
-      description: "We delivered a comprehensive branding and compliance suite for Kaviyin Kural, merging mission-driven content with robust legal safeguards. Our team crafted a brand narrative centered on 'Motivation and Devotion,' while simultaneously providing specialized legal advising to protect intellectual property and ensure regulatory compliance within the digital space.",
+      description:
+        "We delivered a comprehensive branding and compliance suite for Kaviyin Kural, merging mission-driven content with robust legal safeguards. Our team crafted a brand narrative centered on 'Motivation and Devotion,' while simultaneously providing specialized legal advising to protect intellectual property and ensure regulatory compliance within the digital space.",
       results: [],
       order: 1,
     },
@@ -187,7 +267,8 @@ export const dummyData = {
       _id: "ms-2",
       title: "Client: Sudha's Beauty Buzz",
       image: img2,
-      description: "We developed and executed a digital content strategy for Sudha's Beauty Buzz Academy, aligning creative production with the brand's core values of Precision, Artistry, and Professional Certification. Through premium storytelling and skill-focused content, we strengthened the academy's online presence.",
+      description:
+        "We developed and executed a digital content strategy for Sudha's Beauty Buzz Academy, aligning creative production with the brand's core values of Precision, Artistry, and Professional Certification. Through premium storytelling and skill-focused content, we strengthened the academy's online presence.",
       results: [],
       order: 2,
     },
@@ -195,7 +276,8 @@ export const dummyData = {
       _id: "ms-3",
       title: "Client: Life Fitness Studio",
       image: img4,
-      description: "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a full-scale growth strategy to elevate the brand's market presence. By aligning 'Start Living' messaging with targeted performance marketing, we successfully bridged the gap between fitness lifestyle storytelling and lead generation.",
+      description:
+        "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a full-scale growth strategy to elevate the brand's market presence. By aligning 'Start Living' messaging with targeted performance marketing, we successfully bridged the gap between fitness lifestyle storytelling and lead generation.",
       results: [],
       order: 3,
     },
@@ -203,7 +285,8 @@ export const dummyData = {
       _id: "ms-4",
       title: "Client: Dinerz Den",
       image: img5,
-      description: "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it's architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
+      description:
+        "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it's architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
       results: [],
       order: 4,
     },
@@ -211,7 +294,8 @@ export const dummyData = {
       _id: "ms-5",
       title: "Client: Rangaram",
       image: img6,
-      description: "We provided an integrated solution for Rangaram, blending high-level account strategy with creative content production. By centering the narrative on the brand's core pillars — Pure, Healthy, and Tasty — we developed a cohesive digital voice that bridges the gap between business objectives and consumer trust.",
+      description:
+        "We provided an integrated solution for Rangaram, blending high-level account strategy with creative content production. By centering the narrative on the brand's core pillars — Pure, Healthy, and Tasty — we developed a cohesive digital voice that bridges the gap between business objectives and consumer trust.",
       results: [],
       order: 5,
     },
@@ -242,7 +326,7 @@ export const dummyData = {
       role: "Founder",
       company: "Kaviyin Kural",
       quote:
-        "Working with Bros Production was a great experience. Even though they are a young and growing team, their dedication, creativity, and commitment to delivering quality work really stood out. What I appreciated most was their friendly and approachable nature—they made the entire process comfortable and collaborative rather than feeling like a typical client-agency relationship.",
+        "Working with Bros Production was a great experience. Even though they are a young and growing team, their dedication, creativity, and commitment to delivering quality work really stood out. What I appreciated most was their friendly and approachable nature—they made the entire process comfortable and collaborative rather than feeling like a typical client-agency relationship.The team was always open to ideas, quick to respond, and genuinely invested in helping me grow. Their enthusiasm and willingness to learn and adapt are some of their biggest strengths.As they continue to grow, adding more detailed performance insights and analytics reports could make their service even stronger. Overall, it was a positive experience, and I look forward to seeing Bros Production achieve even greater success in the future.",
       rating: 5,
     },
     {

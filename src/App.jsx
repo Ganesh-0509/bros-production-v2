@@ -258,7 +258,6 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home content={content} />} />
-        <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/production" element={<ServicePage customSlug="bros-production" />} />
         <Route path="/printora" element={<PrintoraPage />} />
         <Route path="/clothing" element={<ClothingPage />} />
