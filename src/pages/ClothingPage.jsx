@@ -136,82 +136,51 @@ function ImageGrid({ title, images }) {
   );
 }
 
+// ── Helper: resolve Sanity image ref → URL ─────────────────────────
+function resolveImageArray(arr, fallback) {
+  if (!Array.isArray(arr) || arr.length === 0) return fallback;
+  const resolved = arr
+    .map((it) => {
+      if (typeof it === "string") return it;
+      if (it?.asset?._ref) {
+        try { return urlFor(it).url(); } catch { return null; }
+      }
+      if (it?.asset?.url) return it.asset.url;
+      return null;
+    })
+    .filter(Boolean);
+  return resolved.length > 0 ? resolved : fallback;
+}
+
 export default function ClothingPage() {
-  const [clothing, setClothing] = useState(null);
-  const [bgVideoUrl, setBgVideoUrl] = useState(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
+
+  // ── State initialised with hardcoded fallbacks ──────────────────
+  const [jerseysResolved, setJerseys]  = useState([jersey1, jersey2, jersey3]);
+  const [shirtsResolved,  setShirts]   = useState([shirt1, shirt2, shirt3]);
+  const [jeansResolved,   setJeans]    = useState([jeans1, jeans2, jeans3]);
+  const [shoesResolved,   setShoes]    = useState([shoe1, shoe2, shoe3]);
+  const [watchesResolved, setWatches]  = useState([watch1, watch2, watch3]);
 
   useEffect(() => {
     let mounted = true;
 
-    async function load() {
-      try {
-        const res = await sanityClient.fetch(QUERIES.clothing);
-        if (!mounted) return;
-        setClothing(res || null);
+    sanityClient
+      .fetch(QUERIES.clothing)
+      .then((res) => {
+        if (!mounted || !res) return;
+        setJerseys(resolveImageArray(res.jerseys,  [jersey1, jersey2, jersey3]));
+        setShirts (resolveImageArray(res.shirts,   [shirt1,  shirt2,  shirt3]));
+        setJeans  (resolveImageArray(res.jeans,    [jeans1,  jeans2,  jeans3]));
+        setShoes  (resolveImageArray(res.shoes,    [shoe1,   shoe2,   shoe3]));
+        setWatches(resolveImageArray(res.watches,  [watch1,  watch2,  watch3]));
+      })
+      .catch(() => { /* silently use hardcoded fallbacks */ });
 
-        const videoField = res?.backgroundVideo;
-        let resolvedVideo = null;
-        if (typeof videoField === "string" && videoField.length) {
-          resolvedVideo = videoField;
-        } else if (videoField?.asset?.url) {
-          resolvedVideo = videoField.asset.url;
-        }
-        setBgVideoUrl(resolvedVideo);
-      } catch (err) {
-        console.warn("Clothing fetch failed:", err);
-      }
-    }
-
-    load();
-    return () => (mounted = false);
+    return () => { mounted = false; };
   }, []);
 
-  const jerseys =
-    (Array.isArray(clothing?.categories)
-      ? clothing.categories.find((c) => /jersey/i.test(c.title))?.images || null
-      : null) || [jersey1, jersey2, jersey3];
-
-  const shirts =
-    (Array.isArray(clothing?.categories)
-      ? clothing.categories.find((c) => /shirt/i.test(c.title))?.images || null
-      : null) || [shirt1, shirt2, shirt3];
-
-  const shoes =
-    (Array.isArray(clothing?.categories)
-      ? clothing.categories.find((c) => /shoe|sneaker|boot/i.test(c.title))?.images || null
-      : null) || [shoe1, shoe2, shoe3];
-
-  const watches =
-    (Array.isArray(clothing?.categories)
-      ? clothing.categories.find((c) => /watch/i.test(c.title))?.images || null
-      : null) || [watch1, watch2, watch3];
-
-  const jeans =
-    (Array.isArray(clothing?.categories)
-      ? clothing.categories.find((c) => /jean|denim/i.test(c.title))?.images || null
-      : null) || [jeans1, jeans2, jeans3];
-
-  const resolveIfAsset = (arr) => {
-    if (!Array.isArray(arr)) return arr;
-    return arr
-      .map((it) => {
-        if (typeof it === "string") return it;
-        if (it?.asset?._ref) {
-          try { return urlFor(it).url(); } catch { return null; }
-        }
-        return it?.url || null;
-      })
-      .filter(Boolean);
-  };
-
-  const jerseysResolved = resolveIfAsset(jerseys);
-  const shirtsResolved  = resolveIfAsset(shirts);
-  const jeansResolved   = resolveIfAsset(jeans);
-  const shoesResolved   = resolveIfAsset(shoes);
-  const watchesResolved = resolveIfAsset(watches);
-
-  const finalBgVideo = bgVideoUrl || localBgVideo || null;
+  const finalBgVideo = localBgVideo;
 
   return (
     <div className="video-page">

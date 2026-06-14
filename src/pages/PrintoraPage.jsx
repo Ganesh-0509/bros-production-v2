@@ -122,57 +122,43 @@ function ImageGrid({ title, images }) {
   );
 }
 
+// ── Helper: resolve Sanity image array → URL array ──────────────
+function resolveImageArray(arr, fallback) {
+  if (!Array.isArray(arr) || arr.length === 0) return fallback;
+  const resolved = arr
+    .map((it) => {
+      if (typeof it === "string") return it;
+      if (it?.asset?._ref) {
+        try { return urlFor(it).url(); } catch { return null; }
+      }
+      if (it?.asset?.url) return it.asset.url;
+      return null;
+    })
+    .filter(Boolean);
+  return resolved.length > 0 ? resolved : fallback;
+}
+
 export default function PrintoraPage() {
-  const [printora, setPrintora] = useState(null);
-  const [bgVideoUrl, setBgVideoUrl] = useState(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
+
+  // ── State initialised with hardcoded fallbacks ──────────────────
+  const [imagesResolved, setImages] = useState([bros_printora1, bros_printora2, bros_printora3]);
 
   useEffect(() => {
     let mounted = true;
 
-    async function load() {
-      try {
-        const res = await sanityClient.fetch(QUERIES.printora || QUERIES.clothing);
-        if (!mounted) return;
-        setPrintora(res || null);
+    sanityClient
+      .fetch(QUERIES.printora)
+      .then((res) => {
+        if (!mounted || !res) return;
+        setImages(resolveImageArray(res.featuredImages, [bros_printora1, bros_printora2, bros_printora3]));
+      })
+      .catch(() => { /* silently use hardcoded fallbacks */ });
 
-        const videoField = res?.backgroundVideo;
-        let resolvedVideo = null;
-        if (typeof videoField === "string" && videoField.length) {
-          resolvedVideo = videoField;
-        } else if (videoField?.asset?.url) {
-          resolvedVideo = videoField.asset.url;
-        }
-        setBgVideoUrl(resolvedVideo);
-      } catch (err) {
-        console.warn("Printora fetch failed:", err);
-      }
-    }
-
-    load();
-    return () => (mounted = false);
+    return () => { mounted = false; };
   }, []);
 
-  const printoraImages =
-    (Array.isArray(printora?.categories)
-      ? printora.categories[0]?.images || null
-      : null) || [bros_printora1, bros_printora2, bros_printora3];
-
-  const resolveIfAsset = (arr) => {
-    if (!Array.isArray(arr)) return arr;
-    return arr
-      .map((it) => {
-        if (typeof it === "string") return it;
-        if (it?.asset?._ref) {
-          try { return urlFor(it).url(); } catch { return null; }
-        }
-        return it?.url || null;
-      })
-      .filter(Boolean);
-  };
-
-  const imagesResolved = resolveIfAsset(printoraImages);
-  const finalBgVideo = bgVideoUrl || localBgVideo || null;
+  const finalBgVideo = localBgVideo;
 
   return (
     <div className="video-page">

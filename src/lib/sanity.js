@@ -2,7 +2,7 @@ import { createClient } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 
 export const sanityClient = createClient({
-  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || "8isusfkd",
+  projectId: import.meta.env.VITE_SANITY_PROJECT_ID || "wmwldhze",
   dataset: import.meta.env.VITE_SANITY_DATASET || "production",
   useCdn: import.meta.env.DEV ? false : true,
   apiVersion: "2024-01-01",
@@ -68,14 +68,20 @@ export const QUERIES = {
     tags
   }`,
 
-  // Marketing showcases — work images and hover descriptions
+  // Marketing showcases — work images, insta url, and hover descriptions
   marketingShowcases: `*[_type == "marketingShowcase"] | order(order asc){
     _id,
     title,
     description,
     results[],
     image,
+    instagramUrl,
     order
+  }`,
+
+  // Marketing collaboration images — singleton
+  marketingCollaborations: `*[_type == "marketingCollaboration" && _id in ["siteMarketingCollaboration", "drafts.siteMarketingCollaboration"]][0]{
+    images[]{ ..., asset-> }
   }`,
 
   // Client reviews / testimonials
@@ -87,5 +93,24 @@ export const QUERIES = {
     quote,
     rating,
     order
+  }`,
+
+  // ── Clothing page — singleton ──────────────────────────────────
+  clothing: `*[_type == "clothing" && _id in ["siteClothing", "drafts.siteClothing"]][0]{
+    jerseys[]{ ..., asset-> },
+    shirts[]{ ..., asset-> },
+    jeans[]{ ..., asset-> },
+    shoes[]{ ..., asset-> },
+    watches[]{ ..., asset-> }
+  }`,
+
+  // ── Printora page — singleton ──────────────────────────────────
+  printora: `*[_type == "printora" && _id in ["sitePrintora", "drafts.sitePrintora"]][0]{
+    featuredImages[]{ ..., asset-> }
+  }`,
+
+  // ── Production posters — singleton ────────────────────────────
+  productionPosters: `*[_type == "productionPosters" && _id in ["siteProductionPosters", "drafts.siteProductionPosters"]][0]{
+    posters[]{ ..., asset-> }
   }`,
 };

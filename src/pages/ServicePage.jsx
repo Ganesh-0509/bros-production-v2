@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Contact from "../components/sections/Contact";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
-import { sanityClient, urlFor } from "../lib/sanity";
+import { sanityClient, urlFor, QUERIES } from "../lib/sanity";
 import { FaPlay } from "react-icons/fa";
 import prodVideoHardcoded from "../assets/videos/bros_prod_landing_animation.mp4";
 import ClothingPage from "./ClothingPage";
@@ -135,27 +135,21 @@ export default function ServicePage() {
   const [productions, setProductions] = useState(
     slug === "bros-production" ? DEFAULT_PRODUCTIONS : [],
   );
+  const [posters, setPosters] = useState(PRODUCTION_POSTERS);
 
-  // Fetch video background for Bros Production page
+  // Fetch video background + productions + posters for Bros Production page
   useEffect(() => {
     if (slug === "bros-production") {
-      // Fetch first production with background video from Sanity
+      // Video background
       sanityClient
-        .fetch(
-          `*[_type == "production" && backgroundVideo != null][0]{
-            backgroundVideo
-          }`,
-        )
+        .fetch(`*[_type == "production" && backgroundVideo != null][0]{ backgroundVideo }`)
         .then((data) => {
           const sanityUrl = getSanityFileUrl(data?.backgroundVideo);
           setVideoUrl(sanityUrl || prodVideoHardcoded);
         })
-        .catch(() => {
-          // If Sanity fetch fails, use hardcoded video
-          setVideoUrl(prodVideoHardcoded);
-        });
+        .catch(() => setVideoUrl(prodVideoHardcoded));
 
-      // Fetch all productions from Sanity
+      // Productions grid
       sanityClient
         .fetch(
           `*[_type == "production"] | order(publishedAt desc){
@@ -169,7 +163,6 @@ export default function ServicePage() {
           }`,
         )
         .then((data) => {
-          // Map thumbnail images and use provided link
           const mapped = data.map((item) => ({
             ...item,
             thumbnail: item.thumbnail ? urlFor(item.thumbnail).url() : null,
@@ -178,6 +171,26 @@ export default function ServicePage() {
           setProductions(mapped.length > 0 ? mapped : DEFAULT_PRODUCTIONS);
         })
         .catch(() => setProductions(DEFAULT_PRODUCTIONS));
+
+      // Production posters
+      sanityClient
+        .fetch(QUERIES.productionPosters)
+        .then((res) => {
+          if (!Array.isArray(res?.posters) || res.posters.length === 0) return;
+          const mapped = res.posters
+            .map((img, i) => {
+              let imageUrl = null;
+              if (img?.asset?._ref) {
+                try { imageUrl = urlFor(img).url(); } catch { imageUrl = null; }
+              } else if (img?.asset?.url) {
+                imageUrl = img.asset.url;
+              }
+              return imageUrl ? { id: `sanity-poster-${i}`, image: imageUrl, title: `Poster ${i + 1}` } : null;
+            })
+            .filter(Boolean);
+          if (mapped.length > 0) setPosters(mapped);
+        })
+        .catch(() => { /* silently use PRODUCTION_POSTERS fallback */ });
     }
   }, [slug]);
 
@@ -294,7 +307,7 @@ export default function ServicePage() {
                 </motion.h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {PRODUCTION_POSTERS.map((poster, index) => (
+                  {posters.map((poster, index) => (
                     <PosterCard key={poster.id} poster={poster} index={index} />
                   ))}
                 </div>

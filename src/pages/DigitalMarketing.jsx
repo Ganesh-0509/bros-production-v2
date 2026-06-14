@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
 import Contact from "../components/sections/Contact";
 import { FaInstagram } from "react-icons/fa";
+import { sanityClient, QUERIES, urlFor } from "../lib/sanity";
 
 import dm1 from "../assets/images/sudhas_DM1.png";
 import dm2 from "../assets/images/sudhas_DM2.png";
@@ -16,33 +17,45 @@ import dm11 from "../assets/images/collab_img_DM2.jpg";
 
 import localBgVideo from "../assets/videos/bros_digital_marketing_anim.mp4";
 
+// ─── Hardcoded fallback data ──────────────────────────────────────
+const FALLBACK_FEATURED = [
+  { src: dm1, insta: "https://www.instagram.com/kaviyin.kural/" },
+  { src: dm2, insta: "https://www.instagram.com/sudhas_beauty_buzz_academy/" },
+  { src: dm4, insta: "https://www.instagram.com/lifefitnessstudio.mogapair/" },
+  { src: dm6, insta: "https://www.instagram.com/rangaramfoods/" },
+  { src: dm9, insta: "https://www.instagram.com/dinerzden/" },
+];
+
+const FALLBACK_COLLAB = [
+  { src: dm7 },
+  { src: dm8 },
+  { src: dm10 },
+  { src: dm11 },
+];
+
 const DEFAULT_PALETTE_STYLE = {
   background: "linear-gradient(180deg,#111827,#0f172a)",
 };
 
-/* ─── Service labels to display on cards ─── */
-const SERVICE_LABELS = [
-  "Social Media Management",
-  "Brand Identity & Strategy",
-  "Content Creation",
-  "Performance Marketing",
-];
+// ─── Helper: resolve Sanity image ref → URL ───────────────────────
+function resolveImageUrl(imgObj) {
+  if (!imgObj) return null;
+  if (typeof imgObj === "string") return imgObj;
+  if (imgObj?.asset?._ref) {
+    try { return urlFor(imgObj).url(); } catch { return null; }
+  }
+  if (imgObj?.asset?.url) return imgObj.asset.url;
+  return null;
+}
 
-function ImageGrid({ images, collaboration = false}) {
+// ─── ImageGrid ────────────────────────────────────────────────────
+function ImageGrid({ images, collaboration = false }) {
   const scrollToContact = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <section className="mb-20">
-      {/* <div className="flex items-center gap-3 mb-6">
-        <div className="gold-line" />
-        <span className="section-label">Our Work</span>
-      </div> */}
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {images.map((item, idx) => (
           <div
@@ -60,7 +73,7 @@ function ImageGrid({ images, collaboration = false}) {
             <div className="aspect-square overflow-hidden flex items-center justify-center p-4 bg-cinema-dark">
               <img
                 src={item.src}
-                alt={item.label}
+                alt={item.label || ""}
                 className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
               />
             </div>
@@ -80,9 +93,7 @@ function ImageGrid({ images, collaboration = false}) {
             {/* Bottom Content */}
             {!collaboration && (
               <div className="absolute bottom-4 left-4 right-4 flex gap-2">
-                <p className="text-sm text-cinema-muted">
-                  Click to view Client's
-                </p>
+                <p className="text-sm text-cinema-muted">Click to view Client's</p>
                 <span className="text-pink-400 text-xl inline">
                   <FaInstagram />
                 </span>
@@ -110,26 +121,46 @@ function ImageGrid({ images, collaboration = false}) {
 export default function DigitalMarketing() {
   const [videoLoaded, setVideoLoaded] = useState(false);
 
-  const images = [
-    { src: dm1, insta: "https://www.instagram.com/kaviyin.kural/" },
-    {
-      src: dm2,
-      insta: "https://www.instagram.com/sudhas_beauty_buzz_academy/",
-    },
-    {
-      src: dm4,
-      insta: "https://www.instagram.com/lifefitnessstudio.mogapair/",
-    },
-    { src: dm6, insta: "https://www.instagram.com/rangaramfoods/" },
-    { src: dm9, insta: "https://www.instagram.com/dinerzden/" },
-  ];
+  // ── State initialised with hardcoded fallbacks ─────────────────
+  const [featuredImages, setFeaturedImages] = useState(FALLBACK_FEATURED);
+  const [collabImages, setCollabImages]     = useState(FALLBACK_COLLAB);
 
-  const collaborationImages = [
-    { src: dm7 },
-    { src: dm8 },
-    { src: dm10 },
-    { src: dm11 },
-  ];
+  useEffect(() => {
+    let mounted = true;
+
+    // Fetch featured work (marketingShowcases with instagramUrl)
+    sanityClient
+      .fetch(QUERIES.marketingShowcases)
+      .then((data) => {
+        if (!mounted || !Array.isArray(data) || data.length === 0) return;
+        const mapped = data
+          .map((item) => {
+            const src = resolveImageUrl(item.image);
+            if (!src) return null;
+            return { src, insta: item.instagramUrl || null, label: item.title };
+          })
+          .filter(Boolean);
+        if (mapped.length > 0) setFeaturedImages(mapped);
+      })
+      .catch(() => {/* silently use fallback */});
+
+    // Fetch collaboration images
+    sanityClient
+      .fetch(QUERIES.marketingCollaborations)
+      .then((data) => {
+        if (!mounted || !Array.isArray(data?.images) || data.images.length === 0) return;
+        const mapped = data.images
+          .map((img) => {
+            const src = resolveImageUrl(img);
+            return src ? { src } : null;
+          })
+          .filter(Boolean);
+        if (mapped.length > 0) setCollabImages(mapped);
+      })
+      .catch(() => {/* silently use fallback */});
+
+    return () => { mounted = false; };
+  }, []);
 
   return (
     <div className="video-page">
@@ -149,15 +180,12 @@ export default function DigitalMarketing() {
           }`}
         />
 
-        {/* Fallback background if video hasn't loaded */}
         {!videoLoaded && (
           <div className="absolute inset-0" style={DEFAULT_PALETTE_STYLE} />
         )}
 
-        {/* Overlay */}
         <div className="hero-overlay absolute inset-0 bg-gradient-to-b from-cinema-black/50 via-cinema-black/70 to-cinema-black" />
 
-        {/* Hero Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 text-center">
           <div className="flex items-center justify-center gap-3 mb-5">
             <div className="gold-line" />
@@ -172,13 +200,10 @@ export default function DigitalMarketing() {
             and data-driven performance marketing that delivers real results.
           </p>
 
-          {/* CTA */}
           <button
-            onClick={() => {
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
+            onClick={() =>
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
             className="mt-8 inline-flex items-center gap-2 px-6 py-3 border border-cinema-gold text-cinema-gold font-mono text-sm uppercase tracking-cinematic hover:bg-cinema-gold hover:text-cinema-black transition-all duration-300"
           >
             Get in Touch <span>→</span>
@@ -198,26 +223,10 @@ export default function DigitalMarketing() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {[
-              {
-                icon: "📱",
-                title: "Social Media",
-                desc: "Strategic content calendars and community management across all major platforms.",
-              },
-              {
-                icon: "🎯",
-                title: "Performance Ads",
-                desc: "Data-driven paid campaigns on Meta, Google & YouTube that maximise ROI.",
-              },
-              {
-                icon: "✍️",
-                title: "Content Creation",
-                desc: "High-quality visuals, reels, and copy tailored to your brand voice.",
-              },
-              {
-                icon: "📊",
-                title: "Analytics & SEO",
-                desc: "In-depth reporting, insights and search optimisation to grow your reach.",
-              },
+              { icon: "📱", title: "Social Media", desc: "Strategic content calendars and community management across all major platforms." },
+              { icon: "🎯", title: "Performance Ads", desc: "Data-driven paid campaigns on Meta, Google & YouTube that maximise ROI." },
+              { icon: "✍️", title: "Content Creation", desc: "High-quality visuals, reels, and copy tailored to your brand voice." },
+              { icon: "📊", title: "Analytics & SEO", desc: "In-depth reporting, insights and search optimisation to grow your reach." },
             ].map((s, i) => (
               <motion.div
                 key={i}
@@ -228,9 +237,7 @@ export default function DigitalMarketing() {
                 <h3 className="text-cinema-cream font-display text-lg mb-2 group-hover:text-cinema-gold transition-colors duration-300">
                   {s.title}
                 </h3>
-                <p className="text-cinema-muted text-sm leading-relaxed">
-                  {s.desc}
-                </p>
+                <p className="text-cinema-muted text-sm leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -259,12 +266,11 @@ export default function DigitalMarketing() {
             </motion.h2>
 
             <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
-              Click any card to discuss how we can craft a similar strategy for
-              your brand.
+              Click any card to discuss how we can craft a similar strategy for your brand.
             </motion.p>
           </motion.div>
 
-          <ImageGrid images={images} />
+          <ImageGrid images={featuredImages} />
 
           {/* ── Collaborations Section ── */}
           <div className="mt-24">
@@ -282,19 +288,16 @@ export default function DigitalMarketing() {
 
               <motion.h2 variants={fadeUpVariant} className="section-title">
                 Brand{" "}
-                <em className="text-gradient-gold not-italic">
-                  Collaborations
-                </em>
+                <em className="text-gradient-gold not-italic">Collaborations</em>
               </motion.h2>
 
               <motion.p variants={fadeUpVariant} className="text-cinema-muted mt-4 max-w-xl">
-                Strategic partnerships, creative campaigns, and collaborative
-                projects that helped brands reach wider audiences and create
-                lasting impact.
+                Strategic partnerships, creative campaigns, and collaborative projects
+                that helped brands reach wider audiences and create lasting impact.
               </motion.p>
             </motion.div>
 
-            <ImageGrid images={collaborationImages} collaboration={true} />
+            <ImageGrid images={collabImages} collaboration={true} />
           </div>
         </div>
       </section>

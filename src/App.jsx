@@ -25,56 +25,56 @@ const buildImageUrl = (source) => (source ? urlFor(source).url() : null);
 const mapHero = (hero) =>
   hero
     ? {
-        line1: hero.line1 || null,
-        line2: hero.line2 || null,
-        tagline: hero.tagline || null,
-      }
+      line1: hero.line1 || null,
+      line2: hero.line2 || null,
+      tagline: hero.tagline || null,
+    }
     : null;
 
 const mapAbout = (about) =>
   about
     ? {
-        ...about,
-        founderImage: about.founderImage
-          ? buildImageUrl(about.founderImage)
-          : null,
-      }
+      ...about,
+      founderImage: about.founderImage
+        ? buildImageUrl(about.founderImage)
+        : null,
+    }
     : null;
 
 const mapProduction = (item) =>
   item
     ? {
-        ...item,
-        // Sanity stores it as `videoUrl`; component uses `link`
-        link: item.videoUrl || item.link || null,
-        thumbnail: item.thumbnail ? buildImageUrl(item.thumbnail) : null,
-      }
+      ...item,
+      // Sanity stores it as `videoUrl`; component uses `link`
+      link: item.videoUrl || item.link || null,
+      thumbnail: item.thumbnail ? buildImageUrl(item.thumbnail) : null,
+    }
     : item;
 
 const mapTeamMember = (member) =>
   member
     ? {
-        ...member,
-        photo: member.photo ? buildImageUrl(member.photo) : null,
-      }
+      ...member,
+      photo: member.photo ? buildImageUrl(member.photo) : null,
+    }
     : member;
 
 const mapOtherService = (svc) =>
   svc
     ? {
-        ...svc,
-        logo: svc.logo ? buildImageUrl(svc.logo) : null,
-      }
+      ...svc,
+      logo: svc.logo ? buildImageUrl(svc.logo) : null,
+    }
     : svc;
 
 const mapMarketingShowcase = (item) =>
   item
     ? {
-        ...item,
-        image: item.image ? buildImageUrl(item.image) : null,
-        // `src` alias so Marketing.jsx displayImages can use either key
-        src: item.image ? buildImageUrl(item.image) : null,
-      }
+      ...item,
+      image: item.image ? buildImageUrl(item.image) : null,
+      // `src` alias so Marketing.jsx displayImages can use either key
+      src: item.image ? buildImageUrl(item.image) : null,
+    }
     : item;
 
 // Flatten result stats from all marketing showcases
@@ -157,40 +157,40 @@ export default function App() {
       // ── FAQs ──────────────────────────────────────────────────
       const faqs =
         faqsRes.status === "fulfilled" &&
-        Array.isArray(faqsRes.value) &&
-        faqsRes.value.length
+          Array.isArray(faqsRes.value) &&
+          faqsRes.value.length
           ? faqsRes.value
           : null;
 
       // ── Team ──────────────────────────────────────────────────
       const team =
         teamRes.status === "fulfilled" &&
-        Array.isArray(teamRes.value) &&
-        teamRes.value.length
+          Array.isArray(teamRes.value) &&
+          teamRes.value.length
           ? teamRes.value.map(mapTeamMember)
           : null;
 
       // ── Other Services ────────────────────────────────────────
       const otherServices =
         otherServicesRes.status === "fulfilled" &&
-        Array.isArray(otherServicesRes.value) &&
-        otherServicesRes.value.length
+          Array.isArray(otherServicesRes.value) &&
+          otherServicesRes.value.length
           ? otherServicesRes.value.map(mapOtherService)
           : null;
 
       // ── Productions ───────────────────────────────────────────
       const productions =
         productionsRes.status === "fulfilled" &&
-        Array.isArray(productionsRes.value) &&
-        productionsRes.value.length
+          Array.isArray(productionsRes.value) &&
+          productionsRes.value.length
           ? productionsRes.value.map(mapProduction)
           : null;
 
       // ── Marketing Showcases ───────────────────────────────────
       const marketingShowcases =
         marketingRes.status === "fulfilled" &&
-        Array.isArray(marketingRes.value) &&
-        marketingRes.value.length
+          Array.isArray(marketingRes.value) &&
+          marketingRes.value.length
           ? marketingRes.value.map(mapMarketingShowcase)
           : null;
 
@@ -202,8 +202,8 @@ export default function App() {
       // ── Testimonials ──────────────────────────────────────────
       const testimonials =
         testimonialsRes.status === "fulfilled" &&
-        Array.isArray(testimonialsRes.value) &&
-        testimonialsRes.value.length
+          Array.isArray(testimonialsRes.value) &&
+          testimonialsRes.value.length
           ? testimonialsRes.value
           : null;
 
@@ -258,7 +258,7 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home content={content} />} />
-        <Route path="/services/:slug" element={<ServicePage />} />
+        <Route path="/production" element={<ServicePage />} />
         <Route path="/printora" element={<PrintoraPage />} />
         <Route path="/clothing" element={<ClothingPage />} />
         <Route path="/digital-marketing" element={<DigitalMarketing />} />
