@@ -19,6 +19,7 @@ import DigitalMarketing from "./pages/DigitalMarketing";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
 
+
 // ─── Image URL helpers ───────────────────────────────────────────
 const buildImageUrl = (source) => (source ? urlFor(source).url() : null);
 
