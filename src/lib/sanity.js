@@ -17,20 +17,57 @@ export function urlFor(source) {
 // ─── GROQ Queries ────────────────────────────────────────────────
 
 export const QUERIES = {
-  // Hero section — singleton doc with fixed ID "siteHero"
-  hero: `*[_type == "hero" && _id in ["siteHero", "drafts.siteHero"]][0]{
-    line1,
-    line2,
-    tagline
-  }`,
+  // Hero section — singleton doc with fixed ID "siteHomeHero"
+  hero: `coalesce(
+    *[_type == "hero" && _id == "drafts.siteHomeHero"][0]{
+      line1,
+      line2,
+      tagline
+    },
+    *[_type == "hero" && _id == "siteHomeHero"][0]{
+      line1,
+      line2,
+      tagline
+    },
+    *[_type == "hero" && _id == "drafts.siteHero"][0]{
+      line1,
+      line2,
+      tagline
+    },
+    *[_type == "hero" && _id == "siteHero"][0]{
+      line1,
+      line2,
+      tagline
+    }
+  )`,
 
-  // About section — singleton doc with fixed ID "siteAbout"
-  about: `*[_type == "about" && _id in ["siteAbout", "drafts.siteAbout"]][0]{
-    founderImage,
-    stats[]{ value, label },
-    subtitle,
-    founderBio
-  }`,
+  // About section — singleton doc with fixed ID "siteHomeAbout"
+  about: `coalesce(
+    *[_type == "about" && _id == "drafts.siteHomeAbout"][0]{
+      founderImage,
+      stats[]{ value, label },
+      subtitle,
+      founderBio
+    },
+    *[_type == "about" && _id == "siteHomeAbout"][0]{
+      founderImage,
+      stats[]{ value, label },
+      subtitle,
+      founderBio
+    },
+    *[_type == "about" && _id == "drafts.siteAbout"][0]{
+      founderImage,
+      stats[]{ value, label },
+      subtitle,
+      founderBio
+    },
+    *[_type == "about" && _id == "siteAbout"][0]{
+      founderImage,
+      stats[]{ value, label },
+      subtitle,
+      founderBio
+    }
+  )`,
 
   // FAQ — all items ordered by display order
   faqs: `*[_type == "faq"] | order(order asc){
