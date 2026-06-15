@@ -94,8 +94,20 @@ export const QUERIES = {
     logo
   }`,
 
-  // Production works — newest first
+  // Production works — ALL items for the /production dedicated page
   productions: `*[_type == "production"] | order(publishedAt desc){
+    _id,
+    title,
+    category,
+    description,
+    thumbnail,
+    videoUrl,
+    tags,
+    showOnHomePage
+  }`,
+
+  // Production works — only items flagged for the home page
+  homeProductions: `*[_type == "production" && showOnHomePage == true] | order(publishedAt desc){
     _id,
     title,
     category,
@@ -105,8 +117,20 @@ export const QUERIES = {
     tags
   }`,
 
-  // Marketing showcases — work images, insta url, and hover descriptions
+  // Marketing showcases — ALL items for the /digital-marketing dedicated page
   marketingShowcases: `*[_type == "marketingShowcase"] | order(order asc){
+    _id,
+    title,
+    description,
+    results[],
+    image,
+    instagramUrl,
+    order,
+    showOnHomePage
+  }`,
+
+  // Marketing showcases — only items flagged for the home page
+  homeMarketingShowcases: `*[_type == "marketingShowcase" && showOnHomePage == true] | order(order asc){
     _id,
     title,
     description,
@@ -117,9 +141,14 @@ export const QUERIES = {
   }`,
 
   // Marketing collaboration images — singleton
-  marketingCollaborations: `*[_type == "marketingCollaboration" && _id in ["siteMarketingCollaboration", "drafts.siteMarketingCollaboration"]][0]{
-    images[]{ ..., asset-> }
-  }`,
+  marketingCollaborations: `coalesce(
+    *[_type == "marketingCollaboration" && _id == "drafts.siteMarketingCollaboration"][0]{
+      images[]{ ..., asset-> }
+    },
+    *[_type == "marketingCollaboration" && _id == "siteMarketingCollaboration"][0]{
+      images[]{ ..., asset-> }
+    }
+  )`,
 
   // Client reviews / testimonials
   testimonials: `*[_type == "testimonial"] | order(order asc){
@@ -133,21 +162,40 @@ export const QUERIES = {
   }`,
 
   // ── Clothing page — singleton ──────────────────────────────────
-  clothing: `*[_type == "clothing" && _id in ["siteClothing", "drafts.siteClothing"]][0]{
-    jerseys[]{ ..., asset-> },
-    shirts[]{ ..., asset-> },
-    jeans[]{ ..., asset-> },
-    shoes[]{ ..., asset-> },
-    watches[]{ ..., asset-> }
-  }`,
+  clothing: `coalesce(
+    *[_type == "clothing" && _id == "drafts.siteClothing"][0]{
+      jerseys[]{ ..., asset-> },
+      shirts[]{ ..., asset-> },
+      jeans[]{ ..., asset-> },
+      shoes[]{ ..., asset-> },
+      watches[]{ ..., asset-> }
+    },
+    *[_type == "clothing" && _id == "siteClothing"][0]{
+      jerseys[]{ ..., asset-> },
+      shirts[]{ ..., asset-> },
+      jeans[]{ ..., asset-> },
+      shoes[]{ ..., asset-> },
+      watches[]{ ..., asset-> }
+    }
+  )`,
 
   // ── Printora page — singleton ──────────────────────────────────
-  printora: `*[_type == "printora" && _id in ["sitePrintora", "drafts.sitePrintora"]][0]{
-    featuredImages[]{ ..., asset-> }
-  }`,
+  printora: `coalesce(
+    *[_type == "printora" && _id == "drafts.sitePrintora"][0]{
+      featuredImages[]{ ..., asset-> }
+    },
+    *[_type == "printora" && _id == "sitePrintora"][0]{
+      featuredImages[]{ ..., asset-> }
+    }
+  )`,
 
   // ── Production posters — singleton ────────────────────────────
-  productionPosters: `*[_type == "productionPosters" && _id in ["siteProductionPosters", "drafts.siteProductionPosters"]][0]{
-    posters[]{ ..., asset-> }
-  }`,
+  productionPosters: `coalesce(
+    *[_type == "productionPosters" && _id == "drafts.siteProductionPosters"][0]{
+      posters[]{ ..., asset-> }
+    },
+    *[_type == "productionPosters" && _id == "siteProductionPosters"][0]{
+      posters[]{ ..., asset-> }
+    }
+  )`,
 };

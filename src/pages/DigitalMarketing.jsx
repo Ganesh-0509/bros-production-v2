@@ -128,7 +128,7 @@ export default function DigitalMarketing() {
   useEffect(() => {
     let mounted = true;
 
-    // Fetch featured work (marketingShowcases with instagramUrl)
+    // Fetch ALL featured work for the dedicated /digital-marketing page
     sanityClient
       .fetch(QUERIES.marketingShowcases)
       .then((data) => {

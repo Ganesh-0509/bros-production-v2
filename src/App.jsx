@@ -137,8 +137,8 @@ export default function App() {
         sanityClient.fetch(QUERIES.faqs),
         sanityClient.fetch(QUERIES.team),
         sanityClient.fetch(QUERIES.otherServices),
-        sanityClient.fetch(QUERIES.productions),
-        sanityClient.fetch(QUERIES.marketingShowcases),
+        sanityClient.fetch(QUERIES.homeProductions),
+        sanityClient.fetch(QUERIES.homeMarketingShowcases),
         sanityClient.fetch(QUERIES.testimonials),
       ]);
 

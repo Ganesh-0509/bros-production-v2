@@ -8,10 +8,10 @@ import {
 import teamFallback1 from "../../assets/images/SL_3.webp";
 import teamFallback2 from "../../assets/images/KRITHIKA_Z_1.webp";
 import teamFallback3 from "../../assets/images/team_mem_jayaP.jpeg";
-import teamFallback4 from "../../assets/images/LOKI_Z_1.webp";
+import teamFallback4 from "../../assets/images/loki_latest.jpeg";
 import teamFallback5 from "../../assets/images/JOEL_1.webp";
 import teamFallback6 from "../../assets/images/MATHAN_Z_1.webp";
-import teamFallback7 from "../../assets/images/team_mem_abdul_kani.webp";
+import teamFallback7 from "../../assets/images/abdul_kaniLlatest.png";
 import teamFallback8 from "../../assets/images/RAFIQ_3.webp";
 import teamFallback9 from "../../assets/images/new_joinee.jpeg";
 import teamFallback10 from "../../assets/images/team_mem_selvin.jpeg";
@@ -125,11 +125,22 @@ export default function Team({ team }) {
               tabIndex={0}
               onClick={() =>
                 member.instagramUrl &&
-                window.open(member.instagramUrl, "_blank", "noopener,noreferrer")
+                window.open(
+                  member.instagramUrl,
+                  "_blank",
+                  "noopener,noreferrer",
+                )
               }
               onKeyDown={(e) => {
-                if ((e.key === "Enter" || e.key === " ") && member.instagramUrl) {
-                  window.open(member.instagramUrl, "_blank", "noopener,noreferrer");
+                if (
+                  (e.key === "Enter" || e.key === " ") &&
+                  member.instagramUrl
+                ) {
+                  window.open(
+                    member.instagramUrl,
+                    "_blank",
+                    "noopener,noreferrer",
+                  );
                 }
               }}
             >
@@ -141,7 +152,7 @@ export default function Team({ team }) {
                     <img
                       src={member.photo}
                       alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-cinema-dark">
