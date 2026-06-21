@@ -77,15 +77,15 @@ const FALLBACK_TESTIMONIALS = [
       "Working with Bros Production was a great experience. Even though they are a young and growing team, their dedication, creativity, and commitment to delivering quality work really stood out. What I appreciated most was their friendly and approachable nature.",
     rating: 5,
   },
-  {
-    _id: "t3",
-    name: "Santhosh Raj",
-    role: "Director",
-    company: "Chennai Tales",
-    quote:
-      "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
-    rating: 4,
-  },
+  // {
+  //   _id: "t3",
+  //   name: "Santhosh Raj",
+  //   role: "Director",
+  //   company: "Chennai Tales",
+  //   quote:
+  //     "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
+  //   rating: 4,
+  // },
 ];
 
 export default function Marketing({ marketingShowcases, results, testimonials }) {

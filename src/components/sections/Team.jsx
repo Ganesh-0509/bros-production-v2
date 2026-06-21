@@ -85,8 +85,8 @@ const FALLBACK_TEAM = [
   },
   {
     _id: "tm-10",
-    name: "Reahan Ahmed",
-    role: "Cameraman",
+    name: "Raehan PB",
+    role: "Camera Man",
     photo: teamFallback12,
     instagramUrl:
       "https://www.instagram.com/___suji___36?igsh=MXZqMmxzM2w2cGp3dA==",
@@ -238,7 +238,7 @@ export default function Team({ team }) {
 
                 {/* Info Section */}
                 <div className="relative flex-1 flex flex-col bg-cinema-card border border-t-0 border-cinema-border p-6 transition-all duration-300 group-hover:bg-cinema-dark group-hover:border-cinema-gold/40">
-                  <h3 className="text-cinema-cream font-bold text-lg mb-1">
+                  <h3 className="text-cinema-cream font-bold text-lg mb-1 uppercase">
                     {member.name}
                   </h3>
                   <p className="text-cinema-gold text-sm font-mono tracking-cinematic mb-4">
