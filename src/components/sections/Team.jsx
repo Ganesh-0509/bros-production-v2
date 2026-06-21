@@ -15,26 +15,99 @@ import teamFallback7 from "../../assets/images/abdul_kaniLlatest.png";
 import teamFallback8 from "../../assets/images/RAFIQ_3.webp";
 import teamFallback9 from "../../assets/images/new_joinee.jpeg";
 import teamFallback10 from "../../assets/images/team_mem_selvin.jpeg";
+import teamFallback11 from "../../assets/images/sujit.webp";
+import teamFallback12 from "../../assets/images/Raehan.jpeg";
 
 const FALLBACK_TEAM = [
-  { _id: "tm-1", name: "SL SANTHOSH", role: "Business Development Executive", photo: teamFallback1, instagramUrl: "https://www.instagram.com/s.l.santhosh.official/" },
-  { _id: "tm-2", name: "KRITHIKA", role: "Chief Executive Manager", photo: teamFallback2, instagramUrl: "https://www.instagram.com/kae.here/" },
-  { _id: "tm-3", name: "JAYAPRADHA", role: "Social Media Manager", photo: teamFallback3, instagramUrl: "https://www.instagram.com/ft.jayyaa/" },
-  { _id: "tm-4", name: "LOKESH S", role: "Designer", photo: teamFallback4, instagramUrl: "https://www.instagram.com/lokeshsaraladevi/" },
-  { _id: "tm-5", name: "JOEL JEBAKUMAR P", role: "Editor", photo: teamFallback5, instagramUrl: "https://www.instagram.com/jooee__5490" },
-  { _id: "tm-6", name: "MATHAN KUMAR", role: "Editor", photo: teamFallback6, instagramUrl: "https://www.instagram.com/ft_maddy_75" },
-  { _id: "tm-7", name: "ABDUL KANI", role: "Chief Camera Man / Designer", photo: teamFallback7, instagramUrl: "https://www.instagram.com/shotby.abdul/" },
-  { _id: "tm-8", name: "RAFIQ ROSHAN", role: "Camera Man", photo: teamFallback8, instagramUrl: "https://www.instagram.com/the___rrm/" },
-  { _id: "tm-9", name: "B AARITBALA", role: "Music Director", photo: teamFallback9, instagramUrl: "https://www.instagram.com/aarit.official/" },
-  { _id: "tm-10", name: "SELVIN JUSTUS", role: "Intern", photo: teamFallback10, instagramUrl: "https://www.instagram.com/selvinjustus__/" },
+  {
+    _id: "tm-1",
+    name: "SL SANTHOSH",
+    role: "Business Development Executive",
+    photo: teamFallback1,
+    instagramUrl: "https://www.instagram.com/s.l.santhosh.official/",
+  },
+  {
+    _id: "tm-2",
+    name: "KRITHIKA",
+    role: "Chief Executive Manager",
+    photo: teamFallback2,
+    instagramUrl: "https://www.instagram.com/kae.here/",
+  },
+  {
+    _id: "tm-3",
+    name: "JAYAPRADHA",
+    role: "Social Media Manager",
+    photo: teamFallback3,
+    instagramUrl: "https://www.instagram.com/ft.jayyaa/",
+  },
+  {
+    _id: "tm-4",
+    name: "LOKESH S",
+    role: "Designer",
+    photo: teamFallback4,
+    instagramUrl: "https://www.instagram.com/lokeshsaraladevi/",
+  },
+  {
+    _id: "tm-5",
+    name: "JOEL JEBAKUMAR P",
+    role: "Editor",
+    photo: teamFallback5,
+    instagramUrl: "https://www.instagram.com/jooee__5490",
+  },
+  {
+    _id: "tm-6",
+    name: "MATHAN KUMAR",
+    role: "Editor",
+    photo: teamFallback6,
+    instagramUrl: "https://www.instagram.com/ft_maddy_75",
+  },
+  {
+    _id: "tm-7",
+    name: "ABDUL KANI",
+    role: "Chief Camera Man / Designer",
+    photo: teamFallback7,
+    instagramUrl: "https://www.instagram.com/shotby.abdul/",
+  },
+  {
+    _id: "tm-8",
+    name: "RAFIQ ROSHAN",
+    role: "Camera Man",
+    photo: teamFallback8,
+    instagramUrl: "https://www.instagram.com/the___rrm/",
+  },
+  {
+    _id: "tm-9",
+    name: "Sujith B",
+    role: "Production Manager",
+    photo: teamFallback11,
+    instagramUrl:
+      "https://www.instagram.com/___suji___36?igsh=MXZqMmxzM2w2cGp3dA==",
+  },
+  {
+    _id: "tm-10",
+    name: "Reahan Ahmed",
+    role: "Cameraman",
+    photo: teamFallback12,
+    instagramUrl:
+      "https://www.instagram.com/___suji___36?igsh=MXZqMmxzM2w2cGp3dA==",
+  },
+  {
+    _id: "tm-11",
+    name: "B AARITBALA",
+    role: "Music Director",
+    photo: teamFallback9,
+    instagramUrl: "https://www.instagram.com/aarit.official/",
+  },
+  {
+    _id: "tm-12",
+    name: "SELVIN JUSTUS",
+    role: "Intern",
+    photo: teamFallback10,
+    instagramUrl: "https://www.instagram.com/selvinjustus__/",
+  },
 ];
 
 export default function Team({ team }) {
-  // ── Position-based merge: Sanity overrides only the matching slot ─
-  // Each Sanity member has an `order` field (1-based). That order maps
-  // directly to a fallback slot (order 10 → index 9). All un-overridden
-  // slots keep their hardcoded fallback so you never lose team members
-  // just because one Sanity document was published.
   const members = (() => {
     const base = FALLBACK_TEAM.map((m) => ({ ...m })); // clone fallbacks
 

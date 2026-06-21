@@ -17,6 +17,8 @@ import teamImage7 from "../assets/images/abdul_kaniLlatest.png";
 import teamImage8 from "../assets/images/RAFIQ_3.webp";
 import teamImage9 from "../assets/images/new_joinee.jpeg";
 import teamImage10 from "../assets/images/team_mem_selvin.jpeg";
+import teamImage11 from "../assets/images/sujit.webp";
+import teamImage12 from "../assets/images/Raehan.jpeg";
 import brosClothingLogo from "../assets/images/bros_clothing_logo.jpeg";
 import brosProductionLogo from "../assets/images/bros_production_logo.jpeg";
 import brosPrintora from "../assets/images/Bros_Printora_Logo.png";
@@ -191,19 +193,35 @@ export const dummyData = {
     },
     {
       _id: "tm-9",
-      name: "B AARITBALA",
-      role: "Music Director",
-      photo: teamImage9,
-      instagramUrl: "https://www.instagram.com/aarit.official/",
+      name: "Reahan Ahmed",
+      role: "Camera Man",
+      photo: teamImage12,
+      instagramUrl: "",
       order: 9,
     },
     {
       _id: "tm-10",
+      name: "Sujith B",
+      role: "Production Manager",
+      photo: teamImage11,
+      instagramUrl: "",
+      order: 10,
+    },
+    {
+      _id: "tm-11",
+      name: "B AARITBALA",
+      role: "Music Director",
+      photo: teamImage9,
+      instagramUrl: "https://www.instagram.com/aarit.official/",
+      order: 11,
+    },
+    {
+      _id: "tm-12",
       name: "SELVIN JUSTUS",
       role: "Intern",
       photo: teamImage10,
       instagramUrl: "https://www.instagram.com/selvinjustus__/",
-      order: 10,
+      order: 12,
     },
   ],
 
