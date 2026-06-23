@@ -220,7 +220,7 @@ export default function Team({ team }) {
               {/* Card Container */}
               <div className="relative h-full flex flex-col overflow-hidden">
                 {/* Image Container */}
-                <div className="relative shrink-0 h-64 overflow-hidden border border-cinema-border bg-cinema-card cursor-pointer">
+                <div className="relative shrink-0 aspect-[3/4] sm:aspect-auto sm:h-64 overflow-hidden border border-cinema-border bg-cinema-card cursor-pointer">
                   {member.photo ? (
                     <img
                       src={member.photo}
