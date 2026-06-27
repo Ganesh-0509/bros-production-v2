@@ -40,7 +40,7 @@ export default function Hero({ data }) {
           className="flex items-center gap-3 mb-8"
         >
           <div className="gold-line" />
-          <span className="section-label">Bro's Group of Companies</span>
+          <span className="section-label">Bros Group of Companies</span>
           <div className="gold-line" />
         </motion.div>
 
