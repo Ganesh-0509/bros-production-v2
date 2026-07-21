@@ -68,7 +68,7 @@ export default function OtherServices({ otherServices }) {
             className="flex items-center justify-center gap-3 mb-5"
           >
             <div className="gold-line" />
-            <span className="section-label">We Are Bro Companies</span>
+            <span className="section-label">We Are Bros Companies</span>
             <div className="gold-line" />
           </motion.div>
 
