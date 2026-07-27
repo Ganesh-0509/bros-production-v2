@@ -249,11 +249,7 @@ export default function Marketing({ marketingShowcases, results, testimonials })
                 <img
                   src={item.src}
                   alt={item.title}
-                  className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 ${
-                    item.isLastItem
-                      ? "object-contain bg-white p-4"
-                      : "object-cover"
-                  }`}
+                  className={`w-full h-full transform group-hover:scale-105 transition-transform duration-500 object-cover`}
                 />
               </div>
 
