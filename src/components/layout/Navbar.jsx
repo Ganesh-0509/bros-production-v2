@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Marketing', href: '#marketing' },
   { label: 'Production', href: '#production' },
+  { label: 'Careers', href: '/careers', isRoute: true },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -95,15 +96,26 @@ export default function Navbar() {
               {isHomePage ? (
                 <>
                   {NAV_LINKS.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={(e) => handleNavClick(e, link.href)}
-                      className="font-mono text-[16px] tracking-cinematic uppercase text-cinema-muted hover:text-cinema-gold transition-colors duration-300 relative group"
-                    >
-                      {link.label}
-                      <span className="absolute -bottom-1 left-0 w-0 h-px bg-cinema-gold group-hover:w-full transition-all duration-300" />
-                    </a>
+                    link.isRoute ? (
+                      <Link
+                        key={link.href}
+                        to={link.href}
+                        className="font-mono text-[16px] tracking-cinematic uppercase text-cinema-muted hover:text-cinema-gold transition-colors duration-300 relative group"
+                      >
+                        {link.label}
+                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-cinema-gold group-hover:w-full transition-all duration-300" />
+                      </Link>
+                    ) : (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => handleNavClick(e, link.href)}
+                        className="font-mono text-[16px] tracking-cinematic uppercase text-cinema-muted hover:text-cinema-gold transition-colors duration-300 relative group"
+                      >
+                        {link.label}
+                        <span className="absolute -bottom-1 left-0 w-0 h-px bg-cinema-gold group-hover:w-full transition-all duration-300" />
+                      </a>
+                    )
                   ))}
                   <a
                     href="#contact"
@@ -169,17 +181,34 @@ export default function Navbar() {
             {isHomePage ? (
               <>
                 {NAV_LINKS.map((link, i) => (
-                  <motion.a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.08 }}
-                    className="font-display text-4xl font-light text-cinema-cream hover:text-cinema-gold transition-colors duration-300"
-                  >
-                    {link.label}
-                  </motion.a>
+                  link.isRoute ? (
+                    <motion.div
+                      key={link.href}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.08 }}
+                    >
+                      <Link
+                        to={link.href}
+                        onClick={() => setMenuOpen(false)}
+                        className="font-display text-4xl font-light text-cinema-cream hover:text-cinema-gold transition-colors duration-300"
+                      >
+                        {link.label}
+                      </Link>
+                    </motion.div>
+                  ) : (
+                    <motion.a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.08 }}
+                      className="font-display text-4xl font-light text-cinema-cream hover:text-cinema-gold transition-colors duration-300"
+                    >
+                      {link.label}
+                    </motion.a>
+                  )
                 ))}
                 <motion.a
                   href="#contact"

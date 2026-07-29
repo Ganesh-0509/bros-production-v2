@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   staggerContainer,
   fadeUpVariant,
@@ -267,9 +268,14 @@ export default function Team({ team }) {
           <p className="text-cinema-muted text-base mb-6">
             Want to collaborate with our talented team?
           </p>
-          <a href="#contact" className="cinema-btn-solid">
-            Get In Touch
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#contact" className="cinema-btn-solid">
+              Get In Touch
+            </a>
+            <Link to="/careers" className="cinema-btn">
+              Join Our Team
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>

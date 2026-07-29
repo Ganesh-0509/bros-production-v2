@@ -16,6 +16,7 @@ import ServicePage from "./pages/ServicePage";
 import ClothingPage from "./pages/ClothingPage";
 import PrintoraPage from "./pages/PrintoraPage";
 import DigitalMarketing from "./pages/DigitalMarketing";
+import CareersPage from "./pages/CareersPage";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
 
@@ -263,6 +264,7 @@ export default function App() {
         <Route path="/printora" element={<PrintoraPage />} />
         <Route path="/clothing" element={<ClothingPage />} />
         <Route path="/digital-marketing" element={<DigitalMarketing />} />
+        <Route path="/careers" element={<CareersPage />} />
       </Routes>
 
       <Footer />
