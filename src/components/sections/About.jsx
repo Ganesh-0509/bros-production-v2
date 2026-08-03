@@ -87,29 +87,27 @@ export default function About({ data }) {
         {/* Divider */}
         <div className="w-full h-px bg-white/10 mb-16" />
 
-        {/* Founder + Focal Vision/Mission Container */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-20">
-          {/* Founder Card */}
+        {/* Founder + Focal Vision/Mission Container (Equal Height Matching Layout) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-20">
+          {/* Founder Card - Equal Height Flex Container */}
           <motion.div
             variants={slideLeftVariant}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 flex flex-col h-full"
           >
-            <div className="relative group">
-              <div className="relative aspect-[3/4] rounded-2xl bg-studio-card border border-white/10 overflow-hidden shadow-2xl">
-                <img
-                  src={founderImage}
-                  alt={founderName}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              </div>
+            <div className="relative group flex-1 flex flex-col h-full rounded-3xl bg-studio-card border border-white/15 overflow-hidden shadow-2xl min-h-[520px]">
+              <img
+                src={founderImage}
+                alt={founderName}
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 
-              {/* Name Tag */}
-              <div className="absolute -bottom-6 left-6 right-6 glass-md border border-white/10 rounded-xl p-5 shadow-xl">
-                <p className="font-display text-2xl font-bold text-white mb-0.5">
+              {/* Integrated Name Tag Overlay at Bottom */}
+              <div className="relative mt-auto p-6 lg:p-8 backdrop-blur-md bg-black/50 border-t border-white/10 z-10">
+                <p className="font-display text-2xl lg:text-3xl font-bold text-white mb-1">
                   {founderName}
                 </p>
                 <p className="font-mono text-xs text-amber-400 tracking-wider uppercase font-semibold">
@@ -119,47 +117,47 @@ export default function About({ data }) {
             </div>
           </motion.div>
 
-          {/* Focal Vision / Mission & Advantages Container */}
+          {/* Focal Vision / Mission & Advantages Container - Matching Height */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="lg:col-span-7 glass-lg border border-white/15 rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden"
+            className="lg:col-span-7 glass-lg border border-white/15 rounded-3xl p-6 lg:p-8 shadow-2xl relative overflow-hidden flex flex-col justify-between h-full"
           >
             <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
             {/* Our Vision */}
-            <motion.div variants={fadeUpVariant} className="mb-10">
-              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-3">
+            <motion.div variants={fadeUpVariant} className="mb-5">
+              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-2">
                 Our Vision
               </span>
-              <p className="font-display text-2xl md:text-3xl font-light text-white italic leading-snug">
+              <p className="font-display text-xl lg:text-2xl font-light text-white italic leading-snug">
                 "To become a leading creative powerhouse that transforms brands
                 into unforgettable experiences."
               </p>
             </motion.div>
 
-            <div className="w-full h-px bg-white/10 my-8" />
+            <div className="w-full h-px bg-white/10 my-4" />
 
             {/* Our Mission */}
-            <motion.div variants={fadeUpVariant} className="mb-10">
-              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-3">
+            <motion.div variants={fadeUpVariant} className="mb-5">
+              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-2">
                 Our Mission
               </span>
-              <p className="text-white text-lg md:text-xl font-normal leading-relaxed">
+              <p className="text-white text-base lg:text-lg font-normal leading-relaxed">
                 {founderBio}
               </p>
             </motion.div>
 
-            <div className="w-full h-px bg-white/10 my-8" />
+            <div className="w-full h-px bg-white/10 my-4" />
 
             {/* Our Advantages Container Grid */}
             <motion.div variants={fadeUpVariant}>
-              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-5">
+              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-3">
                 Our Advantages
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   {
                     title: "Guaranteed Results",
@@ -180,15 +178,15 @@ export default function About({ data }) {
                 ].map((item) => (
                   <div
                     key={item.title}
-                    className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 hover:bg-white/10 transition-all duration-300 shadow-md"
+                    className="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 hover:bg-white/10 transition-all duration-300 shadow-md"
                   >
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center gap-2 mb-1.5">
                       <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
-                      <p className="text-white text-base md:text-lg font-bold">
+                      <p className="text-white text-sm lg:text-base font-bold">
                         {item.title}
                       </p>
                     </div>
-                    <p className="text-zinc-300 text-sm md:text-base leading-relaxed">
+                    <p className="text-zinc-300 text-xs lg:text-sm leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
