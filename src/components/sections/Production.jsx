@@ -1,6 +1,6 @@
 import { useState, forwardRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaPlay, FaExpand, FaTimes } from "react-icons/fa";
+import { FaPlay, FaExpand, FaXmark } from "react-icons/fa6";
 import {
   staggerContainer,
   fadeUpVariant,

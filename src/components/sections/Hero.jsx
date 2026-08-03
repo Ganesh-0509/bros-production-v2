@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FaPlay } from "react-icons/fa";
+import { FaPlay } from "react-icons/fa6";
 
 const MARQUEE_TEXT =
   "PRODUCTION · STORYTELLING · DIGITAL MARKETING · CLOTHINGS · SHORT FILMS · AD FILMS · DESIGN · ";
@@ -25,7 +25,7 @@ export default function Hero({ data }) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col overflow-hidden bg-cinema-black"
+      className="relative min-h-[100dvh] flex flex-col overflow-hidden bg-cinema-black"
     >
       {/* Background: cinematic gradient */}
       <div className="hero-cinematic-bg absolute inset-0 z-0" />

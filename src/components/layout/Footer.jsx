@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FaInstagram, FaYoutube, FaWhatsapp, FaLinkedin } from 'react-icons/fa'
+import { FaInstagram, FaYoutube, FaWhatsapp, FaLinkedin } from 'react-icons/fa6'
 import { useLocation } from 'react-router-dom'
 
 const SOCIAL_LINKS = [
@@ -97,11 +97,11 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="font-mono text-[11px] text-cinema-border tracking-wider">
-          © {new Date().getFullYear()} BROS PRODUCTIONS — ALL RIGHTS RESERVED
+        <p className="font-mono text-[11px] text-cinema-muted/80 tracking-wider">
+          © {new Date().getFullYear()} BROS COMPANIES — ALL RIGHTS RESERVED
         </p>
-        <p className="font-mono text-[11px] text-cinema-border tracking-wider">
-          CRAFTED WITH PASSION
+        <p className="font-mono text-[11px] text-cinema-muted/80 tracking-wider">
+          ONE VISION. MULTIPLE CREATIONS.
         </p>
       </div>
     </footer>

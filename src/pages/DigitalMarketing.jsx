@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
 import Contact from "../components/sections/Contact";
-import { FaInstagram } from "react-icons/fa";
+import { FaInstagram } from "react-icons/fa6";
 import { sanityClient, QUERIES, urlFor } from "../lib/sanity";
 
 import dm1 from "../assets/images/sudhas_DM1.png";

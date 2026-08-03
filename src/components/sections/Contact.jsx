@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapLocationDot } from 'react-icons/fa6'
 import { staggerContainer, fadeUpVariant } from '../../hooks/useReveal'
 
 const WHATSAPP_NUMBER = '919962947115' // country code 91 required for wa.me
@@ -242,7 +242,7 @@ export default function Contact() {
                 </a>
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 border border-cinema-border flex items-center justify-center text-cinema-muted">
-                    <FaMapMarkerAlt size={14} />
+                    <FaMapLocationDot size={14} />
                   </div>
                   <div>
                     <p className="text-cinema-cream text-sm">Location</p>

@@ -4,7 +4,7 @@ import Contact from "../components/sections/Contact";
 import { motion } from "framer-motion";
 import { staggerContainer, fadeUpVariant } from "../hooks/useReveal";
 import { sanityClient, urlFor, QUERIES } from "../lib/sanity";
-import { FaPlay } from "react-icons/fa";
+import { FaPlay } from "react-icons/fa6";
 import prodVideoHardcoded from "../assets/videos/bros_prod_landing_animation.mp4";
 import ClothingPage from "./ClothingPage";
 import shortFilm1 from "../assets/images/shortFilm1.jpg";

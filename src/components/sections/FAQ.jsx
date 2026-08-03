@@ -107,7 +107,7 @@ export default function FAQ({ faqs }) {
         className="absolute inset-0 opacity-5"
         style={{
           background:
-            "radial-gradient(ellipse at center bottom, rgba(58,123,213,0.5) 0%, transparent 65%)",
+            "radial-gradient(ellipse at center bottom, rgba(212,175,55,0.15) 0%, transparent 65%)",
         }}
       />
 
