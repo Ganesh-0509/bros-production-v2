@@ -19,6 +19,7 @@ import DigitalMarketing from "./pages/DigitalMarketing";
 import CareersPage from "./pages/CareersPage";
 import { sanityClient, QUERIES, urlFor } from "./lib/sanity";
 import { dummyData } from "./lib/dummyData";
+import heroVideoBg from "./assets/videos/bros_prod_landing_animation.mp4";
 
 
 // ─── Image URL helpers ───────────────────────────────────────────
@@ -101,19 +102,35 @@ function Home({ content }) {
   } = content;
 
   return (
-    <main>
-      <Hero data={hero} />
-      <About data={about} />
-      <OtherServices otherServices={otherServices} />
-      <Marketing
-        marketingShowcases={marketingShowcases}
-        results={marketingResults}
-        testimonials={testimonials}
-      />
-      <Production productions={productions} />
-      <Team team={team} />
-      <FAQ faqs={faqs} />
-      <Contact />
+    <main className="relative">
+      {/* Full Landing Page Fixed Ambient Looping Video Background */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-20 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover filter saturate-150 contrast-125"
+        >
+          <source src={heroVideoBg} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-studio-canvas/70 via-transparent to-studio-canvas/90" />
+      </div>
+
+      <div className="relative z-10">
+        <Hero data={hero} />
+        <About data={about} />
+        <OtherServices otherServices={otherServices} />
+        <Marketing
+          marketingShowcases={marketingShowcases}
+          results={marketingResults}
+          testimonials={testimonials}
+        />
+        <Production productions={productions} />
+        <Team team={team} />
+        <FAQ faqs={faqs} />
+        <Contact />
+      </div>
     </main>
   );
 }
