@@ -67,9 +67,9 @@ export default function Footer() {
                       {item.name}
                     </Link>
                   ) : (
-                    <a href={item.href} className="hover:text-studio-cream transition-colors">
+                    <Link to={`/${item.href}`} className="hover:text-studio-cream transition-colors">
                       {item.name}
-                    </a>
+                    </Link>
                   )}
                 </li>
               ))}
@@ -96,7 +96,7 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-studio-muted font-mono">
-        <p>© {new Date().getFullYear()} BROS GROUP OF COMPANIES — ALL RIGHTS RESERVED</p>
+        <p>© {new Date().getFullYear()} BROS COMPANIES — ALL RIGHTS RESERVED</p>
         <p>ONE VISION. MULTIPLE CREATIONS.</p>
       </div>
     </footer>

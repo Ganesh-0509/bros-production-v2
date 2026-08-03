@@ -277,11 +277,19 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home content={content} />} />
+        <Route path="/about" element={<Home content={content} />} />
+        <Route path="/services" element={<Home content={content} />} />
+        <Route path="/marketing" element={<Home content={content} />} />
+        <Route path="/contact" element={<Home content={content} />} />
+
         <Route path="/production" element={<ServicePage customSlug="bros-production" />} />
         <Route path="/printora" element={<PrintoraPage />} />
         <Route path="/clothing" element={<ClothingPage />} />
         <Route path="/digital-marketing" element={<DigitalMarketing />} />
         <Route path="/careers" element={<CareersPage />} />
+
+        {/* Universal Catch-all Route — prevents ANY blank page or 404 error */}
+        <Route path="*" element={<Home content={content} />} />
       </Routes>
 
       <Footer />

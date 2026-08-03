@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useLocation, Link } from 'react-router-dom'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { FaSun, FaMoon, FaBars, FaXmark } from 'react-icons/fa6'
 
 const NAV_LINKS = [
@@ -18,6 +18,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
   const isHomePage = location.pathname === '/'
   const [theme, setTheme] = useState(() => {
     if (typeof window === 'undefined') return 'dark'
@@ -45,9 +46,16 @@ export default function Navbar() {
     e.preventDefault()
     setMenuOpen(false)
     
-    if (location.pathname === '/') {
+    if (location.pathname === '/' || location.pathname === '') {
       const el = document.querySelector(href)
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    } else {
+      const targetId = href.replace('#', '')
+      navigate(`/#${targetId}`)
     }
   }
 

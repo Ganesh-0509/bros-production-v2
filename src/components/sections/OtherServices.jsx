@@ -76,9 +76,9 @@ export default function OtherServices() {
               </div>
 
               <div className="pt-6 border-t border-white/10 flex items-center justify-between">
-                <a href="#production" className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2">
+                <Link to="/#production" className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2">
                   Explore Film Showcase <FaArrowRight size={12} />
-                </a>
+                </Link>
                 <span className="font-mono text-xs text-studio-muted">Cinema Spec</span>
               </div>
             </ThreeDCard>
@@ -130,9 +130,9 @@ export default function OtherServices() {
               </div>
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <a href="#marketing" className="font-mono text-xs text-[#06B6D4] hover:underline font-semibold">
+                <Link to="/#marketing" className="font-mono text-xs text-[#06B6D4] hover:underline font-semibold">
                   Growth Pipelines →
-                </a>
+                </Link>
               </div>
             </ThreeDCard>
           </motion.div>

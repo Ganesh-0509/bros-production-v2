@@ -1,18 +1,38 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation()
-  const prevPathname = useRef(pathname)
+  const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    // Only scroll to top when navigating TO a sub-page (away from home).
-    // When returning to '/', let the browser restore the scroll position.
-    if (pathname !== '/') {
-      window.scrollTo({ top: 0, behavior: 'instant' })
+    // 1. If hash exists (e.g. #contact, #about, #services, #marketing, #production)
+    if (hash) {
+      const targetId = hash.replace('#', '')
+      const element = document.getElementById(targetId)
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 100)
+        return
+      }
     }
-    prevPathname.current = pathname
-  }, [pathname])
+
+    // 2. If pathname corresponds to a section (e.g. /contact, /about, /services, /marketing)
+    const sectionRoutes = ['contact', 'about', 'services', 'marketing', 'production']
+    const routeSection = pathname.replace('/', '')
+    if (sectionRoutes.includes(routeSection)) {
+      const element = document.getElementById(routeSection)
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 100)
+        return
+      }
+    }
+
+    // 3. Otherwise scroll to top for subpages
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
 
   return null
 }

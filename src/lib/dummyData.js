@@ -24,6 +24,7 @@ import brosProductionLogo from "../assets/images/bros_production_logo.jpeg";
 import brosPrintora from "../assets/images/Bros_Printora_Logo.png";
 import img1 from "../assets/images/sudhas_DM1.png";
 import img2 from "../assets/images/sudhas_DM2.png";
+import img3 from "../assets/images/sudhas_DM3.png";
 import img4 from "../assets/images/sudhas_DM4.png";
 import img5 from "../assets/images/lion_DM.png";
 import img6 from "../assets/images/sudhas_DM6.png";
@@ -292,30 +293,39 @@ export const dummyData = {
     },
     {
       _id: "ms-3",
-      title: "Client: Life Fitness Studio",
-      image: img4,
+      title: "Client: Sudha's Makeup Studio",
+      image: img3,
       description:
-        "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a full-scale growth strategy to elevate the brand's market presence. By aligning 'Start Living' messaging with targeted performance marketing, we successfully bridged the gap between fitness lifestyle storytelling and lead generation.",
+        "We created an exclusive brand identity and high-impact visual campaign for Sudha's Makeup Studio & Academy. By showcasing precision bridal artistry, masterclasses, and certified hands-on training, we established their studio as a premier beauty education benchmark.",
       results: [],
       order: 3,
     },
     {
       _id: "ms-4",
-      title: "Client: Dinerz Den",
-      image: img5,
+      title: "Client: Life Fitness Studio",
+      image: img4,
       description:
-        "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it's architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
+        "As the dedicated Digital Marketing and Account Managing partner for Life Fitness Studio, we spearheaded a full-scale growth strategy to elevate the brand's market presence. By aligning 'Start Living' messaging with targeted performance marketing, we successfully bridged the gap between fitness lifestyle storytelling and lead generation.",
       results: [],
       order: 4,
     },
     {
       _id: "ms-5",
+      title: "Client: Dinerz Den",
+      image: img5,
+      description:
+        "We specialize in transforming fragmented identities into cohesive, market-ready brands. Whether it's architecting the 'Play & Plate' strategy for Dinerz Den or curating cinematic digital footprints for high-profile talent, we serve as the tactical backbone that turns creative vision into business growth.",
+      results: [],
+      order: 5,
+    },
+    {
+      _id: "ms-6",
       title: "Client: Rangaram",
       image: img6,
       description:
         "We provided an integrated solution for Rangaram, blending high-level account strategy with creative content production. By centering the narrative on the brand's core pillars — Pure, Healthy, and Tasty — we developed a cohesive digital voice that bridges the gap between business objectives and consumer trust.",
       results: [],
-      order: 5,
+      order: 6,
     },
   ],
 
