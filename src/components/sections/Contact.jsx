@@ -55,7 +55,7 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    let msg = `Hello Bros Group!%0A%0A`;
+    let msg = `Hello Bros Companies!%0A%0A`;
     if (form.name) msg += `*Name:* ${form.name}%0A`;
     if (form.email) msg += `*Email:* ${form.email}%0A`;
     if (form.phone) msg += `*Phone:* ${form.phone}%0A`;

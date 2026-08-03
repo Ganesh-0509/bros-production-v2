@@ -256,27 +256,6 @@ export default function Team({ team }) {
             </motion.div>
           ))}
         </motion.div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-20 text-center"
-        >
-          <p className="text-cinema-muted text-base mb-6">
-            Want to collaborate with our talented team?
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#contact" className="cinema-btn-solid">
-              Get In Touch
-            </a>
-            <Link to="/careers" className="cinema-btn">
-              Join Our Team
-            </Link>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

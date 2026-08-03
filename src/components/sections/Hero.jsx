@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlay, FaFilm, FaChartLine, FaShirt, FaPrint, FaArrowRight } from "react-icons/fa6";
 import ThreeDCard from "../ui/ThreeDCard";
+import heroVideoBg from "../../assets/videos/bros_prod_landing_animation.mp4";
 
 const ROTATING_TEXTS = ["CREATIONS.", "REELS.", "BRANDS.", "APPAREL.", "PRINTS."];
 
@@ -85,8 +86,22 @@ export default function Hero({ data }) {
       id="hero"
       className="relative min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-studio-canvas pt-28 pb-8"
     >
+      {/* Dynamic Ambient Background Video Layer (Matching Clothing/Printora Landing Pages) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-30 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover filter saturate-150 contrast-125"
+        >
+          <source src={heroVideoBg} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-studio-canvas/80 via-studio-canvas/50 to-studio-canvas" />
+      </div>
+
       {/* Background SVG Vector Beam Light System (refactor.pdf Page 4) */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
+      <div className="absolute inset-0 pointer-events-none opacity-25 z-0">
         <svg className="w-full h-full" viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <path
             d="M -100 200 C 300 50, 700 400, 1100 100"
@@ -120,7 +135,7 @@ export default function Hero({ data }) {
           className="flex items-center gap-3 mb-6"
         >
           <div className="gold-line" />
-          <span className="section-label">Bros Group of Companies</span>
+          <span className="section-label">Bros Companies</span>
           <div className="gold-line" />
         </motion.div>
 
@@ -290,20 +305,6 @@ export default function Hero({ data }) {
         </div>
       </div>
 
-      {/* Marquee Ticker */}
-      <div className="relative z-10 border-t border-white/10 overflow-hidden bg-studio-card/40 py-3.5">
-        <div className="flex whitespace-nowrap" style={{ animation: "marquee 35s linear infinite" }}>
-          {[...Array(4)].map((_, i) => (
-            <span
-              key={i}
-              className="font-mono text-xs text-studio-gold/80 tracking-ultra uppercase mx-0 font-medium"
-            >
-              {MARQUEE_TEXT}
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* Collective Reel Video Modal Lightbox (refactor.pdf Page 4) */}
       <AnimatePresence>
         {showVideoModal && (
@@ -326,7 +327,7 @@ export default function Hero({ data }) {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <span className="font-mono text-xs text-studio-gold uppercase tracking-wider">Collective Showreel</span>
-                  <h3 className="font-display text-2xl font-bold text-studio-text">Bros Group Media Reel</h3>
+                  <h3 className="font-display text-2xl font-bold text-studio-text">Bros Companies Media Reel</h3>
                 </div>
                 <button
                   onClick={() => setShowVideoModal(false)}

@@ -67,7 +67,7 @@ export default function FAQ({ faqs }) {
             Got Questions? <span className="text-gradient-emerald">We Have Answers</span>
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="text-studio-muted text-base leading-relaxed max-w-xl mx-auto">
-            Everything you need to know about working with Bros Group across Production, Marketing, Clothing, and Printing.
+            Everything you need to know about working with Bros Companies across Production, Marketing, Clothing, and Printing.
           </motion.p>
         </motion.div>
 
