@@ -6,6 +6,7 @@ import {
   slideLeftVariant,
 } from "../../hooks/useReveal";
 import lakshitProfileFallback from "../../assets/images/lakshit_profile.png";
+import MarqueeTicker from "../ui/MarqueeTicker";
 
 const FALLBACK_STATS = [
   { value: "50+", label: "Projects Delivered" },
@@ -18,7 +19,6 @@ export default function About({ data }) {
   const { ref: sectionRef, inView: sectionInView } = useReveal();
   const { ref: statsRef, inView: statsInView } = useReveal();
 
-  // ── Sanity data with fallback ───────────────────────────────────
   const founderImage = data?.founderImage || lakshitProfileFallback;
   const subtitle = data?.subtitle || "Storytellers. Strategists. Creators.";
   const founderBio =
@@ -36,27 +36,19 @@ export default function About({ data }) {
   return (
     <section
       id="about"
-      className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden"
+      className="relative bg-studio-canvas py-20 lg:py-28 overflow-hidden"
     >
-      <div className="noise-overlay" />
-
-      {/* Background accent */}
-      <div
-        className="absolute right-0 top-0 w-1/2 h-full opacity-5"
-        style={{
-          background:
-            "radial-gradient(ellipse at right center, rgba(200,169,110,0.5) 0%, transparent 60%)",
-        }}
-      />
+      {/* Infinite Scrolling Marquee Ticker */}
+      <MarqueeTicker />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-        {/* Top Label */}
+        {/* Top Label & Header */}
         <motion.div
           ref={sectionRef}
           variants={staggerContainer}
           initial="hidden"
           animate={sectionInView ? "visible" : "hidden"}
-          className="mb-20"
+          className="mb-16"
         >
           <motion.div
             variants={fadeUpVariant}
@@ -74,14 +66,14 @@ export default function About({ data }) {
                   {title.split(" ").slice(3).join(" ")}
                 </em>
               </h2>
-              <p className="font-georgia text-xl text-cinema-gold/80 italic font-light">
+              <p className="font-display text-xl text-amber-400/90 italic font-light">
                 {subtitle}
               </p>
             </motion.div>
 
             <motion.p
               variants={fadeUpVariant}
-              className="text-cinema-muted text-base leading-relaxed lg:text-lg"
+              className="text-zinc-300 text-lg leading-relaxed font-normal"
             >
               Bros Companies is a creative collective bringing together
               production, digital marketing, clothing, and print solutions under
@@ -93,70 +85,81 @@ export default function About({ data }) {
         </motion.div>
 
         {/* Divider */}
-        <div className="w-full h-px bg-cinema-border mb-20" />
+        <div className="w-full h-px bg-white/10 mb-16" />
 
-        {/* Founder + Vision */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20 items-center mb-24">
+        {/* Founder + Focal Vision/Mission Container */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-20">
           {/* Founder Card */}
           <motion.div
             variants={slideLeftVariant}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="lg:col-span-2"
+            className="lg:col-span-5"
           >
-            <div className="relative">
-              <div className="relative aspect-[3/4] bg-cinema-card border border-cinema-border overflow-hidden">
+            <div className="relative group">
+              <div className="relative aspect-[3/4] rounded-2xl bg-studio-card border border-white/10 overflow-hidden shadow-2xl">
                 <img
                   src={founderImage}
                   alt={founderName}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute top-0 right-0 w-12 h-12 border-t border-r border-cinema-gold/60" />
-                <div className="absolute bottom-0 left-0 w-12 h-12 border-b border-l border-cinema-gold/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               </div>
 
               {/* Name Tag */}
-              <div className="absolute -bottom-6 left-6 right-6 bg-cinema-black border border-cinema-border px-5 py-4">
-                <p className="font-display text-xl text-cinema-cream">
+              <div className="absolute -bottom-6 left-6 right-6 glass-md border border-white/10 rounded-xl p-5 shadow-xl">
+                <p className="font-display text-2xl font-bold text-white mb-0.5">
                   {founderName}
                 </p>
-                <p className="font-mono text-[11px] text-cinema-gold tracking-cinematic uppercase">
+                <p className="font-mono text-xs text-amber-400 tracking-wider uppercase font-semibold">
                   {founderRole}
                 </p>
               </div>
             </div>
           </motion.div>
 
-          {/* Vision/Mission Content */}
+          {/* Focal Vision / Mission & Advantages Container */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="lg:col-span-3 mt-8 lg:mt-0"
+            className="lg:col-span-7 glass-lg border border-white/15 rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden"
           >
-            <motion.div variants={fadeUpVariant} className="mb-8">
-              <p className="section-label mb-3">Our Vision</p>
-              <p className="font-display text-2xl md:text-3xl font-light text-cinema-cream italic leading-snug">
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Our Vision */}
+            <motion.div variants={fadeUpVariant} className="mb-10">
+              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-3">
+                Our Vision
+              </span>
+              <p className="font-display text-2xl md:text-3xl font-light text-white italic leading-snug">
                 "To become a leading creative powerhouse that transforms brands
                 into unforgettable experiences."
               </p>
             </motion.div>
 
-            <motion.div
-              variants={fadeUpVariant}
-              className="w-full h-px bg-cinema-border my-8"
-            />
+            <div className="w-full h-px bg-white/10 my-8" />
 
-            <motion.div variants={fadeUpVariant} className="mb-8">
-              <p className="section-label mb-3">Our Mission</p>
-              <p className="text-cinema-muted leading-relaxed">{founderBio}</p>
+            {/* Our Mission */}
+            <motion.div variants={fadeUpVariant} className="mb-10">
+              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-3">
+                Our Mission
+              </span>
+              <p className="text-white text-lg md:text-xl font-normal leading-relaxed">
+                {founderBio}
+              </p>
             </motion.div>
 
-            <motion.div variants={fadeUpVariant} className="mb-8">
-              <p className="section-label mb-3">Our Advantages</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="w-full h-px bg-white/10 my-8" />
+
+            {/* Our Advantages Container Grid */}
+            <motion.div variants={fadeUpVariant}>
+              <span className="font-mono text-xs text-amber-400 tracking-widest uppercase font-semibold block mb-5">
+                Our Advantages
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {[
                   {
                     title: "Guaranteed Results",
@@ -175,16 +178,19 @@ export default function About({ data }) {
                     desc: "Clients satisfaction is our benchmark — both online and offline.",
                   },
                 ].map((item) => (
-                  <div key={item.title} className="flex gap-3">
-                    <div className="mt-1 w-1 h-1 rounded-full bg-cinema-gold flex-shrink-0 mt-2" />
-                    <div>
-                      <p className="text-cinema-cream text-sm font-medium mb-1">
+                  <div
+                    key={item.title}
+                    className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/40 hover:bg-white/10 transition-all duration-300 shadow-md"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
+                      <p className="text-white text-base md:text-lg font-bold">
                         {item.title}
                       </p>
-                      <p className="text-cinema-muted text-sm leading-relaxed">
-                        {item.desc}
-                      </p>
                     </div>
+                    <p className="text-zinc-300 text-sm md:text-base leading-relaxed">
+                      {item.desc}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -192,26 +198,26 @@ export default function About({ data }) {
           </motion.div>
         </div>
 
-        {/* Stats Row — from Sanity */}
+        {/* Stats Row */}
         <motion.div
           ref={statsRef}
           variants={staggerContainer}
           initial="hidden"
           animate={statsInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 md:grid-cols-4 border border-cinema-border"
+          className="grid grid-cols-2 md:grid-cols-4 glass-md rounded-2xl border border-white/10 overflow-hidden shadow-xl"
         >
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label || i}
               variants={fadeUpVariant}
               className={`p-8 text-center ${
-                i < stats.length - 1 ? "border-r border-cinema-border" : ""
+                i < stats.length - 1 ? "border-r border-white/10" : ""
               }`}
             >
-              <p className="font-display text-5xl md:text-6xl text-gradient-gold font-light mb-2">
+              <p className="font-display text-4xl md:text-6xl text-gradient-gold font-extrabold mb-2">
                 {stat.value}
               </p>
-              <p className="font-mono text-[11px] text-cinema-muted tracking-cinematic uppercase">
+              <p className="font-mono text-xs text-zinc-300 tracking-wider uppercase font-medium">
                 {stat.label}
               </p>
             </motion.div>

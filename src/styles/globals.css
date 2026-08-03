@@ -139,13 +139,13 @@
   }
 }
 
-/* ─── Light Mode Overrides (Warm Alabaster Canvas & Deep Titanium Obsidian Text) ─── */
+/* ─── Light Mode Overrides (Dual Tone: Ice Platinum Canvas #edf2f7 + Crisp Snow Containers #ffffff) ─── */
 .theme-light,
 .theme-light body,
 .theme-light main,
 .theme-light section {
-  background-color: #f8f8f6 !important;
-  color: #09090b !important;
+  background-color: #edf2f7 !important;
+  color: #0f172a !important;
 }
 
 .theme-light .bg-studio-canvas,
@@ -154,7 +154,7 @@
 .theme-light .bg-\[\#050507\],
 .theme-light .bg-\[\#0A0A0E\],
 .theme-light .bg-black {
-  background-color: #f8f8f6 !important;
+  background-color: #edf2f7 !important;
 }
 
 /* Glass cards and containers in light mode */
@@ -166,11 +166,13 @@
 .theme-light .bg-\[\#0F0F14\],
 .theme-light .bg-zinc-900,
 .theme-light .bg-zinc-900\/50,
-.theme-light .bg-slate-900 {
+.theme-light .bg-slate-900,
+.theme-light .bg-white\/5,
+.theme-light .bg-white\/10 {
   background-color: #ffffff !important;
-  border-color: #e4e4e7 !important;
-  color: #09090b !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Heading & Title text contrast */
@@ -187,7 +189,7 @@
 .theme-light .text-zinc-200,
 .theme-light .text-slate-100,
 .theme-light .text-slate-200 {
-  color: #09090b !important;
+  color: #0f172a !important;
 }
 
 /* Body & Caption text contrast */
@@ -202,7 +204,7 @@
 .theme-light .text-zinc-400,
 .theme-light .text-gray-300,
 .theme-light .text-gray-400 {
-  color: #3f3f46 !important;
+  color: #334155 !important;
 }
 
 /* High-contrast gradients for light backgrounds */
@@ -223,23 +225,24 @@
 .theme-light select,
 .theme-light textarea {
   background-color: #ffffff !important;
-  color: #09090b !important;
-  border-color: #d4d4d8 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
 }
 
 .theme-light input::placeholder,
 .theme-light textarea::placeholder {
-  color: #71717a !important;
+  color: #64748b !important;
 }
 
 /* Footer & Dividers in light mode */
 .theme-light footer {
-  background-color: #f4f4f5 !important;
-  border-color: #e4e4e7 !important;
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
 }
 
 .theme-light .border-white\/10,
 .theme-light .border-white\/5,
+.theme-light .border-white\/15,
 .theme-light .border-white\/20 {
-  border-color: #e4e4e7 !important;
+  border-color: #cbd5e1 !important;
 }
