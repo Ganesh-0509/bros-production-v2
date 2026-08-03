@@ -65,7 +65,8 @@
   }
 
   .gold-line {
-    @apply w-12 h-0.5 bg-gradient-to-r from-studio-emerald to-studio-emerald/20 rounded-full;
+    @apply w-12 h-0.5 rounded-full;
+    background: linear-gradient(to right, #10b981, rgba(16, 185, 129, 0.2));
   }
 
   .glass-card {
