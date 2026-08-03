@@ -1,76 +1,61 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { FaWhatsapp, FaInstagram, FaYoutube, FaLinkedin, FaEnvelope, FaPhone, FaMapLocationDot } from 'react-icons/fa6'
-import { staggerContainer, fadeUpVariant } from '../../hooks/useReveal'
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { FaWhatsapp, FaEnvelope, FaMapLocationDot, FaPaperPlane, FaInstagram, FaYoutube, FaLinkedin } from "react-icons/fa6";
+import ThreeDCard from "../ui/ThreeDCard";
+import { staggerContainer, fadeUpVariant } from "../../hooks/useReveal";
 
-const WHATSAPP_NUMBER = '919962947115' // country code 91 required for wa.me
-const EMAIL = 'brosproductionn@gmail.com'
-const WHATSAPP_MESSAGE = 'Hello Bros Productions! I would like to discuss a project with you.'
+const WHATSAPP_NUMBER = "919962947115";
+const EMAIL = "brosproductionn@gmail.com";
+
+const SERVICES = [
+  "Bros Production",
+  "Digital Marketing",
+  "Bros Clothing",
+  "Bros Printora",
+  "Brand Identity",
+  "Short Film Shoot",
+];
 
 const SOCIAL_LINKS = [
-  { Icon: FaInstagram, href: 'https://www.instagram.com/_bros_production', label: 'Instagram', color: 'hover:text-pink-400' },
-  { Icon: FaYoutube, href: 'https://www.youtube.com/@brosproductionn', label: 'YouTube', color: 'hover:text-red-500' },
-  { Icon: FaWhatsapp, href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', color: 'hover:text-green-400' },
-  { Icon: FaLinkedin, href: 'https://www.linkedin.com/in/bros-production-310aa93b3?utm_source=share_via&utm_content=profile&utm_medium=member_android', label: 'LinkedIn', color: 'hover:text-blue-400' },
-]
-
-const SERVICE_OPTIONS = [
-  'Bros Clothing',
-  'Bros Printora',
-  'Brand Identity',
-  'Digital Marketing',
-  'Event Promotion',
-  'Poster & Graphic Design',
-  'Social Media Management',
-  'Short Film Production',
-  'Video Production',
-  'Other',
-]
-
+  { Icon: FaInstagram, href: "https://www.instagram.com/_bros_production", label: "Instagram" },
+  { Icon: FaYoutube, href: "https://www.youtube.com/@brosproductionn", label: "YouTube" },
+  { Icon: FaWhatsapp, href: `https://wa.me/${WHATSAPP_NUMBER}`, label: "WhatsApp" },
+  { Icon: FaLinkedin, href: "https://www.linkedin.com/in/bros-production-310aa93b3", label: "LinkedIn" },
+];
 
 export default function Contact() {
   const [form, setForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    budget: '',
-    message: '',
-  })
-  const [status, setStatus] = useState(null) // null | 'sending' | 'success' | 'error'
+    name: "",
+    email: "",
+    phone: "",
+    service: "Bros Production",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
-  }
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
 
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    // Build message from form data
-    let msg = `Hello Bros Productions!%0A%0A`
-    if (form.name) msg += `*Name:* ${form.name}%0A`
-    if (form.email) msg += `*Email:* ${form.email}%0A`
-    if (form.phone) msg += `*Phone:* ${form.phone}%0A`
-    if (form.service) msg += `*Service:* ${form.service}%0A`
-    if (form.message) msg += `*Message:* ${form.message}`
+    let msg = `Hello Bros Group!%0A%0A`;
+    if (form.name) msg += `*Name:* ${form.name}%0A`;
+    if (form.email) msg += `*Email:* ${form.email}%0A`;
+    if (form.phone) msg += `*Phone:* ${form.phone}%0A`;
+    if (form.service) msg += `*Service Required:* ${form.service}%0A`;
+    if (form.message) msg += `*Message:* ${form.message}`;
 
-    // Open WhatsApp
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank')
-
-    // Show success message
-    setStatus('success')
-    setForm({ name: '', email: '', phone: '', service: '', budget: '', message: '' })
-    setTimeout(() => setStatus(null), 4000)
-  }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 4000);
+  };
 
   return (
-    <section id="contact" className="relative bg-cinema-dark py-24 lg:py-36 overflow-hidden">
-      <div className="noise-overlay" />
-
-      {/* BG Accent */}
-      <div className="absolute inset-0 opacity-5"
-        style={{ background: 'radial-gradient(ellipse at center bottom, rgba(200,169,110,0.6) 0%, transparent 60%)' }}
-      />
+    <section id="contact" className="relative bg-studio-dark py-24 lg:py-36 overflow-hidden">
+      {/* Background Accent */}
+      <div className="absolute top-1/2 right-10 w-96 h-96 bg-studio-emerald/10 blur-[160px] pointer-events-none rounded-full" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
@@ -78,218 +63,199 @@ export default function Contact() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          className="mb-16 text-center"
+          viewport={{ once: true, margin: "-80px" }}
+          className="mb-16 text-center max-w-3xl mx-auto"
         >
-          <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-5">
+          <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-4">
             <div className="gold-line" />
-            <span className="section-label">Contact</span>
+            <span className="section-label">Start A Project</span>
             <div className="gold-line" />
           </motion.div>
           <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
-            Let's Create{' '}
-            <em className="text-gradient-gold not-italic">Something</em>{' '}
-            Together
+            Let's Build Something <span className="text-gradient-emerald">Extraordinary</span>
           </motion.h2>
-          <motion.p variants={fadeUpVariant} className="text-cinema-muted text-base leading-relaxed max-w-xl mx-auto">
-            Have a project in mind? Let's talk. Whether you're a brand looking to grow or a creator with a story to tell — we're here for it.
+          <motion.p variants={fadeUpVariant} className="text-studio-muted text-base leading-relaxed">
+            Have an upcoming film project, marketing push, fashion line, or print batch? Reach out and let's get to work.
           </motion.p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-          {/* Contact Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          {/* Form Column */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-3"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 flex"
           >
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <ThreeDCard className="w-full p-8 md:p-10">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Your Name *</label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={form.name}
+                      onChange={handleChange}
+                      required
+                      placeholder="Alex Smith"
+                      className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Your Email *</label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      required
+                      placeholder="alex@company.com"
+                      className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="block section-label mb-2">Name *</label>
+                  <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Phone Number</label>
                   <input
-                    type="text"
-                    name="name"
-                    value={form.name}
+                    type="tel"
+                    name="phone"
+                    value={form.phone}
                     onChange={handleChange}
-                    required
-                    placeholder="Your name"
-                    className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                               placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
-                               transition-colors duration-300 font-body"
+                    placeholder="+91 99629 47115"
+                    className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors"
                   />
                 </div>
-                <div>
-                  <label className="block section-label mb-2">Email *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="your@email.com"
-                    className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                               placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
-                               transition-colors duration-300 font-body"
-                  />
-                </div>
-              </div>
 
-              <div>
-                <label className="block section-label mb-2">Phone</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={form.phone}
-                  onChange={handleChange}
-                  placeholder="+91 99999 99999"
-                  className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                             placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
-                             transition-colors duration-300 font-body"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Service Selector Pills */}
                 <div>
-                  <label className="block section-label mb-2">Service *</label>
-                  <select
-                    name="service"
-                    value={form.service}
-                    onChange={handleChange}
-                    required
-                    className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                               focus:outline-none focus:border-cinema-gold transition-colors duration-300 font-body"
-                  >
-                    <option value="" disabled>Select service</option>
-                    {SERVICE_OPTIONS.map(opt => (
-                      <option key={opt} value={opt}>{opt}</option>
+                  <label className="block font-mono text-xs text-studio-muted uppercase mb-3">Select Service Category</label>
+                  <div className="flex flex-wrap gap-2">
+                    {SERVICES.map((svc) => (
+                      <button
+                        type="button"
+                        key={svc}
+                        onClick={() => setForm((prev) => ({ ...prev, service: svc }))}
+                        className={`font-mono text-xs px-4 py-2 rounded-full border transition-all ${
+                          form.service === svc
+                            ? "bg-studio-emerald text-studio-black border-studio-emerald font-bold"
+                            : "bg-white/5 border-white/10 text-studio-muted hover:border-white/20"
+                        }`}
+                      >
+                        {svc}
+                      </button>
                     ))}
-                  </select>
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <label className="block section-label mb-2">Message *</label>
-                <textarea
-                  name="message"
-                  value={form.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  placeholder="Tell us about your project..."
-                  className="w-full bg-cinema-black border border-cinema-border text-cinema-cream px-4 py-3 text-sm
-                             placeholder:text-neutral-500 focus:outline-none focus:border-cinema-gold
-                             transition-colors duration-300 font-body resize-none"
-                />
-              </div>
+                <div>
+                  <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Project Brief & Details</label>
+                  <textarea
+                    name="message"
+                    rows="4"
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Tell us about your project timeline, goals, and budget..."
+                    className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors resize-none"
+                  />
+                </div>
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="w-full flex items-center justify-center gap-3 cinema-btn-solid disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <FaWhatsapp size={16} />
-                  {status === 'sending' ? 'Sending...' : 'Send Message on WhatsApp'}
+                <button type="submit" className="cinema-btn-solid w-full justify-center py-4 text-xs">
+                  <FaPaperPlane size={12} /> Send Inquiry via WhatsApp
                 </button>
-              </div>
 
-              {status === 'success' && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-green-400 font-mono text-xs tracking-cinematic text-center"
-                >
-                  ✓ MESSAGE SENT — WE'LL BE IN TOUCH SOON
-                </motion.p>
-              )}
-            </form>
+                {submitted && (
+                  <p className="font-mono text-xs text-emerald-400 text-center mt-2">
+                    ✓ Opening WhatsApp to complete your message!
+                  </p>
+                )}
+              </form>
+            </ThreeDCard>
           </motion.div>
 
-          {/* Info Panel */}
+          {/* Quick Contact & Address Panel */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-2 flex flex-col gap-8"
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 flex"
           >
-            {/* Quick Contact */}
-            <div className="bg-cinema-card border border-cinema-border p-8">
-              <p className="section-label mb-6">Quick Contact</p>
-              <div className="space-y-4">
-                <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-4 group">
-                  <div className="w-10 h-10 border border-green-600/40 flex items-center justify-center text-green-400 group-hover:bg-green-600/20 transition-colors duration-300">
-                    <FaWhatsapp size={14} />
-                  </div>
-                  <div>
-                    <p className="text-cinema-cream text-sm">WhatsApp</p>
-                    <p className="text-cinema-muted text-xs">+91 {WHATSAPP_NUMBER.slice(2)}</p>
-                  </div>
-                </a>
-                <a href={`mailto:${EMAIL}`}
-                  className="flex items-center gap-4 group">
-                  <div className="w-10 h-10 border border-cinema-gold/30 flex items-center justify-center text-cinema-gold group-hover:bg-cinema-gold/10 transition-colors duration-300">
-                    <FaEnvelope size={14} />
-                  </div>
-                  <div>
-                    <p className="text-cinema-cream text-sm">Email</p>
-                    <p className="text-cinema-muted text-xs">{EMAIL}</p>
-                  </div>
-                </a>
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 border border-cinema-border flex items-center justify-center text-cinema-muted">
-                    <FaMapLocationDot size={14} />
-                  </div>
-                  <div>
-                    <p className="text-cinema-cream text-sm">Location</p>
-                    <p className="text-cinema-muted text-xs">Chennai, Tamil Nadu, India</p>
+            <ThreeDCard className="w-full p-8 md:p-10 flex flex-col justify-between">
+              <div>
+                <h3 className="font-display text-2xl font-bold text-studio-cream mb-6">
+                  Direct Channels
+                </h3>
+
+                <div className="space-y-6 mb-10">
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                      <FaWhatsapp size={20} />
+                    </div>
+                    <div>
+                      <p className="font-display font-bold text-studio-cream text-base group-hover:text-emerald-400 transition-colors">
+                        WhatsApp Instant
+                      </p>
+                      <p className="font-mono text-xs text-studio-muted">+91 99629 47115</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="flex items-center gap-4 group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-studio-emerald/10 border border-studio-emerald/30 flex items-center justify-center text-studio-emerald group-hover:scale-105 transition-transform">
+                      <FaEnvelope size={18} />
+                    </div>
+                    <div>
+                      <p className="font-display font-bold text-studio-cream text-base group-hover:text-studio-emerald transition-colors">
+                        Email Desk
+                      </p>
+                      <p className="font-mono text-xs text-studio-muted">{EMAIL}</p>
+                    </div>
+                  </a>
+
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-studio-muted">
+                      <FaMapLocationDot size={18} />
+                    </div>
+                    <div>
+                      <p className="font-display font-bold text-studio-cream text-base">Studio HQ</p>
+                      <p className="font-mono text-xs text-studio-muted">Chennai, Tamil Nadu, India</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Social Links */}
-            <div className="bg-cinema-card border border-cinema-border p-8">
-              <p className="section-label mb-6">Follow Our Journey</p>
-              <div className="grid grid-cols-2 gap-3">
-                {SOCIAL_LINKS.map(({ Icon, href, label, color }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-3 p-3 border border-cinema-border hover:border-cinema-gold/30 
-                               text-cinema-muted ${color} transition-all duration-300 group`}
-                  >
-                    <Icon size={16} />
-                    <span className="font-mono text-[11px] tracking-cinematic">{label.toUpperCase()}</span>
-                  </a>
-                ))}
+              {/* Social Channels */}
+              <div className="pt-6 border-t border-white/10">
+                <p className="font-mono text-xs text-studio-muted uppercase mb-4">Follow Social Media</p>
+                <div className="flex gap-3">
+                  {SOCIAL_LINKS.map(({ Icon, href, label }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-studio-muted hover:text-studio-emerald hover:border-studio-emerald transition-all"
+                    >
+                      <Icon size={16} />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
-
-            {/* CTA Card */}
-            <div className="relative border border-cinema-gold/40 p-8 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-cinema-gold/5 to-transparent" />
-              <div className="relative">
-                <p className="font-display text-2xl text-cinema-cream italic mb-3">
-                  "Your vision is waiting to become reality."
-                </p>
-                <p className="text-cinema-muted text-sm mb-4">
-                  Let's build something extraordinary together.
-                </p>
-                <p className="font-mono text-[11px] text-cinema-gold tracking-cinematic">
-                  — BROS PRODUCTIONS
-                </p>
-              </div>
-            </div>
+            </ThreeDCard>
           </motion.div>
         </div>
       </div>
     </section>
-  )
+  );
 }

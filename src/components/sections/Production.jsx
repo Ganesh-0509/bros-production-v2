@@ -1,52 +1,41 @@
 import { useState, forwardRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPlay, FaExpand, FaXmark } from "react-icons/fa6";
-import {
-  staggerContainer,
-  fadeUpVariant,
-} from "../../hooks/useReveal";
-import shortFilm1 from "../../assets/images/shortFilm1.jpg";
-import shortFilm2 from "../../assets/images/shortFilm2.jpg";
-import shortFilm3 from "../../assets/images/shortFilm3.jpg";
-// Note: `productions` prop items use `link` field.
-// App.jsx mapProduction() aliases Sanity's `videoUrl` → `link` automatically.
+import ThreeDCard from "../ui/ThreeDCard";
+import { staggerContainer, fadeUpVariant } from "../../hooks/useReveal";
 
-const CATEGORIES = ["All", "Short Film", "Ads"];
-
-const CATEGORY_COLORS = {
-  "Short Film": "text-red-400 border-red-400/30",
-  "Ad Film": "text-blue-400 border-blue-400/30",
-  // 'YouTube': 'text-cinema-gold border-cinema-gold/30',
-  // 'Poster': 'text-green-400 border-green-400/30',
-};
-
-// Position-matched fallback thumbnails — used when Sanity item has no thumbnail uploaded
-const FALLBACK_THUMBNAILS = [shortFilm1, shortFilm2, shortFilm3];
+const CATEGORY_FILTERS = [
+  "All",
+  "Ad Films",
+  "Short Films",
+  "Brand Shoot",
+  "Post Production",
+];
 
 const FALLBACK_PRODUCTIONS = [
   {
     _id: "p1",
-    title: "Anbil Mudikiren | Short film | Chennai tales | Bros Production",
-    category: "Short Film",
-    description: "A Chennai Tales film exploring the fragility of love. Directed by Sujith Babu.",
-    thumbnail: shortFilm1,
-    link: "https://youtu.be/EkX4EDGtqc0?si=sfVXmGLujvAJqNHH",
+    title: "Commercial Brand Film",
+    category: "Ad Films",
+    description: "High-impact commercial video production crafted for TV & digital media campaigns.",
+    link: "https://www.youtube.com/@brosproductionn",
+    tags: ["Cinematography", "Color Grading"],
   },
   {
     _id: "p2",
-    title: "Lilly - A tale by Arun | A Lakshith Anand Film | Esemor Productions | Chennai Tales",
-    category: "Short Film",
-    description: "A touching short film about love, loss, and remembrance. Lilly explores how memories keep our loved ones alive long after they are gone.",
-    thumbnail: shortFilm2,
-    link: "https://youtu.be/FGtf4mCjJt8?si=UITF5chi16CtMXk_",
+    title: "Original Short Film",
+    category: "Short Films",
+    description: "Narrative storytelling bringing original cinematic concepts to life.",
+    link: "https://www.youtube.com/@brosproductionn",
+    tags: ["Direction", "Screenplay"],
   },
   {
     _id: "p3",
-    title: "Vidai Peravaa | Short Film | Akash | Krisha | Aarit Bala | Lakshith | Esemor Productions",
-    category: "Short Film",
-    description: "A heartwarming short film that captures the essence of love, companionship, and the beauty of everyday moments shared between Ram and Janani.",
-    thumbnail: shortFilm3,
-    link: "https://youtu.be/H8B30f-jH4Y?si=4yiQujVeoUfmZDIc",
+    title: "Fashion & Product Showcase",
+    category: "Brand Shoot",
+    description: "Creative apparel and commercial product shoot with studio lighting.",
+    link: "https://www.youtube.com/@brosproductionn",
+    tags: ["Studio Shoot", "Styling"],
   },
 ];
 
@@ -54,44 +43,18 @@ export default function Production({ productions }) {
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxItem, setLightboxItem] = useState(null);
 
-  // ── Position-based merge for Productions ─────────────────────────
-  const displayProductions = (() => {
-    const base = FALLBACK_PRODUCTIONS.map((p) => ({ ...p }));
+  const items = productions && Array.isArray(productions) && productions.length > 0
+    ? productions
+    : FALLBACK_PRODUCTIONS;
 
-    if (productions && Array.isArray(productions) && productions.length > 0) {
-      productions.forEach((sanityProd, sanityIdx) => {
-        const idx = typeof sanityProd.order === "number" ? sanityProd.order - 1 : sanityIdx;
-
-        if (idx >= 0 && idx < base.length) {
-          base[idx] = {
-            ...base[idx],
-            ...sanityProd,
-            _id: sanityProd._id || base[idx]._id,
-            thumbnail: sanityProd.thumbnail || base[idx].thumbnail,
-          };
-        } else {
-          base.push({
-            ...sanityProd,
-            thumbnail: sanityProd.thumbnail || FALLBACK_THUMBNAILS[sanityIdx] || shortFilm1,
-          });
-        }
-      });
-    }
-
-    return base;
-  })();
-
-  const filtered =
-    activeCategory === "All"
-      ? displayProductions
-      : displayProductions.filter((p) => p.category === activeCategory);
+  const filteredItems = activeCategory === "All"
+    ? items
+    : items.filter((item) => item.category === activeCategory);
 
   return (
-    <section
-      id="production"
-      className="relative bg-cinema-black py-24 lg:py-36 overflow-hidden"
-    >
-      <div className="noise-overlay" />
+    <section id="production" className="relative bg-studio-dark py-24 lg:py-36 overflow-hidden">
+      {/* Background Accent */}
+      <div className="absolute top-1/2 left-10 w-96 h-96 bg-red-600/10 blur-[160px] pointer-events-none rounded-full" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
@@ -100,179 +63,143 @@ export default function Production({ productions }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="mb-16"
+          className="mb-14 text-center max-w-3xl mx-auto"
         >
-          <motion.div
-            variants={fadeUpVariant}
-            className="flex items-center gap-3 mb-5"
-          >
+          <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-4">
             <div className="gold-line" />
-            <span className="section-label">Production</span>
+            <span className="section-label">Bros Production House</span>
+            <div className="gold-line" />
           </motion.div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <motion.h2 variants={fadeUpVariant} className="section-title">
-              Our <em className="text-gradient-gold not-italic">Cinematic</em>{" "}
-              Work
-            </motion.h2>
-            <motion.p
-              variants={fadeUpVariant}
-              className="text-cinema-muted text-base leading-relaxed self-end lg:text-lg"
-            >
-              From short films to viral ad campaigns — every project is a
-              testament to our commitment to cinematic excellence and
-              storytelling craft.
-            </motion.p>
-          </div>
+          <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
+            Cinematic <span className="text-gradient-emerald">Storytelling</span> & Film
+          </motion.h2>
+          <motion.p variants={fadeUpVariant} className="text-studio-muted text-base leading-relaxed">
+            From original short films to commercial ad shoots, we deliver high-end cinematography, direction, and post-production.
+          </motion.p>
         </motion.div>
 
-        {/* Category Filter */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-wrap gap-2 mb-12"
-        >
-          {CATEGORIES.map((cat) => (
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
+          {CATEGORY_FILTERS.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`font-mono text-[11px] tracking-cinematic uppercase px-5 py-2 border transition-all duration-300 ${activeCategory === cat
-                  ? "border-cinema-gold bg-cinema-gold text-cinema-black"
-                  : "border-cinema-border text-cinema-muted hover:border-cinema-gold/50 hover:text-cinema-gold"
-                }`}
+              className={`font-mono text-xs tracking-wider uppercase px-5 py-2.5 rounded-full border transition-all duration-300 ${
+                activeCategory === cat
+                  ? "bg-studio-emerald text-studio-black border-studio-emerald font-bold shadow-lg"
+                  : "bg-studio-card/60 text-studio-muted border-white/10 hover:border-white/20 hover:text-studio-cream"
+              }`}
             >
               {cat}
             </button>
           ))}
-        </motion.div> */}
+        </div>
 
-        {/* Productions Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
+        {/* Grid Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
-            {filtered.map((item, i) => (
-              <ProductionCard
-                key={item._id}
-                item={item}
-                index={i}
-                onExpand={() => setLightboxItem(item)}
-              />
+            {filteredItems.map((item, index) => (
+              <motion.div
+                key={item._id || index}
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+              >
+                <ThreeDCard className="p-6 flex flex-col justify-between h-full group">
+                  <div>
+                    <div className="aspect-video bg-studio-black rounded-xl overflow-hidden relative mb-5 border border-white/10 flex items-center justify-center">
+                      {item.thumbnail ? (
+                        <img
+                          src={item.thumbnail}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        />
+                      ) : (
+                        <div className="text-center p-4">
+                          <FaPlay className="text-studio-emerald/40 text-3xl mb-2 mx-auto group-hover:scale-110 transition-transform duration-300" />
+                          <p className="font-mono text-[10px] text-studio-muted uppercase">Film Reel Preview</p>
+                        </div>
+                      )}
+                      <div
+                        onClick={() => setLightboxItem(item)}
+                        className="absolute inset-0 bg-studio-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-studio-emerald text-studio-black flex items-center justify-center shadow-lg">
+                          <FaExpand size={14} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <span className="font-mono text-[11px] text-studio-emerald uppercase tracking-wider font-semibold block mb-2">
+                      {item.category}
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-studio-cream mb-3 group-hover:text-studio-emerald transition-colors duration-300">
+                      {item.title}
+                    </h3>
+                    <p className="text-studio-muted text-sm leading-relaxed mb-6 line-clamp-3">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                    <button
+                      onClick={() => setLightboxItem(item)}
+                      className="font-mono text-xs text-studio-emerald hover:underline font-semibold"
+                    >
+                      Watch Project Details →
+                    </button>
+                  </div>
+                </ThreeDCard>
+              </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
-
-        {/* Work Process Strip */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-24 grid grid-cols-1 md:grid-cols-4 gap-px bg-cinema-border border border-cinema-border"
-        >
-          {[
-            {
-              step: "01",
-              title: "Concept",
-              desc: "Deep-dive into your vision and craft a compelling creative concept.",
-            },
-            {
-              step: "02",
-              title: "Pre-Production",
-              desc: "Scriptwriting, storyboarding, casting, and location scouting.",
-            },
-            {
-              step: "03",
-              title: "Production",
-              desc: "Cinematic shooting with professional crew and equipment.",
-            },
-            {
-              step: "04",
-              title: "Post & Deliver",
-              desc: "Expert editing, color grading, sound design, and delivery.",
-            },
-          ].map((phase) => (
-            <div
-              key={phase.step}
-              className="bg-cinema-black p-8 group hover:bg-cinema-card transition-colors duration-300"
-            >
-              <p className="font-mono text-4xl text-cinema-gold/20 mb-4 group-hover:text-cinema-gold/40 transition-colors duration-300">
-                {phase.step}
-              </p>
-              <p className="font-display text-xl text-cinema-cream font-light mb-2">
-                {phase.title}
-              </p>
-              <p className="text-cinema-muted text-sm leading-relaxed">
-                {phase.desc}
-              </p>
-            </div>
-          ))}
-        </motion.div> */}
+        </div>
       </div>
 
-      {/* Lightbox */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {lightboxItem && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-cinema-black/95 backdrop-blur-xl flex items-center justify-center p-6"
+            className="fixed inset-0 z-50 bg-studio-black/90 backdrop-blur-2xl flex items-center justify-center p-4 md:p-8"
             onClick={() => setLightboxItem(null)}
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="relative max-w-2xl w-full bg-cinema-card border border-cinema-border p-8"
+              className="glass-card max-w-3xl w-full p-6 md:p-8 relative"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setLightboxItem(null)}
-                className="absolute top-4 right-4 text-cinema-muted hover:text-cinema-cream transition-colors"
+                className="absolute top-4 right-4 w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-studio-cream hover:bg-white/10"
               >
-                <FaTimes />
+                <FaXmark size={18} />
               </button>
-              <div className="aspect-video bg-cinema-dark flex items-center justify-center mb-6 border border-cinema-border">
-                {lightboxItem.thumbnail ? (
-                  <img
-                    src={lightboxItem.thumbnail}
-                    alt={lightboxItem.title}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="text-center">
-                    <FaPlay className="text-cinema-gold/40 text-3xl mb-2 mx-auto" />
-                    <p className="font-mono text-[11px] text-cinema-border">
-                      PREVIEW NOT AVAILABLE
-                    </p>
-                  </div>
-                )}
-              </div>
-              {/* <div className="mb-2 flex items-center gap-2">
-                <span
-                  className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[lightboxItem.category] || "text-cinema-gold border-cinema-gold/30"}`}
-                >
-                  {lightboxItem.category}
-                </span>
-              </div> */}
-              {/* <h3 className="font-display text-2xl text-cinema-cream mb-3">
+
+              <span className="font-mono text-xs text-studio-emerald uppercase tracking-wider block mb-2 font-semibold">
+                {lightboxItem.category}
+              </span>
+              <h3 className="font-display text-3xl font-extrabold text-studio-cream mb-4">
                 {lightboxItem.title}
-              </h3> */}
-              <p className="text-cinema-muted text-sm leading-relaxed mb-6">
+              </h3>
+              <p className="text-studio-muted text-base leading-relaxed mb-8">
                 {lightboxItem.description}
               </p>
+
               {lightboxItem.link && (
                 <a
                   href={lightboxItem.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cinema-btn"
+                  className="cinema-btn-solid text-xs py-3 px-6"
                 >
-                  <FaPlay size={10} /> Watch on YouTube
+                  <FaPlay size={10} /> Watch Video Channel
                 </a>
               )}
             </motion.div>
@@ -282,80 +209,3 @@ export default function Production({ productions }) {
     </section>
   );
 }
-
-const ProductionCard = forwardRef(function ProductionCard(
-  { item, index, onExpand },
-  ref,
-) {
-  return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="group relative bg-cinema-card border border-cinema-border hover:border-cinema-gold/40 transition-all duration-400 overflow-hidden cursor-pointer"
-      onClick={onExpand}
-    >
-      {/* Thumbnail */}
-      <div className="aspect-video bg-cinema-dark flex items-center justify-center relative overflow-hidden">
-        {item.thumbnail ? (
-          <img
-            src={item.thumbnail}
-            alt={item.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-cinema-card to-cinema-dark">
-            <div className="text-center">
-              <FaPlay className="text-cinema-gold/30 text-2xl mb-2 mx-auto group-hover:text-cinema-gold/60 transition-colors duration-300" />
-              <p className="font-mono text-[10px] text-cinema-border tracking-cinematic">
-                ADD THUMBNAIL
-              </p>
-            </div>
-          </div>
-        )}
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-cinema-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-          <div className="w-10 h-10 rounded-full border border-cinema-gold flex items-center justify-center">
-            <FaExpand size={12} className="text-cinema-gold" />
-          </div>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="p-5">
-        <div className="flex items-center gap-2 mb-2">
-          <span
-            className={`font-mono text-[10px] tracking-cinematic uppercase border px-2 py-0.5 ${CATEGORY_COLORS[item.category] || "text-cinema-gold border-cinema-gold/30"}`}
-          >
-            {item.category}
-          </span>
-        </div>
-        <h3 className="font-display text-lg text-cinema-cream font-light mb-2 group-hover:text-cinema-gold transition-colors duration-300">
-          {item.title}
-        </h3>
-        <p className="text-cinema-muted text-sm leading-relaxed line-clamp-2">
-          {item.description}
-        </p>
-
-        {/* Tags */}
-        {item.tags && (
-          <div className="flex flex-wrap gap-1 mt-3">
-            {item.tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[10px] text-cinema-border px-2 py-0.5 bg-cinema-dark"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Bottom Gold Line Reveal */}
-      <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-cinema-gold group-hover:w-full transition-all duration-500" />
-    </motion.div>
-  );
-});

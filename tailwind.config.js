@@ -4,38 +4,51 @@ export default {
   theme: {
     extend: {
       colors: {
-        cinema: {
-          black: "#08090a",
-          dark: "#0d0e11",
-          card: "#141518",
-          border: "#22242a",
-          gold: "#d4af37",
-          "gold-light": "#e5c158",
-          "gold-dark": "#b89228",
+        studio: {
+          black: "#08090b",
+          dark: "#0f1015",
+          card: "#161820",
+          border: "#262936",
+          emerald: "#10b981",
+          "emerald-light": "#34d399",
+          "emerald-dark": "#059669",
+          gold: "#eab308",
+          "gold-light": "#fde047",
+          crimson: "#ef4444",
+          orange: "#f97316",
+          indigo: "#8b5cf6",
           cream: "#f4f4f6",
-          muted: "#8e8e93",
-          red: "#c0392b",
+          muted: "#8e8e9c",
+        },
+        cinema: {
+          black: "#08090b",
+          dark: "#0f1015",
+          card: "#161820",
+          border: "#262936",
+          gold: "#10b981",
+          "gold-light": "#34d399",
+          "gold-dark": "#059669",
+          cream: "#f4f4f6",
+          muted: "#8e8e9c",
+          red: "#ef4444",
         },
       },
       fontFamily: {
-        display: ["Cormorant Garamond", "Georgia", "serif"],
-        body: ["DM Sans", "sans-serif"],
-        mono: ["DM Mono", "monospace"],
-        accent: ["Italiana", "serif"],
+        display: ["Plus Jakarta Sans", "Outfit", "sans-serif"],
+        body: ["DM Sans", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "DM Mono", "monospace"],
+        accent: ["Plus Jakarta Sans", "sans-serif"],
       },
       letterSpacing: {
-        cinematic: "0.25em",
-        ultra: "0.4em",
-      },
-      backgroundImage: {
-        noise:
-          "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E\")",
+        cinematic: "0.2em",
+        ultra: "0.35em",
       },
       animation: {
         "fade-up": "fadeUp 0.8s ease forwards",
         "fade-in": "fadeIn 1s ease forwards",
-        marquee: "marquee 30s linear infinite",
-        "pulse-gold": "pulseGold 3s ease-in-out infinite",
+        marquee: "marquee 35s linear infinite",
+        "pulse-glow": "pulseGlow 3s ease-in-out infinite",
+        float: "float 6s ease-in-out infinite",
       },
       keyframes: {
         fadeUp: {
@@ -50,9 +63,13 @@ export default {
           from: { transform: "translateX(0%)" },
           to: { transform: "translateX(-50%)" },
         },
-        pulseGold: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.5" },
+        pulseGlow: {
+          "0%, 100%": { opacity: "0.8", transform: "scale(1)" },
+          "50%": { opacity: "0.4", transform: "scale(1.05)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
       },
     },
