@@ -109,15 +109,21 @@
   .cinema-btn {
     @apply inline-flex items-center gap-3 border border-studio-gold/80 text-studio-gold px-7 py-3.5 
            font-mono text-xs tracking-cinematic uppercase rounded-full font-semibold
-           hover:bg-studio-gold hover:text-studio-canvas hover:border-studio-gold
            transition-all duration-300 focus-visible:ring-2 focus-visible:ring-studio-gold shadow-lg;
+  }
+  .cinema-btn:hover {
+    background-color: #f59e0b;
+    color: #050507;
+    border-color: #f59e0b;
   }
 
   .cinema-btn-solid {
     @apply inline-flex items-center gap-3 bg-studio-gold text-studio-canvas px-7 py-3.5 
            font-mono text-xs tracking-cinematic uppercase rounded-full font-bold
-           hover:bg-amber-400
            transition-all duration-300 focus-visible:ring-2 focus-visible:ring-studio-gold shadow-lg;
+  }
+  .cinema-btn-solid:hover {
+    background-color: #fbbf24;
   }
 
   .card-cinema {
