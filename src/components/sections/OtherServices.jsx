@@ -26,21 +26,21 @@ export default function OtherServices() {
         >
           <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-4">
             <div className="gold-line" />
-            <span className="section-label">Bento Matrix Architecture</span>
+            <span className="section-label">Our Core Divisions</span>
             <div className="gold-line" />
           </motion.div>
           <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
-            Corporate Divisions <span className="text-gradient-gold">& Matrix</span>
+            Corporate Divisions <span className="text-gradient-gold">& Services</span>
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="text-studio-muted text-base leading-relaxed">
-            Asymmetric structural bento grid mapping Film Production, Digital Growth, Custom Apparel, and Texture-Mapped Printora media.
+            Specialized expertise across Film Production, Digital Growth, Custom Apparel, and Printora Media.
           </motion.p>
         </motion.div>
 
-        {/* Bento Grid Matrix (refactor.pdf Page 4 & 5) */}
+        {/* Services Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
-          {/* ── Bento Card 1: 3D Tilt Production Showcase (Span 8 Cols) ── */}
+          {/* ── Service Card 1: Film & Ad Production Showcase ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ export default function OtherServices() {
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <span className="font-mono text-xs tracking-wider uppercase px-3 py-1 rounded-full bg-[#E11D48]/15 border border-[#E11D48]/30 text-[#E11D48] font-semibold">
-                    Span 8 · Film & Ad Production
+                    Film & Ad Production
                   </span>
                   <div className="w-12 h-12 rounded-2xl bg-[#E11D48]/15 border border-[#E11D48]/30 flex items-center justify-center text-[#E11D48]">
                     <FaFilm size={22} />
@@ -63,7 +63,7 @@ export default function OtherServices() {
                   Bros Production House
                 </h3>
                 <p className="text-studio-muted text-base leading-relaxed mb-8">
-                  3D tilt production showcase with real-time cursor tracking offsets up to 15 degrees in 3D space. Direction, cinematography, commercial ad films, and post-production suites.
+                  Complete film production services including direction, cinematography, commercial ad films, and professional post-production.
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-8">
@@ -79,12 +79,12 @@ export default function OtherServices() {
                 <Link to="/#production" className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2">
                   Explore Film Showcase <FaArrowRight size={12} />
                 </Link>
-                <span className="font-mono text-xs text-studio-muted">Cinema Spec</span>
+                <span className="font-mono text-xs text-studio-muted">Full Production</span>
               </div>
             </ThreeDCard>
           </motion.div>
 
-          {/* ── Bento Card 2: Digital Growth Analytics Engine (Span 4 Cols) ── */}
+          {/* ── Service Card 2: Digital Growth Analytics ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ export default function OtherServices() {
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <span className="font-mono text-xs tracking-wider uppercase px-3 py-1 rounded-full bg-[#06B6D4]/15 border border-[#06B6D4]/30 text-[#06B6D4] font-semibold">
-                    Span 4 · Analytics
+                    Digital Growth
                   </span>
                   <div className="w-12 h-12 rounded-2xl bg-[#06B6D4]/15 border border-[#06B6D4]/30 flex items-center justify-center text-[#06B6D4]">
                     <FaChartLine size={20} />
@@ -104,13 +104,13 @@ export default function OtherServices() {
                 </div>
 
                 <h3 className="font-display text-2xl font-extrabold text-studio-text mb-3 group-hover:text-[#06B6D4] transition-colors duration-300">
-                  Growth Analytics Engine
+                  Growth Analytics
                 </h3>
                 <p className="text-studio-muted text-sm leading-relaxed mb-6">
-                  Embedded interactive live graph displaying performance metrics with animated SVG draw lines and neon hover nodes.
+                  Data-driven performance campaigns, viral marketing, and conversion optimization to scale your business.
                 </p>
 
-                {/* Animated SVG Draw Line Metric Widget */}
+                {/* Animated Metric Widget */}
                 <div className="p-4 glass-sm rounded-xl border border-white/10 mb-6">
                   <div className="flex justify-between items-center mb-2">
                     <span className="font-mono text-[11px] text-studio-muted">Campaign ROAS</span>
@@ -131,13 +131,13 @@ export default function OtherServices() {
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                 <Link to="/#marketing" className="font-mono text-xs text-[#06B6D4] hover:underline font-semibold">
-                  Growth Pipelines →
+                  Growth Marketing →
                 </Link>
               </div>
             </ThreeDCard>
           </motion.div>
 
-          {/* ── Bento Card 3: Apparel Catalog 3D Pin Card (Span 4 Cols) ── */}
+          {/* ── Service Card 3: Apparel Catalog ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -156,7 +156,7 @@ export default function OtherServices() {
               >
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <span className="font-mono text-xs tracking-wider uppercase px-3 py-1 rounded-full bg-[#84CC16]/15 border border-[#84CC16]/30 text-[#84CC16] font-semibold">
-                    Span 4 · Streetwear
+                    Custom Streetwear
                   </span>
                   <div className="w-12 h-12 rounded-2xl bg-[#84CC16]/15 border border-[#84CC16]/30 flex items-center justify-center text-[#84CC16]">
                     <FaShirt size={20} />
@@ -167,10 +167,10 @@ export default function OtherServices() {
                   Bros Clothing
                 </h3>
                 <p className="text-studio-muted text-sm leading-relaxed mb-6">
-                  Streetwear showcase featuring an animated 3D pin component that pops up on hover, directing users to drop collections.
+                  Exclusive urban streetwear, custom merchandise, and limited drop collections crafted with premium fabrics.
                 </p>
 
-                {/* Animated 3D Pin Component */}
+                {/* Animated Pin Component */}
                 <motion.div
                   animate={{ y: pinHovered ? -12 : 0, scale: pinHovered ? 1.05 : 1 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -181,7 +181,7 @@ export default function OtherServices() {
                   </div>
                   <div>
                     <span className="font-mono text-xs text-studio-text font-bold block">New Collection Drop</span>
-                    <span className="font-mono text-[10px] text-studio-muted">Tap to view oversized merch</span>
+                    <span className="font-mono text-[10px] text-[#84CC16]">Tap to view oversized merch</span>
                   </div>
                 </motion.div>
               </div>
@@ -194,7 +194,7 @@ export default function OtherServices() {
             </ThreeDCard>
           </motion.div>
 
-          {/* ── Bento Card 4: Printora Texture Reveal Canvas (Span 8 Cols) ── */}
+          {/* ── Service Card 4: Printora Texture Showcase ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -206,7 +206,7 @@ export default function OtherServices() {
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
                   <span className="font-mono text-xs tracking-wider uppercase px-3 py-1 rounded-full bg-[#D946EF]/15 border border-[#D946EF]/30 text-[#D946EF] font-semibold">
-                    Span 8 · Canvas Reveal Mask
+                    High-Gloss Printing
                   </span>
                   <div className="w-12 h-12 rounded-2xl bg-[#D946EF]/15 border border-[#D946EF]/30 flex items-center justify-center text-[#D946EF]">
                     <FaPrint size={22} />
@@ -214,13 +214,13 @@ export default function OtherServices() {
                 </div>
 
                 <h3 className="font-display text-3xl md:text-4xl font-extrabold text-studio-text mb-4 group-hover:text-[#D946EF] transition-colors duration-300">
-                  Bros Printora Texture Canvas
+                  Bros Printora Media
                 </h3>
                 <p className="text-studio-muted text-base leading-relaxed mb-6">
-                  Interactive print collateral showcase where hovering reveals hidden high-definition UV textures beneath an SVG mask layer. Custom business cards, wall posters, and polaroid prints.
+                  Premium print collateral featuring high-definition UV finishes, custom business cards, wall posters, and merchandise printing.
                 </p>
 
-                {/* SVG Texture Mask Reveal Box */}
+                {/* Texture Reveal Box */}
                 <div
                   onMouseEnter={() => setTextureRevealed(true)}
                   onMouseLeave={() => setTextureRevealed(false)}
@@ -232,7 +232,7 @@ export default function OtherServices() {
                   }}
                 >
                   <span className="font-mono text-xs text-[#D946EF] font-bold tracking-widest uppercase">
-                    {textureRevealed ? "✨ High-Definition UV Texture Revealed!" : "Hover Cursor Here To Reveal UV Print Mask Layer"}
+                    {textureRevealed ? "✨ Premium UV Texture Finish" : "Hover to preview high-definition print texture"}
                   </span>
                 </div>
               </div>
@@ -241,7 +241,7 @@ export default function OtherServices() {
                 <Link to="/printora" className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2">
                   Order Print Collateral <FaArrowRight size={12} />
                 </Link>
-                <span className="font-mono text-xs text-studio-muted">UV Print Mask Tech</span>
+                <span className="font-mono text-xs text-studio-muted">Premium Finish</span>
               </div>
             </ThreeDCard>
           </motion.div>

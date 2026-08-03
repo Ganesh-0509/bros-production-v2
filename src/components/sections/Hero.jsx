@@ -30,7 +30,9 @@ const PILLARS = [
     color: "text-[#06B6D4]",
     stats: "+50M Audience Reach",
     href: "#marketing",
-    mediaPreview: "Growth Analytics Engine",
+    mediaType: "graph",
+    mediaPreview: "Growth Analytics",
+    ctaText: "View Marketing Services",
   },
   {
     id: "clothing",
@@ -101,7 +103,7 @@ export default function Hero({ data }) {
         <div className="absolute inset-0 bg-gradient-to-b from-studio-canvas/80 via-studio-canvas/50 to-studio-canvas" />
       </div>
 
-      {/* Background SVG Vector Beam Light System (refactor.pdf Page 4) */}
+      {/* Background Lighting */}
       <div className="absolute inset-0 pointer-events-none opacity-25 z-0">
         <svg className="w-full h-full" viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <path
@@ -140,7 +142,7 @@ export default function Hero({ data }) {
           <div className="gold-line" />
         </motion.div>
 
-        {/* Kinetic Headline Component with Y-Axis Perspective Rotation (refactor.pdf Page 4) */}
+        {/* Main Headline */}
         <div className="mb-6">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -174,17 +176,17 @@ export default function Hero({ data }) {
           transition={{ delay: 0.45, duration: 0.6 }}
           className="text-studio-muted text-base sm:text-lg md:text-xl font-body max-w-2xl leading-relaxed mb-8"
         >
-          Film Production. Digital Growth Pipelines. Custom Streetwear Apparel. High-Gloss Printing. A dark glassmorphic studio architecture unifying 4 corporate divisions under one umbrella.
+          Film Production. Digital Growth. Custom Streetwear Apparel. High-Gloss Printing. Unifying 4 specialized divisions under one creative studio banner.
         </motion.p>
 
-        {/* Dual Call-to-Action Cluster (refactor.pdf Page 4) */}
+        {/* Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.6 }}
           className="flex flex-wrap items-center gap-4 mb-12"
         >
-          {/* Primary CTA: Moving Border Gradient */}
+          {/* Primary CTA */}
           <button
             onClick={() => scrollToSection("#services")}
             className="cinema-btn-solid text-xs py-3.5 px-8 relative overflow-hidden group"
@@ -193,7 +195,7 @@ export default function Hero({ data }) {
             <div className="absolute inset-0 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           </button>
 
-          {/* Secondary CTA: Glassmorphic Video Lightbox Button */}
+          {/* Secondary CTA */}
           <button
             onClick={() => setShowVideoModal(true)}
             className="glass-md text-studio-text hover:text-studio-gold border border-white/10 px-7 py-3.5 rounded-full font-mono text-xs uppercase tracking-wider inline-flex items-center gap-3 transition-all duration-300 hover:border-studio-gold/50"
@@ -205,7 +207,7 @@ export default function Hero({ data }) {
           </button>
         </motion.div>
 
-        {/* Interactive 4-Pillar Vertical Switcher Dock (refactor.pdf Page 4) */}
+        {/* Division Switcher */}
         <div className="mb-12">
           {/* Segmented Pill Dock */}
           <div className="flex flex-wrap items-center gap-2 p-1.5 glass-md rounded-full max-w-2xl mb-8 border border-white/10">
@@ -220,7 +222,6 @@ export default function Hero({ data }) {
                     isActive ? "text-studio-canvas font-bold" : "text-studio-muted hover:text-studio-text"
                   }`}
                 >
-                  {/* Background Highlight Pill Physics (k=350, c=28, m=0.8 per PDF spec) */}
                   {isActive && (
                     <motion.div
                       layoutId="activeDockPill"
@@ -296,31 +297,30 @@ export default function Hero({ data }) {
                 <selectedPillar.icon size={30} />
               </div>
               <span className="font-mono text-xs uppercase tracking-widest text-studio-muted mb-2 font-semibold">
-                Interactive Preview Stage
+                Division Showcase
               </span>
               <h4 className="font-display text-2xl font-bold text-studio-text mb-3">
                 {selectedPillar.mediaPreview}
               </h4>
               <p className="text-studio-muted text-xs max-w-sm leading-relaxed mb-6">
-                Real-time asset viewport rendering showreels, live campaign growth lines, 3D clothing pins, and high-definition UV print masks.
+                Explore our portfolio of showreels, marketing campaigns, custom streetwear apparel, and premium print collateral.
               </p>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 glass-sm font-mono text-[11px] text-studio-gold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                Live GPU Render Engine Active
+                Live Studio Rendering Active
               </div>
             </ThreeDCard>
           </div>
         </div>
       </div>
 
-      {/* Collective Reel Video Modal Lightbox (refactor.pdf Page 4) */}
+      {/* Video Modal Lightbox */}
       <AnimatePresence>
         {showVideoModal && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            // Modal Lightbox Scale Physics from refactor.pdf Page 7: k=200, c=20, m=1.2
             transition={{ type: "spring", stiffness: 200, damping: 20, mass: 1.2 }}
             className="fixed inset-0 z-50 bg-studio-canvas/90 backdrop-blur-2xl flex items-center justify-center p-4 md:p-8"
             onClick={() => setShowVideoModal(false)}

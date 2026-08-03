@@ -110,7 +110,7 @@ export default function Contact() {
           >
             <ThreeDCard accentColor={activeToken.color} className="w-full p-8 md:p-10">
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* 1. Vertical Selector Grid (refactor.pdf Page 6) */}
+                {/* 1. Vertical Selector Grid */}
                 <div>
                   <label className="block font-mono text-xs text-studio-muted uppercase mb-3">
                     1. Select Corporate Division *
@@ -140,7 +140,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* 2. Dynamic Range Slider (refactor.pdf Page 6) */}
+                {/* 2. Dynamic Range Slider */}
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <label className="font-mono text-xs text-studio-muted uppercase">
@@ -189,7 +189,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* 3. Interactive Asset Dropzone (refactor.pdf Page 6) */}
+                {/* 3. Asset Dropzone */}
                 <div>
                   <label className="block font-mono text-xs text-studio-muted uppercase mb-2">
                     3. Project Brief & Asset Dropzone

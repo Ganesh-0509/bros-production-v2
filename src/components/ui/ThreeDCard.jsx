@@ -8,7 +8,7 @@ export default function ThreeDCard({ children, className = "", accentColor = "#F
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
 
-  const maxTilt = 15; // Max 15 degrees 3D rotation per PDF spec
+  const maxTilt = 15;
 
   const handleMouseMove = (e) => {
     if (!cardRef.current) return;
@@ -48,14 +48,13 @@ export default function ThreeDCard({ children, className = "", accentColor = "#F
         rotateY: rotY,
         scale: hovered ? 1.02 : 1,
       }}
-      // Physics Spring parameters from refactor.pdf Page 6: k=300, c=30, m=1.0
       transition={{ type: "spring", stiffness: 300, damping: 30, mass: 1.0 }}
       style={{ transformStyle: "preserve-3d" }}
       className={`relative overflow-hidden rounded-2xl glass-md transition-shadow duration-300 ${
         hovered ? "shadow-2xl border-white/20" : ""
       } ${className}`}
     >
-      {/* Dynamic Cursor Spotlight Radial Layer (refactor.pdf Page 7) */}
+      {/* Dynamic Cursor Spotlight Radial Layer */}
       {hovered && (
         <div
           className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-10"

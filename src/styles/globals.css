@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Base Canvas & Tokens (refactor.pdf) ───────────────────────── */
+/* ─── Base Canvas & Tokens ───────────────────────── */
 @layer base {
   :root {
     --surface-canvas: #050507;
@@ -61,7 +61,7 @@
   }
 }
 
-/* ─── Surface Elevation & Glassmorphic Utilities (refactor.pdf) ─── */
+/* ─── Surface Elevation & Glassmorphic Utilities ─── */
 @layer components {
   .glass-sm {
     backdrop-filter: blur(8px);

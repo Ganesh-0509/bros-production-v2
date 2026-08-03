@@ -43,7 +43,7 @@ const STYLE_FEATURES = [
   {
     icon: "👟",
     title: "Footwear",
-    desc: "Curated sneakers, loafers and sport shoes for every lifestyle — comfort-engineered for all-day wear.",
+    desc: "Curated sneakers, loafers and sport shoes for every lifestyle — built for all-day comfort.",
     tags: ["Ergonomic Sole", "Breathable Mesh", "Limited Drops"],
   },
   {

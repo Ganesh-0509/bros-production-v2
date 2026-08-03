@@ -25,7 +25,7 @@ export default function Navbar() {
     return localStorage.getItem('theme') || 'dark'
   })
 
-  // Scroll transformation trigger at scrollY = 50px per refactor.pdf Page 8
+  // Scroll transformation trigger
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', handleScroll)

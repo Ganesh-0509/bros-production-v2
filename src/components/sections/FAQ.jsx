@@ -19,7 +19,7 @@ const FALLBACK_FAQS = [
     _id: "f3",
     question: "How does BROS Digital Marketing grow brands?",
     answer:
-      "We engineer performance ad campaigns across Meta & Google, manage viral short-form video pipelines, and optimize SEO for high conversion.",
+      "We create performance ad campaigns across Meta & Google, manage viral short-form video content, and optimize SEO for high conversion.",
   },
   {
     _id: "f4",
