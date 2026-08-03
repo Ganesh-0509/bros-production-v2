@@ -347,14 +347,14 @@ export const dummyData = {
         "Working with Bros Production was a great experience. Even though they are a young and growing team, their dedication, creativity, and commitment to delivering quality work really stood out. What I appreciated most was their friendly and approachable nature—they made the entire process comfortable and collaborative rather than feeling like a typical client-agency relationship.The team was always open to ideas, quick to respond, and genuinely invested in helping me grow. Their enthusiasm and willingness to learn and adapt are some of their biggest strengths.As they continue to grow, adding more detailed performance insights and analytics reports could make their service even stronger. Overall, it was a positive experience, and I look forward to seeing Bros Production achieve even greater success in the future.",
       rating: 5,
     },
-    // {
-    //   _id: "t3",
-    //   name: "Santhosh Raj",
-    //   role: "Director",
-    //   company: "Chennai Tales",
-    //   quote:
-    //     "Working with Bros Productions on our short film was seamless. Their production quality rivals what you see in feature films.",
-    //   rating: 4,
-    // },
+    {
+      _id: "t3",
+      name: "Santhosh Raj",
+      role: "Director",
+      company: "Chennai Tales",
+      quote:
+        "Working with Bros Production on our short film was seamless. Their dedication and production quality rival what you see in feature films.",
+      rating: 5,
+    },
   ],
 };
