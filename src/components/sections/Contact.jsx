@@ -1,19 +1,24 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FaWhatsapp, FaEnvelope, FaMapLocationDot, FaPaperPlane, FaInstagram, FaYoutube, FaLinkedin } from "react-icons/fa6";
+import { FaWhatsapp, FaEnvelope, FaMapLocationDot, FaPaperPlane, FaInstagram, FaYoutube, FaLinkedin, FaCloudArrowUp } from "react-icons/fa6";
 import ThreeDCard from "../ui/ThreeDCard";
 import { staggerContainer, fadeUpVariant } from "../../hooks/useReveal";
 
 const WHATSAPP_NUMBER = "919962947115";
 const EMAIL = "brosproductionn@gmail.com";
 
-const SERVICES = [
-  "Bros Production",
-  "Digital Marketing",
-  "Bros Clothing",
-  "Bros Printora",
-  "Brand Identity",
-  "Short Film Shoot",
+const VERTICAL_TOKENS = [
+  { id: "production", name: "Bros Production", color: "#E11D48" },
+  { id: "marketing", name: "Digital Marketing", color: "#06B6D4" },
+  { id: "clothing", name: "Bros Clothing", color: "#84CC16" },
+  { id: "printora", name: "Bros Printora", color: "#D946EF" },
+];
+
+const BUDGET_TIERS = [
+  "₹25,000 - ₹50,000 (Local Campaign)",
+  "₹50,000 - ₹1,50,000 (Regional Launch)",
+  "₹1,50,000 - ₹5,000,00 (State Campaign)",
+  "₹5,00,000+ (National / Enterprise)",
 ];
 
 const SOCIAL_LINKS = [
@@ -24,17 +29,27 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Contact() {
+  const [selectedVertical, setSelectedVertical] = useState("production");
+  const [budgetIndex, setBudgetIndex] = useState(1);
+  const [dragOver, setDragOver] = useState(false);
+  const [files, setFiles] = useState([]);
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
-    service: "Bros Production",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const activeToken = VERTICAL_TOKENS.find((v) => v.id === selectedVertical) || VERTICAL_TOKENS[0];
+
+  const handleFileDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      const droppedFiles = Array.from(e.dataTransfer.files).map((f) => f.name);
+      setFiles((prev) => [...prev, ...droppedFiles]);
+    }
   };
 
   const handleSubmit = (e) => {
@@ -44,7 +59,9 @@ export default function Contact() {
     if (form.name) msg += `*Name:* ${form.name}%0A`;
     if (form.email) msg += `*Email:* ${form.email}%0A`;
     if (form.phone) msg += `*Phone:* ${form.phone}%0A`;
-    if (form.service) msg += `*Service Required:* ${form.service}%0A`;
+    msg += `*Selected Division:* ${activeToken.name}%0A`;
+    msg += `*Estimated Budget:* ${BUDGET_TIERS[budgetIndex]}%0A`;
+    if (files.length > 0) msg += `*Attached Files:* ${files.join(", ")}%0A`;
     if (form.message) msg += `*Message:* ${form.message}`;
 
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
@@ -53,9 +70,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative bg-studio-dark py-24 lg:py-36 overflow-hidden">
-      {/* Background Accent */}
-      <div className="absolute top-1/2 right-10 w-96 h-96 bg-studio-emerald/10 blur-[160px] pointer-events-none rounded-full" />
+    <section id="contact" className="relative bg-studio-canvas py-24 lg:py-36 overflow-hidden">
+      {/* Dynamic Background Accent Glow matching active vertical */}
+      <div
+        className="absolute top-1/2 right-10 w-96 h-96 blur-[180px] pointer-events-none rounded-full transition-colors duration-500"
+        style={{ backgroundColor: `${activeToken.color}20` }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
@@ -68,14 +88,14 @@ export default function Contact() {
         >
           <motion.div variants={fadeUpVariant} className="flex items-center justify-center gap-3 mb-4">
             <div className="gold-line" />
-            <span className="section-label">Start A Project</span>
+            <span className="section-label">Intake Workflow</span>
             <div className="gold-line" />
           </motion.div>
           <motion.h2 variants={fadeUpVariant} className="section-title mb-4">
-            Let's Build Something <span className="text-gradient-emerald">Extraordinary</span>
+            Project <span className="text-gradient-gold">Intake Desk</span>
           </motion.h2>
           <motion.p variants={fadeUpVariant} className="text-studio-muted text-base leading-relaxed">
-            Have an upcoming film project, marketing push, fashion line, or print batch? Reach out and let's get to work.
+            Interactive workflow supporting target division selection, spring-driven budget sliders, and direct asset dropzones.
           </motion.p>
         </motion.div>
 
@@ -88,8 +108,60 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 flex"
           >
-            <ThreeDCard className="w-full p-8 md:p-10">
+            <ThreeDCard accentColor={activeToken.color} className="w-full p-8 md:p-10">
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* 1. Vertical Selector Grid (refactor.pdf Page 6) */}
+                <div>
+                  <label className="block font-mono text-xs text-studio-muted uppercase mb-3">
+                    1. Select Corporate Division *
+                  </label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {VERTICAL_TOKENS.map((v) => {
+                      const isSelected = selectedVertical === v.id;
+                      return (
+                        <button
+                          type="button"
+                          key={v.id}
+                          onClick={() => setSelectedVertical(v.id)}
+                          className={`p-3.5 rounded-xl border text-left font-mono text-xs font-semibold transition-all ${
+                            isSelected
+                              ? "glass-md text-studio-text shadow-lg"
+                              : "bg-white/5 border-white/10 text-studio-muted hover:border-white/20"
+                          }`}
+                          style={{
+                            borderColor: isSelected ? v.color : undefined,
+                            color: isSelected ? v.color : undefined,
+                          }}
+                        >
+                          ● {v.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 2. Dynamic Range Slider (refactor.pdf Page 6) */}
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <label className="font-mono text-xs text-studio-muted uppercase">
+                      2. Estimated Budget Expectation
+                    </label>
+                    <span className="font-mono text-xs font-bold" style={{ color: activeToken.color }}>
+                      {BUDGET_TIERS[budgetIndex]}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="3"
+                    step="1"
+                    value={budgetIndex}
+                    onChange={(e) => setBudgetIndex(parseInt(e.target.value))}
+                    className="w-full h-2 bg-studio-canvas rounded-lg appearance-none cursor-pointer accent-amber-500"
+                  />
+                </div>
+
+                {/* Name & Email Fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Your Name *</label>
@@ -97,10 +169,10 @@ export default function Contact() {
                       type="text"
                       name="name"
                       value={form.name}
-                      onChange={handleChange}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
                       required
                       placeholder="Alex Smith"
-                      className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors"
+                      className="w-full bg-studio-canvas border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-text placeholder:text-zinc-600 focus:border-amber-500 transition-colors"
                     />
                   </div>
                   <div>
@@ -109,66 +181,64 @@ export default function Contact() {
                       type="email"
                       name="email"
                       value={form.email}
-                      onChange={handleChange}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
                       required
                       placeholder="alex@company.com"
-                      className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors"
+                      className="w-full bg-studio-canvas border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-text placeholder:text-zinc-600 focus:border-amber-500 transition-colors"
                     />
                   </div>
                 </div>
 
+                {/* 3. Interactive Asset Dropzone (refactor.pdf Page 6) */}
                 <div>
-                  <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Phone Number</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange}
-                    placeholder="+91 99629 47115"
-                    className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors"
-                  />
-                </div>
-
-                {/* Service Selector Pills */}
-                <div>
-                  <label className="block font-mono text-xs text-studio-muted uppercase mb-3">Select Service Category</label>
-                  <div className="flex flex-wrap gap-2">
-                    {SERVICES.map((svc) => (
-                      <button
-                        type="button"
-                        key={svc}
-                        onClick={() => setForm((prev) => ({ ...prev, service: svc }))}
-                        className={`font-mono text-xs px-4 py-2 rounded-full border transition-all ${
-                          form.service === svc
-                            ? "bg-studio-emerald text-studio-black border-studio-emerald font-bold"
-                            : "bg-white/5 border-white/10 text-studio-muted hover:border-white/20"
-                        }`}
-                      >
-                        {svc}
-                      </button>
-                    ))}
+                  <label className="block font-mono text-xs text-studio-muted uppercase mb-2">
+                    3. Project Brief & Asset Dropzone
+                  </label>
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      setDragOver(true);
+                    }}
+                    onDragLeave={() => setDragOver(false)}
+                    onDrop={handleFileDrop}
+                    className={`border-2 border-dashed rounded-xl p-6 text-center transition-all ${
+                      dragOver ? "border-amber-500 bg-amber-500/10" : "border-white/10 bg-studio-canvas/50"
+                    }`}
+                  >
+                    <FaCloudArrowUp size={24} className="mx-auto mb-2 text-studio-muted" />
+                    <p className="font-mono text-xs text-studio-muted mb-1">
+                      Drag & Drop project brief files or script assets here
+                    </p>
+                    {files.length > 0 && (
+                      <p className="font-mono text-xs text-emerald-400 font-bold mt-2">
+                        Attached ({files.length}): {files.join(", ")}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Project Brief & Details</label>
+                  <label className="block font-mono text-xs text-studio-muted uppercase mb-2">Message</label>
                   <textarea
-                    name="message"
-                    rows="4"
+                    rows="3"
                     value={form.message}
-                    onChange={handleChange}
-                    placeholder="Tell us about your project timeline, goals, and budget..."
-                    className="w-full bg-studio-black border border-white/10 rounded-xl px-4 py-3.5 text-sm text-studio-cream placeholder:text-zinc-600 focus:border-studio-emerald transition-colors resize-none"
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    placeholder="Provide additional details regarding deliverables and timelines..."
+                    className="w-full bg-studio-canvas border border-white/10 rounded-xl px-4 py-3 text-sm text-studio-text placeholder:text-zinc-600 focus:border-amber-500 transition-colors resize-none"
                   />
                 </div>
 
-                <button type="submit" className="cinema-btn-solid w-full justify-center py-4 text-xs">
-                  <FaPaperPlane size={12} /> Send Inquiry via WhatsApp
+                <button
+                  type="submit"
+                  className="cinema-btn-solid w-full justify-center py-4 text-xs"
+                  style={{ backgroundColor: activeToken.color, color: "#050507" }}
+                >
+                  <FaPaperPlane size={12} /> Dispatch Intake Brief via WhatsApp
                 </button>
 
                 {submitted && (
                   <p className="font-mono text-xs text-emerald-400 text-center mt-2">
-                    ✓ Opening WhatsApp to complete your message!
+                    ✓ Dispatching brief details to WhatsApp!
                   </p>
                 )}
               </form>
@@ -183,9 +253,9 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 flex"
           >
-            <ThreeDCard className="w-full p-8 md:p-10 flex flex-col justify-between">
+            <ThreeDCard accentColor={activeToken.color} className="w-full p-8 md:p-10 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-2xl font-bold text-studio-cream mb-6">
+                <h3 className="font-display text-2xl font-bold text-studio-text mb-6">
                   Direct Channels
                 </h3>
 
@@ -196,26 +266,23 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
                       <FaWhatsapp size={20} />
                     </div>
                     <div>
-                      <p className="font-display font-bold text-studio-cream text-base group-hover:text-emerald-400 transition-colors">
+                      <p className="font-display font-bold text-studio-text text-base group-hover:text-amber-400 transition-colors">
                         WhatsApp Instant
                       </p>
                       <p className="font-mono text-xs text-studio-muted">+91 99629 47115</p>
                     </div>
                   </a>
 
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    className="flex items-center gap-4 group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-studio-emerald/10 border border-studio-emerald/30 flex items-center justify-center text-studio-emerald group-hover:scale-105 transition-transform">
+                  <a href={`mailto:${EMAIL}`} className="flex items-center gap-4 group">
+                    <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform">
                       <FaEnvelope size={18} />
                     </div>
                     <div>
-                      <p className="font-display font-bold text-studio-cream text-base group-hover:text-studio-emerald transition-colors">
+                      <p className="font-display font-bold text-studio-text text-base group-hover:text-cyan-400 transition-colors">
                         Email Desk
                       </p>
                       <p className="font-mono text-xs text-studio-muted">{EMAIL}</p>
@@ -227,14 +294,13 @@ export default function Contact() {
                       <FaMapLocationDot size={18} />
                     </div>
                     <div>
-                      <p className="font-display font-bold text-studio-cream text-base">Studio HQ</p>
+                      <p className="font-display font-bold text-studio-text text-base">Studio HQ</p>
                       <p className="font-mono text-xs text-studio-muted">Chennai, Tamil Nadu, India</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Social Channels */}
               <div className="pt-6 border-t border-white/10">
                 <p className="font-mono text-xs text-studio-muted uppercase mb-4">Follow Social Media</p>
                 <div className="flex gap-3">
@@ -245,7 +311,7 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-studio-muted hover:text-studio-emerald hover:border-studio-emerald transition-all"
+                      className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-studio-muted hover:text-studio-gold hover:border-studio-gold transition-all"
                     >
                       <Icon size={16} />
                     </a>
