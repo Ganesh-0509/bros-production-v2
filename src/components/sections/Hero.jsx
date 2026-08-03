@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
 import { FaPlay, FaFilm, FaChartLine, FaShirt, FaPrint, FaArrowRight } from "react-icons/fa6";
 import ThreeDCard from "../ui/ThreeDCard";
 import heroVideoBg from "../../assets/videos/bros_prod_landing_animation.mp4";
@@ -263,18 +264,25 @@ export default function Hero({ data }) {
               </div>
 
               <div className="pt-6 border-t border-white/10 flex items-center justify-between">
-                <a
-                  href={selectedPillar.href}
-                  onClick={(e) => {
-                    if (!selectedPillar.isRoute) {
+                {selectedPillar.isRoute ? (
+                  <Link
+                    to={selectedPillar.href}
+                    className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2"
+                  >
+                    Enter {selectedPillar.title} <FaArrowRight size={12} />
+                  </Link>
+                ) : (
+                  <a
+                    href={selectedPillar.href}
+                    onClick={(e) => {
                       e.preventDefault();
                       scrollToSection(selectedPillar.href);
-                    }
-                  }}
-                  className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2"
-                >
-                  Enter {selectedPillar.title} <FaArrowRight size={12} />
-                </a>
+                    }}
+                    className="cinema-btn-solid text-xs py-3 px-6 inline-flex items-center gap-2"
+                  >
+                    Enter {selectedPillar.title} <FaArrowRight size={12} />
+                  </a>
+                )}
                 <span className="font-mono text-xs text-studio-muted">{selectedPillar.badge}</span>
               </div>
             </ThreeDCard>

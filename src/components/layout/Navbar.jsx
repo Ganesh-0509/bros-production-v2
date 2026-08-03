@@ -8,6 +8,8 @@ const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Marketing', href: '#marketing' },
   { label: 'Production', href: '#production' },
+  { label: 'Clothing', href: '/clothing', isRoute: true },
+  { label: 'Printora', href: '/printora', isRoute: true },
   { label: 'Careers', href: '/careers', isRoute: true },
   { label: 'Contact', href: '#contact' },
 ]
