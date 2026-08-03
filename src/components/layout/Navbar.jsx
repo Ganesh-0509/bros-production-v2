@@ -65,38 +65,30 @@ export default function Navbar() {
           }`}
         >
           <div className="flex items-center justify-between">
-            {/* Logo */}
+            {/* Logo matching BROS | COMPANIES brand mark */}
             {isHomePage ? (
               <a
                 href="#"
                 onClick={(e) => handleNavClick(e, '#hero')}
-                className="flex items-center gap-2.5 group cursor-pointer"
+                className="flex items-center gap-1.5 group cursor-pointer"
               >
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center font-display font-extrabold text-studio-canvas text-sm shadow-md group-hover:scale-105 transition-transform duration-300">
-                  B
-                </div>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-xl font-extrabold text-studio-text tracking-tight group-hover:text-studio-gold transition-colors duration-300">
-                    BROS
-                  </span>
-                  <span className="font-mono text-[11px] text-studio-muted tracking-widest uppercase">
-                    Companies
-                  </span>
-                </div>
+                <span className="font-display text-xl md:text-2xl font-extrabold text-white tracking-tight group-hover:text-amber-400 transition-colors duration-300">
+                  BROS
+                </span>
+                <span className="h-4 w-[2px] bg-[#3b82f6] mx-1 opacity-90" />
+                <span className="font-mono text-[10px] md:text-[11px] text-slate-300 tracking-[0.35em] uppercase font-medium">
+                  COMPANIES
+                </span>
               </a>
             ) : (
-              <Link to="/" className="flex items-center gap-2.5 group">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center font-display font-extrabold text-studio-canvas text-sm shadow-md group-hover:scale-105 transition-transform duration-300">
-                  B
-                </div>
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-display text-xl font-extrabold text-studio-text tracking-tight group-hover:text-studio-gold transition-colors duration-300">
-                    BROS
-                  </span>
-                  <span className="font-mono text-[11px] text-studio-muted tracking-widest uppercase">
-                    Companies
-                  </span>
-                </div>
+              <Link to="/" className="flex items-center gap-1.5 group">
+                <span className="font-display text-xl md:text-2xl font-extrabold text-white tracking-tight group-hover:text-amber-400 transition-colors duration-300">
+                  BROS
+                </span>
+                <span className="h-4 w-[2px] bg-[#3b82f6] mx-1 opacity-90" />
+                <span className="font-mono text-[10px] md:text-[11px] text-slate-300 tracking-[0.35em] uppercase font-medium">
+                  COMPANIES
+                </span>
               </Link>
             )}
 

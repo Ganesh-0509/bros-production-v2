@@ -26,12 +26,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Col */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-studio-emerald to-studio-emerald-dark flex items-center justify-center font-display font-extrabold text-studio-black text-sm">
-                B
-              </div>
-              <span className="font-display text-2xl font-extrabold text-studio-cream tracking-tight">
-                BROS Group
+            <div className="flex items-center gap-1.5 mb-4">
+              <span className="font-display font-extrabold text-2xl text-white tracking-tight">
+                BROS
+              </span>
+              <span className="h-4 w-[2px] bg-[#3b82f6] mx-1 opacity-90" />
+              <span className="font-mono text-xs text-slate-300 tracking-[0.35em] uppercase font-medium">
+                COMPANIES
               </span>
             </div>
             <p className="text-studio-muted text-sm leading-relaxed max-w-sm mb-6">
