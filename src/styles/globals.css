@@ -139,50 +139,107 @@
   }
 }
 
-/* ─── Light Mode Overrides (Warm Ivory & Obsidian Text) ─────────────── */
-.theme-light {
-  background-color: #f7f6f2 !important;
-  color: #18181b !important;
-}
-
-.theme-light body {
-  background-color: #f7f6f2 !important;
-  color: #18181b !important;
-}
-
-.theme-light main {
-  background-color: #f7f6f2 !important;
-}
-
+/* ─── Light Mode Overrides (Warm Alabaster Canvas & Deep Titanium Obsidian Text) ─── */
+.theme-light,
+.theme-light body,
+.theme-light main,
 .theme-light section {
-  background-color: #f7f6f2 !important;
+  background-color: #f8f8f6 !important;
+  color: #09090b !important;
 }
 
-.theme-light footer {
-  background-color: #eae8e1 !important;
-  border-color: #d8d4c7 !important;
+.theme-light .bg-studio-canvas,
+.theme-light .bg-studio-black,
+.theme-light .bg-studio-dark,
+.theme-light .bg-\[\#050507\],
+.theme-light .bg-\[\#0A0A0E\],
+.theme-light .bg-black {
+  background-color: #f8f8f6 !important;
 }
 
+/* Glass cards and containers in light mode */
 .theme-light .glass-sm,
 .theme-light .glass-md,
 .theme-light .glass-lg,
-.theme-light .card-cinema {
-  background-color: #eae8e1 !important;
-  border-color: #d8d4c7 !important;
+.theme-light .card-cinema,
+.theme-light .bg-studio-card,
+.theme-light .bg-\[\#0F0F14\],
+.theme-light .bg-zinc-900,
+.theme-light .bg-zinc-900\/50,
+.theme-light .bg-slate-900 {
+  background-color: #ffffff !important;
+  border-color: #e4e4e7 !important;
+  color: #09090b !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08) !important;
 }
 
+/* Heading & Title text contrast */
 .theme-light h1,
 .theme-light h2,
 .theme-light h3,
-.theme-light h4 {
-  color: #18181b !important;
-}
-
-.theme-light p {
-  color: #52525b !important;
-}
-
+.theme-light h4,
+.theme-light h5,
+.theme-light h6,
 .theme-light .text-studio-text,
-.theme-light .text-studio-muted {
-  color: #18181b !important;
+.theme-light .text-white,
+.theme-light .text-studio-cream,
+.theme-light .text-zinc-100,
+.theme-light .text-zinc-200,
+.theme-light .text-slate-100,
+.theme-light .text-slate-200 {
+  color: #09090b !important;
+}
+
+/* Body & Caption text contrast */
+.theme-light p,
+.theme-light span,
+.theme-light label,
+.theme-light li,
+.theme-light .text-studio-muted,
+.theme-light .text-slate-300,
+.theme-light .text-slate-400,
+.theme-light .text-zinc-300,
+.theme-light .text-zinc-400,
+.theme-light .text-gray-300,
+.theme-light .text-gray-400 {
+  color: #3f3f46 !important;
+}
+
+/* High-contrast gradients for light backgrounds */
+.theme-light .text-gradient-gold {
+  background: linear-gradient(135deg, #d97706, #b45309, #78350f) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.theme-light .text-gradient-emerald {
+  background: linear-gradient(135deg, #059669, #047857, #065f46) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Form controls & inputs in light mode */
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  border-color: #d4d4d8 !important;
+}
+
+.theme-light input::placeholder,
+.theme-light textarea::placeholder {
+  color: #71717a !important;
+}
+
+/* Footer & Dividers in light mode */
+.theme-light footer {
+  background-color: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
+}
+
+.theme-light .border-white\/10,
+.theme-light .border-white\/5,
+.theme-light .border-white\/20 {
+  border-color: #e4e4e7 !important;
 }
