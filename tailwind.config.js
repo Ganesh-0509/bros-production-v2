@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         studio: {
-          canvas: "#050507",
-          card: "#0F0F14",
-          border: "rgba(255, 255, 255, 0.10)",
+          canvas: "#0A1128",
+          card: "#0F172A",
+          border: "rgba(6, 182, 212, 0.15)",
           text: "#FAFAFA",
           muted: "#A1A1AA",
           gold: "#F59E0B",
@@ -17,10 +17,10 @@ export default {
           printora: "#D946EF",
         },
         cinema: {
-          black: "#050507",
-          dark: "#0F0F14",
-          card: "#0F0F14",
-          border: "rgba(255, 255, 255, 0.10)",
+          black: "#0A1128",
+          dark: "#0F172A",
+          card: "#0F172A",
+          border: "rgba(6, 182, 212, 0.15)",
           gold: "#F59E0B",
           cream: "#FAFAFA",
           muted: "#A1A1AA",
